@@ -13,15 +13,15 @@ Punto de entrada del rediseño. Dirección aprobada y capturas: [dirección visu
 |---|---|---|
 | A | Prototipo estático y aprobación visual | hecha (2026-12-08) |
 | B | Fundamentos: tokens y fuentes en la app | hecha y commiteada en `redesign` (2026-12-08) |
-| C | Componentes y páginas | hecha, sin commitear (2026-12-08); ver [bitácora](/bitacora/2026-12/2026-12-08-rediseno-fase-c.md) |
+| C | Componentes y páginas | hecha y en producción (2026-12-08); ver [bitácora](/bitacora/2026-12/2026-12-08-rediseno-fase-c.md) |
 | D | Verificación y cierre | **siguiente** |
 
 # Cómo retomar (sesión nueva)
 
-1. Rama `redesign` (sale de `main`; no está fusionada ni subida). `git log --oneline main..redesign` muestra lo hecho. Ejecuta `node tools/brain-status.mjs`.
+1. Rama `redesign`, subida y llevada a `main` por avance rápido el 2026-12-08: el rediseño está en producción. Se sigue trabajando en `redesign` y se sube con `git push origin redesign:main redesign` cuando el usuario lo pide. Ejecuta `node tools/brain-status.mjs`.
 2. Lee, en este orden: este concepto, [dirección visual](/product/visual-direction.md) (mira las capturas de `design/reference/`) y la última entrada de la bitácora. Abre el prototipo: `xdg-open design/prototype/index.html` (`?theme=light|dark|multicolor`).
 3. Qué ya está en la app: todo lo de las fases B y C (tokens en `tokens.css` y `themes.scss`, tema por sistema, cabecera, pie, hero con escenario, tiles, detalle y movimiento).
-4. Qué falta: la fase D (ADR de cierre, comparación con la línea base, capturas de referencia nuevas) y la revisión visual del detalle de trabajo y de la página de error, que no tenían prototipo.
+4. Trabajo abierto tras el despliegue: [auditoría tras el rediseño](/product/audit-post-redesign.md) (lote 2 pendiente del usuario). Además falta: la fase D (ADR de cierre, comparación con la línea base, capturas de referencia nuevas) y la revisión visual del detalle de trabajo y de la página de error, que no tenían prototipo.
 5. Medido tras la fase C: 81 unitarias, 73 del HTML, 65 e2e; portada con LCP 2,55 s (antes 1,58 s: ahora el LCP es el personaje), JS 347 KB, imágenes 241 KB, CLS 0; `pnpm contrast` con 0 textos bajo el límite.
 
 ## Entorno (lo que cuesta descubrir)

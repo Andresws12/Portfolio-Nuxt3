@@ -2,7 +2,7 @@
 
 Portfolio personal de un desarrollador frontend: Nuxt, sitio casi estático, bilingüe es/en. Prioridades, en este orden: **SEO, accesibilidad (WCAG 2.2 AA), código limpio y escalable, rendimiento**.
 
-**Fase actual: rediseño visual en la rama `redesign`.** La modernización (10 pasos de `brain/product/roadmap.md`) está hecha; del rediseño, las fases A a C (queda la D: cierre). Para retomar el rediseño empieza por `brain/product/redesign-plan.md` (sección «Cómo retomar»); la dirección aprobada está en `brain/product/visual-direction.md` y el prototipo en `design/prototype/`.
+**Fase actual: rediseño visual en la rama `redesign`.** La modernización (10 pasos de `brain/product/roadmap.md`) está hecha; el rediseño está en producción (fases A a C; queda la D: cierre) y el trabajo abierto está en `brain/product/audit-post-redesign.md`. Para retomar el rediseño empieza por `brain/product/redesign-plan.md` (sección «Cómo retomar»); la dirección aprobada está en `brain/product/visual-direction.md` y el prototipo en `design/prototype/`.
 
 ## Mapa
 - `brain/` — cerebro digital (bundle OKF v0.2): auditoría, plan, decisiones (ADR) e investigación. Única fuente de verdad del porqué.

@@ -1,6 +1,7 @@
 # Log
 
 ## 2026-12-08
+- Cierre de sesión: lotes 1 y 3 de la auditoría tras el rediseño registrados; plan del rediseño y `AGENTS.md` con el estado «en producción».
 - Rediseño en producción (`main` en 922a22f). Nueva `/product/audit-post-redesign.md`: hallazgos de SEO, accesibilidad, CSS y rendimiento sobre producción y lotes de trabajo.
 - Fase C del rediseño hecha (componentes y páginas, tema por sistema): plan del rediseño actualizado y bitácora `rediseno-fase-c`.
 - Q12 resuelta (tema inicial por preferencia del sistema); plan del rediseño con «Cómo retomar»; `pnpm contrast`; `AGENTS.md` y README al día.
