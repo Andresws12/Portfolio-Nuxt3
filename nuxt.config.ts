@@ -19,6 +19,11 @@ export default defineNuxtConfig({
       routes: ['/', '/en-US', '/robots.txt', '/sitemap_index.xml'],
     },
   },
+  routeRules: {
+    // Image files have no content hash in their name: 30 days instead of immutable.
+    '/img/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
+    '/_ipx/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
+  },
   app: {
     head: {
       charset: 'utf-8',

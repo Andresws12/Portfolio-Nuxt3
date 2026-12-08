@@ -74,7 +74,12 @@ const { description } = useWorkDuration({
 </script>
 
 <template>
-  <section class="layout-work" data-cy="layout-work">
+  <main
+    id="main-content"
+    :aria-label="$t('common.ariaLabel.ariaLabelMainContent')"
+    class="layout-work"
+    data-cy="layout-work"
+  >
     <article class="layout-work__business-data" data-cy="layout-work-business-data">
       <NuxtImg
         :src="imageSource"
@@ -116,7 +121,7 @@ const { description } = useWorkDuration({
     <article class="layout-work__personal-data card" data-cy="layout-work-personal-data">
       <slot />
     </article>
-  </section>
+  </main>
 </template>
 
 <style lang="scss" scoped>
