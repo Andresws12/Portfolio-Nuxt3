@@ -1,5 +1,6 @@
 # Bitácora 2026-12
 
+* [Despliegue del rediseño y auditoría de producción](2026-12-08-despliegue-y-auditoria.md) - Rediseño subido a main y desplegado; auditoría de SEO, accesibilidad, CSS y rendimiento sobre producción con lotes de trabajo.
 * [Rediseño: fase C (componentes y páginas)](2026-12-08-rediseno-fase-c.md) - Tema inicial por preferencia del sistema, cabecera, pie, hero con escenario, tiles de experiencia y proyectos, detalle y movimiento; verificación completa en verde.
 * [Rediseño: fase B (tokens y fuentes)](2026-12-08-fase-b-fundamentos.md) - Tokens y fuentes del rediseño en la app sobre los componentes antiguos; línea base verde y contraste medido
 * [Traspaso a la iteración visual](2026-12-08-traspaso-visual.md) - Documento de estado, inventario y límites para empezar el rediseño de la interfaz

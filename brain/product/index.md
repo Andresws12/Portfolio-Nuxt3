@@ -11,3 +11,4 @@
 * [Auditoría — SEO, accesibilidad y rendimiento](audit-seo-a11y.md) - Hallazgos S, A y R del código a 2026-12-08
 * [Rendimiento en producción (2026-12-08)](audit-performance-prod.md) - HAR y Lighthouse sobre producción: CLS, imágenes, caché, bundle y contraste, con arreglos
 * [Auditoría — código, estructura, herramientas y CI](audit-code.md) - Hallazgos G, C, E, H y P del código a 2026-12-08
+* [Auditoría tras el rediseño — SEO, accesibilidad, CSS y rendimiento](audit-post-redesign.md) - Hallazgos RS, RA, RC y RP sobre producción a 2026-12-08, qué es real y qué falso positivo, y lotes de trabajo
