@@ -13,7 +13,7 @@ const cvDownload = computed(() => {
     <a
       id="gitHub"
       target="_blank"
-      rel="noopener noreferrer nofollow"
+      rel="me noopener"
       href="https://github.com/Andresws12"
       :title="$t('common.images.dataGithubImage')"
       :aria-label="$t('common.ariaLabel.ariaLabelGithub')"
@@ -33,7 +33,7 @@ const cvDownload = computed(() => {
     <a
       id="linkedIn"
       target="_blank"
-      rel="noopener noreferrer nofollow"
+      rel="me noopener"
       href="https://www.linkedin.com/in/andreshernandez1995/"
       :title="$t('common.images.dataLinkedinImage')"
       :aria-label="$t('common.ariaLabel.ariaLabelLinkedin')"
@@ -53,7 +53,7 @@ const cvDownload = computed(() => {
     <a
       id="gmail"
       target="_blank"
-      rel="noopener noreferrer nofollow"
+      rel="noopener"
       href="mailto:andreshernandez12.1995@gmail.com"
       :title="$t('common.images.dataGmailImage')"
       :aria-label="$t('common.ariaLabel.ariaLabelGmail')"

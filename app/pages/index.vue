@@ -1,22 +1,21 @@
 <script lang="ts" setup>
-const i18n = useI18n()
+const { t } = useI18n()
+const identityId = new URL('/#identity', useSiteConfig().url).href
+const { buildDate } = useRuntimeConfig().public
 
-useSeoMeta({
-  title: i18n.t('views.home.seo.title'),
-  ogTitle: i18n.t('views.home.seo.title'),
-  description: i18n.t('views.home.seo.description'),
-  ogDescription: i18n.t('views.home.seo.description'),
-})
-
-useHead({
-  meta: [{ name: 'keywords', content: i18n.t('views.home.seo.keywords') }],
+usePageSeo({
+  title: () => t('views.home.seo.title'),
+  description: () => t('views.home.seo.description'),
+  type: 'profile',
 })
 
 useSchemaOrg([
-  defineWebSite({
-    name: i18n.t('views.home.seo.title'),
+  defineWebSite({ name: () => t('common.seo.author') }),
+  defineWebPage({
+    '@type': 'ProfilePage',
+    mainEntity: { '@id': identityId },
+    dateModified: buildDate,
   }),
-  defineWebPage(),
 ])
 </script>
 

@@ -58,12 +58,13 @@ export default defineNuxtConfig({
   ],
   css: ['assets/styles/main.scss'],
   site: {
-    baseURL: 'https://andres-hernandez.com/',
     url: 'https://andres-hernandez.com/',
-    name: 'Andres Felipe Hernandez Galindo - Website',
+    name: 'Andrés Felipe Hernández Galindo',
     autoI18n: true,
     trailingSlash: true,
   },
+  // WebSite is declared once, on the home page; every page declares its own WebPage.
+  schemaOrg: { defaults: false },
   runtimeConfig: {
     public: {
       // Fixed at build time so server and client agree on «today» (the site is static).
@@ -77,6 +78,7 @@ export default defineNuxtConfig({
     },
   },
   i18n: {
+    // Required by @nuxtjs/i18n to emit absolute canonical and hreflang URLs.
     baseUrl: 'https://andres-hernandez.com',
     defaultLocale: 'es',
     strategy: 'prefix_except_default',

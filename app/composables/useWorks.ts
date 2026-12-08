@@ -44,7 +44,6 @@ export function useWorks() {
         seo: {
           title: t(`${text}.seo.title`),
           description: t(`${text}.seo.description`),
-          keywords: t(`${text}.seo.keywords`),
         },
       }
     }),

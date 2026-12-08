@@ -15,6 +15,7 @@
     "lint": "pnpm lint:eslint && pnpm lint:stylelint && pnpm format:check",
     "lint:fix": "eslint . --fix && stylelint \"**/*.{css,scss,vue}\" --fix && pnpm format",
     "test": "vitest run",
+    "test:html": "pnpm generate && vitest run tests/html",
     "typecheck": "nuxt typecheck",
     "check": "pnpm format:check && pnpm lint:eslint && pnpm lint:stylelint && pnpm typecheck && pnpm test && node tools/okf-lint.mjs",
     "postinstall": "nuxt prepare"

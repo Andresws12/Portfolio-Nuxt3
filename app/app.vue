@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { technologies } from '~/data/technologies'
 import yantramanavFont from '@/assets/fonts/Yantramanav.woff2?url'
 
 const i18n = useI18n()
@@ -22,15 +23,18 @@ useHead(() => ({
   ),
 }))
 
+const siteUrl = useSiteConfig().url
+
 useSchemaOrg([
   definePerson({
-    email: 'andreshernandez12.1995@gmail.com',
-    jobTitle: () => i18n.t('views.home.homeDescription.subtitle'),
-    worksFor: () => i18n.t('works.iskaypet.name'),
+    name: () => i18n.t('common.seo.author'),
+    url: siteUrl,
     image: '/img/andres-front-programador.webp',
-    sameAs: ['https://github.com/Andresws12'],
+    jobTitle: () => i18n.t('views.home.homeDescription.subtitle'),
+    worksFor: { '@type': 'Organization', name: () => i18n.t('works.iskaypet.name') },
+    knowsAbout: Object.values(technologies).map((tech) => tech.name),
+    sameAs: ['https://github.com/Andresws12', 'https://www.linkedin.com/in/andreshernandez1995/'],
   }),
-  defineWebPage(),
 ])
 
 useSeoMeta({
@@ -38,8 +42,6 @@ useSeoMeta({
   publisher: () => i18n.t('common.seo.author'),
   robots: 'index, follow',
   googleSiteVerification: 'wd0T2xFbSwhH9Pv08VAGT59eyVVSXjlkEL1_sckqUBY',
-  ogImage: '/img/andres-front-programador.webp',
-  twitterCard: 'summary_large_image',
 })
 </script>
 

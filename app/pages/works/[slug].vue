@@ -8,16 +8,27 @@ if (!work.value) {
   throw createError({ statusCode: 404, statusMessage: 'Not Found', fatal: true })
 }
 
-useSeoMeta({
+usePageSeo({
   title: () => work.value?.seo.title,
-  ogTitle: () => work.value?.seo.title,
   description: () => work.value?.seo.description,
-  ogDescription: () => work.value?.seo.description,
 })
 
-useHead({ meta: [{ name: 'keywords', content: () => work.value?.seo.keywords }] })
+const { t } = useI18n()
+const localePath = useLocalePath()
 
-useSchemaOrg([defineWebSite({ name: () => work.value?.seo.title }), defineWebPage()])
+useSchemaOrg([
+  defineWebPage(),
+  defineBreadcrumb({
+    itemListElement: [
+      { name: () => t('common.breadcrumb.home'), item: withTrailingSlash(localePath('/')) },
+      {
+        name: () => t('common.breadcrumb.experience'),
+        item: `${withTrailingSlash(localePath('/'))}#experience-data`,
+      },
+      { name: () => work.value?.name },
+    ],
+  }),
+])
 </script>
 
 <template>

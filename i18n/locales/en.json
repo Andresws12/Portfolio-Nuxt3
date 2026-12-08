@@ -8,9 +8,8 @@
       "intro": "I dove headfirst into the ecommerce world, working on the Tiendanimal and Kiwoko websites, which are built on Salesforce. But we're continuing to advance. We're on a mission to migrate everything to Headless using Next.js, and as the team's Next.js lead, I'm leading the charge on research, standardization, and setting up the foundational projects for this epic journey.",
       "projectsHeading": "Featured Projects:",
       "seo": {
-        "title": "Experience at Iskaypet - Andrés Felipe Hernández Galindo",
-        "description": "Discover my work and projects at Iskaypet as a front end developer. Web application development and maintenance.",
-        "keywords": "Iskaypet,senior front end developer, projects, web development"
+        "title": "Experience at IskayPet Group - Andrés Hernández",
+        "description": "Discover my work and projects at Iskaypet as a front end developer. Web application development and maintenance."
       },
       "highlights": {
         "ecommerce": {
@@ -35,9 +34,8 @@
       "intro": "At Cloudappi, I became a tech specialist, creating web apps with VUE 3, Angular, and .NET Core. We were all about that SCRUM life, and I got to use powerful tools like GitLab, Redmine, Odoo, and Jira. Whether it was a big project or a small one, I was there, adding value with Bootstrap, Buefy, and Bulma, and of course, making sure everything was tip-top with e2e and unit tests.",
       "projectsHeading": "Exciting Projects:",
       "seo": {
-        "title": "Experience at CloudAPPI - Andrés Felipe Hernández Galindo",
-        "description": "Learn about my journey at CloudAPPI as a front end developer. Involvement in various projects and web applications.",
-        "keywords": "CloudAPPI, front end developer, projects, web development"
+        "title": "Experience at CloudAPPI - Andrés Hernández",
+        "description": "Learn about my journey at CloudAPPI as a front end developer. Involvement in various projects and web applications."
       },
       "highlights": {
         "simulation": {
@@ -62,9 +60,8 @@
       "intro": "Joining STAR Group, my first job at a major company, allowed me to demonstrate my Vue 2 and .NET Core skills. We were a SCRUM-loving bunch, and I had the opportunity to work with GitLab and Jira. Whether it was a mammoth project or a mini-app, I provided creative solutions with Bootstrap, Buefy, and Bulma. And you bet I made sure everything was A-OK with e2e and unit tests.",
       "projectsHeading": "Projects where I grew professionally:",
       "seo": {
-        "title": "Experience at STAR Group - Andrés Felipe Hernández Galindo",
-        "description": "My time at STAR Group as a front end developer. Engaged in multiple projects and web applications.",
-        "keywords": "STAR Group, front end developer, projects, web applications"
+        "title": "Experience at Star - Andrés Hernández",
+        "description": "My time at STAR Group as a front end developer. Engaged in multiple projects and web applications."
       },
       "highlights": {
         "smartSearch": {
@@ -97,9 +94,8 @@
       "intro": "My first job in tech was at Pantallazo Azul, and did I learn a lot! I was responsible for building PCs, whether it was a budget rig or a high-performance machine. Not just that, I was also advising customers on tech components. Got a tech problem? I was your fixer, troubleshooting issues. But wait, there's more! I also participated in PHP app development, set up security cameras, and even crafted websites in WordPress.",
       "projectsHeading": "Projects from my beginnings:",
       "seo": {
-        "title": "Experience at Pantallazo Azul - Andrés Felipe Hernández Galindo",
-        "description": "My tech beginnings with Pantallazo Azul. Application development, PC assembly, and more.",
-        "keywords": "Pantallazo Azul, developer, application development, PC assembly"
+        "title": "Experience at Pantallazo Azul - Andrés Hernández",
+        "description": "My tech beginnings with Pantallazo Azul. Application development, PC assembly, and more."
       },
       "highlights": {
         "pos": {
@@ -181,9 +177,8 @@
         }
       },
       "seo": {
-        "title": "Andrés Felipe Hernández Galindo - Senior Front End Developer in Málaga",
-        "description": "Andrés Felipe Hernández Galindo, senior front end developer with over 6 years of experience. Explore my journey with companies like Iskaypet, CloudAPPI, STAR, and Pantallazo Azul. Based in Málaga, Spain.",
-        "keywords": "Andrés Felipe Hernández Galindo, senior front end developer, Málaga, Spain, Iskaypet, CloudAPPI, STAR, Pantallazo Azul"
+        "title": "Andrés Felipe Hernández - Senior Front End Developer",
+        "description": "Senior front end developer with over 6 years of experience at Iskaypet, CloudAPPI, STAR and Pantallazo Azul. Based in Málaga, Spain."
       }
     }
   },
@@ -228,6 +223,10 @@
     "languages": {
       "es": "Español",
       "en": "English"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "experience": "Experience"
     }
   }
 }
