@@ -105,7 +105,6 @@ const { description } = useWorkDuration({
         :height="imageHeight"
         densities="x1 x2"
         loading="lazy"
-        provider="cloudflare"
         data-cy="common-card-experience-work-image"
       />
       <span

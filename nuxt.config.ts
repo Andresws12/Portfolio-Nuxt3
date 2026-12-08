@@ -11,6 +11,8 @@ export default defineNuxtConfig({
     '@nuxtjs/sitemap',
   ],
   devtools: { enabled: true },
+  features: { inlineStyles: true },
+  experimental: { payloadExtraction: false },
   nitro: {
     preset: 'cloudflare-pages-static',
     compressPublicAssets: true,
@@ -36,6 +38,7 @@ export default defineNuxtConfig({
     url: 'https://andres-hernandez.com/',
     name: 'Andres Felipe Hernandez Galindo - Website',
     autoI18n: true,
+    trailingSlash: true,
   },
   compatibilityDate: '2025-07-15',
   eslint: {
@@ -74,8 +77,5 @@ export default defineNuxtConfig({
     densities: [1, 2],
     format: ['webp'],
     quality: 80,
-    cloudflare: {
-      baseURL: 'https://andres-hernandez.com',
-    },
   },
 })

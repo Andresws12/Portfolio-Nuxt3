@@ -6,10 +6,19 @@ import ButtonTranslation from '@/components/common/ButtonTranslation.vue'
 import TechnologiesIcons from '@/components/common/TechnologiesIcons.vue'
 import ToggleThemeButton from '@/components/common/ToggleThemeButton.vue'
 import CharacterMe from '@/components/common/CharacterMe.vue'
+import yantramanavFont from '@/assets/fonts/Yantramanav.woff2?url'
 
 const i18n = useI18n()
 
 const i18nHead = useLocaleHead()
+
+// Cloudflare Pages serves every page as /path/ (308 from /path), so canonical URLs carry the slash.
+const withTrailingSlash = (url?: string) => {
+  if (!url) return url
+  const parsed = new URL(url)
+  if (!parsed.pathname.endsWith('/')) parsed.pathname += '/'
+  return parsed.toString()
+}
 
 const mainStore = useMainStore()
 
@@ -24,8 +33,19 @@ useHead({
   htmlAttrs: {
     lang: i18nHead.value.htmlAttrs!.lang || 'es',
   },
-  link: [...(i18nHead.value.link || [])],
-  meta: [...(i18nHead.value.meta || [])],
+  link: [
+    {
+      rel: 'preload',
+      as: 'font',
+      type: 'font/woff2',
+      href: yantramanavFont,
+      crossorigin: 'anonymous',
+    },
+    ...(i18nHead.value.link || []).map((link) => ({ ...link, href: withTrailingSlash(link.href) })),
+  ],
+  meta: (i18nHead.value.meta || []).map((meta) =>
+    meta.property === 'og:url' ? { ...meta, content: withTrailingSlash(meta.content) } : meta,
+  ),
 })
 
 useSchemaOrg([

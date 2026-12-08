@@ -69,6 +69,12 @@ Solo `x-content-type-options` y `referrer-policy`. Sin CSP, HSTS ni `permissions
 | A2 `<main>` | `LayoutWork.vue`: `<section>` → `<main id="main-content">` con la etiqueta traducida de la home | Páginas de trabajo: accesibilidad 97 → 100 |
 | P8 caché | `routeRules` en `nuxt.config.ts`: `cache-control: public, max-age=2592000` para `/img/**` y `/_ipx/**` (Nitro lo emite en `_headers`) | Pendiente de medir en producción |
 
+| P3/P4 imágenes | Se quita `provider="cloudflare"` de las 3 `NuxtImg` que lo usaban (IPX en build, un solo proveedor); sin `sizes` ya que no aporta con `width` fijo | Imágenes prerrenderizadas, 0 rotas |
+| P6/P9 CSS y payload | `features.inlineStyles: true` y `experimental.payloadExtraction: false` | Lighthouse local 100/100/100/100, FCP 0,9 s, CLS 0 |
+| P10/P11 fuente y favicon | Precarga de `Yantramanav.woff2`; `favicon.ico` de 15,4 KB a 5,4 KB (16 y 32 px) | Verificado en HTML generado |
+| S1 barra final | `site.trailingSlash` y canonical, `og:url` y `hreflang` con barra, como sirve Pages | Verificado en 4 rutas |
+| Descartado | `i18n.bundle.dropMessageCompiler`: provoca «Hydration completed but contains mismatches» en todas las rutas | Aislado compilando variantes |
+
 Regla derivada: toda imagen que aparezca solo tras una interacción (tema, idioma, menús) debe ser `<img>` con ruta de `public/` o tener su URL de `_ipx` prerrenderizada.
 
 Sin verificar: el LCP local (3,1 a 3,5 s) usa un servidor sin compresión y no es comparable con producción; hay que medirlo tras desplegar. Siguen abiertos P3, P4, P6, P7, P9 a P12 y S1. Las rutas prerrenderizadas bajan de 86 a 75 porque ya no se generan los SVG transformados.
