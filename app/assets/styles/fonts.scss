@@ -1,0 +1,33 @@
+// Self-hosted variable fonts (latin subset: includes ñ, ¿, ¡ and accents). Licenses: assets/fonts/LICENSE-*.txt (SIL OFL 1.1).
+@font-face {
+  font-family: Bricolage;
+  src: url('assets/fonts/Bricolage.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('assets/fonts/FamiljenGrotesk.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+// Metric-matched system fallbacks, so the swap does not move the layout (CLS).
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Arial');
+  size-adjust: 116.4%;
+  ascent-override: 79.9%;
+  descent-override: 23.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Familjen Fallback';
+  src: local('Arial');
+  size-adjust: 97.4%;
+  ascent-override: 105.2%;
+  descent-override: 23.1%;
+  line-gap-override: 0%;
+}

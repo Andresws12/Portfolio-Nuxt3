@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { technologies } from '~/data/technologies'
-import yantramanavFont from '@/assets/fonts/Yantramanav.woff2?url'
+import bricolageFont from '@/assets/fonts/Bricolage.woff2?url'
+import familjenFont from '@/assets/fonts/FamiljenGrotesk.woff2?url'
 
 const i18n = useI18n()
 
@@ -9,13 +10,13 @@ const i18nHead = useLocaleHead()
 useHead(() => ({
   htmlAttrs: { lang: i18nHead.value.htmlAttrs?.lang || 'es' },
   link: [
-    {
-      rel: 'preload',
-      as: 'font',
+    ...[bricolageFont, familjenFont].map((href) => ({
+      rel: 'preload' as const,
+      as: 'font' as const,
       type: 'font/woff2',
-      href: yantramanavFont,
-      crossorigin: 'anonymous',
-    },
+      href,
+      crossorigin: 'anonymous' as const,
+    })),
     ...(i18nHead.value.link || []).map((link) => ({ ...link, href: withTrailingSlash(link.href) })),
   ],
   meta: (i18nHead.value.meta || []).map((meta) =>

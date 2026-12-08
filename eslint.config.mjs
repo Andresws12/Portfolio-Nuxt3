@@ -16,6 +16,8 @@ const a11yAsWarnings = {
 }
 
 export default withNuxt([
+  // The static design prototype is not part of the app.
+  { ignores: ['design/**'] },
   // Workaround for missing parser configuration due to generation failure
   {
     files: ['**/*.vue'],

@@ -2,10 +2,28 @@
 // html, body or global html tags
 // stylelint-disable-next-line
 .app-container {
+  isolation: isolate;
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-main), var(--font-fallback);
   font-size: var(--font-size-base);
+
+  // Aurora: two soft radial lights per theme, on a fixed layer behind the content.
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--aurora);
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-fallback);
+  overflow-wrap: anywhere;
 }
 // stylelint-disable-next-line
 body {

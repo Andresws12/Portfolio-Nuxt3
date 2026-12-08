@@ -25,6 +25,7 @@
     "test:all": "pnpm check && pnpm generate && pnpm test:html && pnpm test:e2e",
     "perf:budget": "node tools/perf-budget.mjs",
     "shots": "node tools/screenshots.mjs",
+    "contrast": "node tools/contrast-probe.mjs",
     "serve:dist": "node tools/serve-dist.mjs"
   },
   "dependencies": {
