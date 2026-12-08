@@ -78,3 +78,16 @@ Solo `x-content-type-options` y `referrer-policy`. Sin CSP, HSTS ni `permissions
 Regla derivada: toda imagen que aparezca solo tras una interacción (tema, idioma, menús) debe ser `<img>` con ruta de `public/` o tener su URL de `_ipx` prerrenderizada.
 
 Sin verificar: el LCP local (3,1 a 3,5 s) usa un servidor sin compresión y no es comparable con producción; hay que medirlo tras desplegar. Siguen abiertos P3, P4, P6, P7, P9 a P12 y S1. Las rutas prerrenderizadas bajan de 86 a 75 porque ya no se generan los SVG transformados.
+
+# Estado final en producción (2026-12-08, tras los pasos 4 y 5)
+
+Lighthouse móvil sobre las 10 páginas (commit `70ebfef`): rendimiento 100 en 9 y 99 en `/works/iskaypet/` (documento raíz de 1,6 s en esa pasada), accesibilidad 100, buenas prácticas 100 y SEO 100 en todas. LCP 0,8–1,9 s, CLS 0–0,011, TBT ≤ 20 ms.
+
+Lo que queda por debajo de 1 son avisos de insight, sin efecto en la nota:
+
+| Aviso | Causa | Acción |
+|---|---|---|
+| Caché y JS heredado | Solo el script de analítica de Cloudflare (`beacon.min.js`), que inyecta Pages | Desactivar Web Analytics en el panel si no se usa (decisión del usuario) |
+| JS sin usar | Chunk de entrada de Nuxt: 39 KB de 114 KB sin ejecutar al inicio | Revisar en el paso 8 |
+| Entrega de imágenes | Foto de la home (18 KB de ahorro) y logo de Pantallazo (4,8 KB) por tamaños de `_ipx` mayores que el mostrado | Paso 8 |
+
