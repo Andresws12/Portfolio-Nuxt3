@@ -16,6 +16,9 @@ generated: { by: claude-code/sonnet-5.5, at: 2026-12-08T15:09:46Z }
 - Ayudas para la IA: `.mcp.json` (servidor MCP de Playwright fijado a 0.0.86, Chrome), `pnpm shots` (capturas completas con animaciones congeladas, ancho/ruta/tema configurables), `tests/e2e/README.md`, sección de comandos de `AGENTS.md`, informe JSON en `test-results/results.json`, traza y captura al fallar.
 - Regresiones provocadas a propósito: un `hreflang` roto lo detecta `tests/html` y un `alt` quitado lo detecta axe en los 3 temas de `/`.
 
+- Primera ejecución en GitHub Actions (tras tres correcciones): quality, audit, build y test en verde en `main`. Fallos reales que encontró y se corrigieron: `pnpm audit` (dependencias de compilación de Nitro con avisos: `tar`, `picomatch`, `defu`, `js-yaml`, `browserslist`, `source-map-js`) resuelto con `overrides` de pnpm de la misma versión mayor (`tar` a 8.0.2+ porque los avisos nuevos lo exigen); LCP de la home 2,9 s en el runner (1,8 s medido en CI tras reintento, 1,7 s en producción), así que la puerta de CI es de 3,5 s; Lighthouse registraba a veces «sin LCP» (rendimiento `null`) y ahora se descartan esas pasadas y se reintenta.
+- Dependabot abrió PR de inmediato; uno sube TypeScript a 7.0.2 y el CI lo rechaza (`typescript-eslint` no soporta TS 7): es la respuesta práctica a Q10, no se fusiona.
+
 # Decisiones
 
 - Playwright como único ejecutor de e2e, axe, tema y reduced-motion (Q9, aceptado por el usuario). Cypress eliminado.
@@ -28,4 +31,4 @@ generated: { by: claude-code/sonnet-5.5, at: 2026-12-08T15:09:46Z }
 
 # Bloqueos y preguntas
 
-- Sin verificar: ejecución real en GitHub Actions (el flujo no se ha ejecutado aún; las versiones de acciones están fijadas a SHA resueltos con `gh api`); `playwright install --with-deps chromium` en el runner; MCP de Playwright no probado en esta sesión.
+- Sin verificar: MCP de Playwright (no probado en esta sesión); la reconstrucción programada (necesita el secreto); Secret scanning.

@@ -25,7 +25,7 @@ generated: { by: claude-code/fable-5.2, at: 2026-12-08T10:40:00Z }
 | 6 | SEO | hecho y validado en producción (2026-12-08); falta la prueba de resultados enriquecidos de Google (manual) |
 | 7 | Tokens, estilos y accesibilidad visual | hecho y validado en producción (2026-12-08); `sass` se mantiene (anidamiento BEM `&__`) |
 | 8 | Rendimiento y caché | hecho y validado en producción (2026-12-08); revisar el doble `Cache-Control` de `/_nuxt/builds/*` |
-| 9 | Pruebas y CI | hecho en local (2026-12-08); falta la primera ejecución verde en GitHub Actions |
+| 9 | Pruebas y CI | hecho y validado: CI verde en GitHub Actions (2026-12-08); faltan Secret scanning y el secreto del hook de reconstrucción (ajustes del repositorio) |
 | 10 | Documentación y cierre | pendiente |
 
 # 0. Decisiones previas del usuario
