@@ -1,0 +1,15 @@
+# Log
+
+## 2026-12-08
+- Paso 2 hecho con salvedades; avisos de Q3 y Q8 limpiados.
+- Q3 y Q8 resueltas; añadido [Cloudflare Pages v3](/research/cloudflare-pages-build-v3.md); Node 22.23.4 instalado con nvm.
+- Respuestas del usuario: Cloudflare (Q8), idioma bajo path con español principal (Q3) y TypeScript 7 deseado (Q10); las tres siguen abiertas en lo que falta.
+- Investigación rehecha sobre el lockfile de `modernize-v2`: nuevo `/research/upgrade-order-modernize-v2-2026-12.md` (inventario y bloques de subida); reescritos `migration-nuxt-stack` y `migration-quality-tooling`; «Hoy» corregido en `nuxt-ecosystem`.
+- Cambio de base a `origin/main` (rama `modernize-v2`); línea base rehecha; plan y auditoría por revisar.
+- Investigación: guías de migración de toda la pila (`/research/migration-nuxt-stack-2026-12.md`, `/research/migration-quality-tooling-2026-12.md`) para el paso 2.
+- Paso 1 cerrado: Lighthouse y axe medidos ([línea base](/product/baseline.md)); avisos de Q1 y Q2 limpiados.
+- Creada la línea base (`/product/baseline.md`); resueltas Q1 y Q2; paso 1 en curso.
+- Creado el cerebro: convenciones, flujo de trabajo, definición de hecho y plantillas en `/process`.
+- Auditorías del estado actual (`/product/audit-seo-a11y.md`, `/product/audit-code.md`), objetivo, plan de diez pasos y preguntas Q1 a Q11.
+- ADR 0001 a 0008 en borrador.
+- Investigación: ecosistema Nuxt y SEO técnico (verificados hoy); accesibilidad, sistema de diseño, estructura/CI y trabajo con agentes (trasladados).

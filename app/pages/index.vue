@@ -11,7 +11,10 @@ useSeoMeta({
   ogTitle: i18n.t('views.home.seo.title'),
   description: i18n.t('views.home.seo.description'),
   ogDescription: i18n.t('views.home.seo.description'),
-  keywords: i18n.t('views.home.seo.keywords'),
+})
+
+useHead({
+  meta: [{ name: 'keywords', content: i18n.t('views.home.seo.keywords') }],
 })
 
 useSchemaOrg([

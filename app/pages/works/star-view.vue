@@ -13,7 +13,10 @@ useSeoMeta({
   ogTitle: i18n.t('views.works.star.seo.title'),
   description: i18n.t('views.works.star.seo.description'),
   ogDescription: i18n.t('views.works.star.seo.description'),
-  keywords: i18n.t('views.works.star.seo.keywords'),
+})
+
+useHead({
+  meta: [{ name: 'keywords', content: i18n.t('views.works.star.seo.keywords') }],
 })
 
 useSchemaOrg([
@@ -33,8 +36,9 @@ useSchemaOrg([
     <h4>{{ $t('views.works.star.coolProjects') }}</h4>
     <ul>
       <li>
-        <strong>{{ $t('views.works.star.smartSearchTitle') }}</strong
-        >{{ $t('views.works.star.smartSearch') }}
+        <strong>{{ $t('views.works.star.smartSearchTitle') }}</strong>{{
+          $t('views.works.star.smartSearch')
+        }}
       </li>
       <li>
         <strong>{{ $t('views.works.star.techServiceTitle') }}</strong>

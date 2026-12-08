@@ -13,7 +13,10 @@ useSeoMeta({
   ogTitle: i18n.t('views.works.cloudappi.seo.title'),
   description: i18n.t('views.works.cloudappi.seo.description'),
   ogDescription: i18n.t('views.works.cloudappi.seo.description'),
-  keywords: i18n.t('views.works.cloudappi.seo.keywords'),
+})
+
+useHead({
+  meta: [{ name: 'keywords', content: i18n.t('views.works.cloudappi.seo.keywords') }],
 })
 
 useSchemaOrg([

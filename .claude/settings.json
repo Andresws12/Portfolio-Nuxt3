@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c '[ -s \"$HOME/.nvm/nvm.sh\" ] && . \"$HOME/.nvm/nvm.sh\" >/dev/null 2>&1; node \"$CLAUDE_PROJECT_DIR/tools/brain-status.mjs\"'",
+            "timeout": 30,
+            "statusMessage": "Cargando estado del proyecto"
+          }
+        ]
+      }
+    ]
+  }
+}

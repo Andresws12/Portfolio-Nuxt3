@@ -1,0 +1,52 @@
+# Portfolio-Nuxt3 — reglas para agentes (Claude Code y Antigravity)
+
+Portfolio personal de un desarrollador frontend: Nuxt, sitio casi estático, bilingüe es/en. Prioridades, en este orden: **SEO, accesibilidad (WCAG 2.2 AA), código limpio y escalable, rendimiento**.
+
+**Fase actual: modernización preparada, sin ejecutar.** El plan está en `brain/product/roadmap.md`; se ejecuta paso a paso y en orden.
+
+## Mapa
+- `brain/` — cerebro digital (bundle OKF v0.2): auditoría, plan, decisiones (ADR) e investigación. Única fuente de verdad del porqué.
+- `brain/bitacora/` — una entrada por sesión; el estado actual lo genera `node tools/brain-status.mjs`.
+- `tools/` — `okf-lint.mjs` (validador), `brain-status.mjs`, `bitacora-new.mjs`. Sin dependencias.
+- Código de la app: hoy en la raíz (`pages/`, `components/`, `stores/`…); estructura objetivo en ADR 0004.
+
+## Al empezar y al cerrar una sesión
+- Empezar: `node tools/brain-status.mjs` (≈40 líneas). Ahí está el estado; no lo reconstruyas leyendo el cerebro.
+- Cerrar (si cambió algo): `node tools/bitacora-new.mjs --by <actor> --area <áreas> --title "…" --desc "…" <slug>` y rellenar sus cuatro secciones.
+
+## Cómo leer el cerebro (ahorro de tokens)
+1. `brain/index.md` → `index.md` de la carpeta → solo los conceptos que necesites.
+2. No leas carpetas enteras ni `log.md` salvo que la tarea lo pida.
+3. Antes de proponer algo mira `brain/decisions/index.md`: las ADR `stable` son vinculantes; las `draft` son propuesta.
+4. Investigación web y salidas largas: en un subagente, no en la sesión principal (ADR 0002).
+
+## Cómo escribir en el cerebro
+Reglas completas en `brain/process/conventions.md` (léelo antes de tu primera escritura). Resumen:
+- Un concepto por fichero, ≤150 líneas, frontmatter con `type`, `title`, `description`, `status`, `generated`.
+- No dupliques: enlaza desde la raíz del bundle (`/decisions/0005-seo.md`).
+- Al crear, mover o borrar un concepto: actualiza el `index.md` de su carpeta y añade una línea a `brain/log.md`.
+- Lo generado por IA nace `status: draft`. Solo el usuario lo pasa a `stable`.
+- Lo que no sepas es una pregunta en `brain/product/open-questions.md`, no un hecho.
+- Toda versión, soporte de navegador o cifra lleva fuente y fecha; si no la tiene, se marca «sin verificar».
+
+## Reglas de código
+- Las reglas de tokens e i18n rigen desde el paso del plan que los introduce (7 y 5).
+- Cada cambio de interfaz cumple `brain/process/definition-of-done.md` (SEO, accesibilidad, i18n, rendimiento).
+- Ningún texto visible fuera de `locales/`; ningún color, espacio o duración fuera de los tokens.
+- Navegación siempre con enlaces reales (`<NuxtLink>`), nunca `<button>` + `router.push`.
+- Ficheros de ≤150 líneas (salvo generados). Sin código muerto ni comentado.
+- Cambios acotados al paso del plan en curso; no refactorices lo que el paso no pide.
+
+## Privacidad
+- Repo público: sin secretos, sin datos personales de terceros, sin nada de otros proyectos privados.
+
+## Idioma
+- Documentación en español. Código, identificadores y commits en inglés (Conventional Commits).
+
+## Comandos
+- Cerebro: `node tools/okf-lint.mjs` (obligatorio tras tocar `brain/`).
+- App (hoy): `pnpm check` (prettier, eslint, stylelint, tipos y validador del cerebro) · `pnpm build`. Los e2e no existen aún (sin Cypress, paso 9).
+
+## Git
+- Mira `git status` antes de editar; no toques ni incluyas cambios ajenos. `git add` solo de tus ficheros.
+- Commit o push solo si el usuario lo pide.

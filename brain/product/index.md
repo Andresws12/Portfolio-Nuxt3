@@ -1,0 +1,8 @@
+# Producto
+
+* [Objetivo del portfolio](vision.md) - Para quién es, qué debe demostrar y el orden de prioridades
+* [Plan de modernización](roadmap.md) - Diez pasos ordenados con criterio de aceptación y comando de verificación
+* [Línea base medida](baseline.md) - Medidas del punto de partida a 2026-12-08 (instalación, build, pesos y HTML servido), qué hallazgos confirma o desmiente y qué falta medir (Lighthouse, axe).
+* [Preguntas abiertas](open-questions.md) - Decisiones del usuario o pendientes de prueba, con recomendación y paso que bloquean
+* [Auditoría — SEO, accesibilidad y rendimiento](audit-seo-a11y.md) - Hallazgos S, A y R del código a 2026-12-08
+* [Auditoría — código, estructura, herramientas y CI](audit-code.md) - Hallazgos G, C, E, H y P del código a 2026-12-08
