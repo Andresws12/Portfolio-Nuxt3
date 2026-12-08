@@ -44,3 +44,9 @@ Los estilos usan variables SCSS de compilación, colores crudos en los component
 - Ganamos: cambiar de tema o de marca toca un fichero; el lint impide valores sueltos.
 - Pagamos: migrar todos los estilos existentes; los valores de la escala son propuesta y se ajustarán al ver el diseño.
 - Sin resolver: Q7 (alcance del rediseño, fuente, conmutador); tamaño base e interlineado (sin fuente leída); referencias visuales propias de un portfolio.
+
+# Aplicación (2026-12-08)
+
+- Hecho: `tokens.css` con custom properties, Stylelint estricto, espaciado en base 4 px, tipografía fluida, SVG con máscara y `currentColor`, mixins móvil primero, contraste AA medido en los tres temas, `viewTransition` activo.
+- Se mantuvo el diseño actual (Q7 parcial): fuente Yantramanav, conmutador manual de tres temas (claro, oscuro, multicolor) y tema inicial oscuro, no por `prefers-color-scheme`.
+- Desviaciones: una sola capa semántica sin primitivos `--ref-*` ni `oklch()`; sin container queries, `forced-colors` ni `prefers-contrast`; `sass` se mantiene por el anidamiento BEM `&__`; duraciones 0,3 s / 0,6 s en lugar de la escala propuesta.

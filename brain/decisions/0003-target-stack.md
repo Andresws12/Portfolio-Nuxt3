@@ -53,3 +53,9 @@ Versiones exactas en `package.json` (sin `latest`); cada subida mayor lee antes 
 - Ganamos: soporte vigente, menos módulos, lint de accesibilidad en plantillas, comprobación de tipos.
 - Pagamos: cuatro saltos mayores a la vez en SEO e i18n; hay que leer sus guías (no leídas hoy). El orden Node → Nuxt → módulos es obligado.
 - No es «lo más nuevo en todo»: ESLint y Prettier se quedan porque sus sustitutos no cubren Vue todavía. Se revisa cuando caduque la investigación.
+
+# Aplicación (2026-12-08)
+
+- Node 22.23.4 (el que fija Cloudflare Pages, decidido) en lugar de 26; pnpm 12.26.0; Nuxt 4.7.1; TypeScript queda en 6.0.3 y el PR de Dependabot a 7.0.2 falla en CI por `typescript-eslint` (Q10 sigue abierta).
+- Pinia retirado (sin estado global); `@nuxtjs/seo` se usa por módulos sueltos (`robots`, `sitemap`, `nuxt-schema-org`).
+- Overrides de pnpm para avisos de dependencias de compilación de Nuxt (ver `pnpm-workspace.yaml`).

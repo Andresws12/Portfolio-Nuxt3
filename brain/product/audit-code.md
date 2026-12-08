@@ -57,7 +57,7 @@ Lectura estática; no se instaló ni compiló nada (el `pnpm-lock.yaml` tiene ca
 | H5 | M | `@nuxt/devtools: "latest"`: versión sin fijar | 2 |
 | H6 | M | Sin `nuxt typecheck` / `vue-tsc` en ningún script; `tsconfig.json` solo extiende el de Nuxt | 2 |
 | H7 | B | Doce scripts `test:*` casi iguales; `name: "nuxt-app"`; `lint` con `npx` | 3 **Cerrado el 2026-12-08** (paso 3; H3, H7, P7 ya en el paso 2) |
-| H8 | B | `README.md` describe un proyecto Vue 3 + Vite con Storybook que ya no es este | 10 |
+| H8 | B | `README.md` describe un proyecto Vue 3 + Vite con Storybook que ya no es este | 10 **Cerrado el 2026-12-08** (paso 10) |
 
 # Pruebas y CI
 

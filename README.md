@@ -1,294 +1,80 @@
-<!-- Start table of contents -->
+# Portfolio de Andrés Hernández
 
-## Table of Contents
+Portfolio personal de un desarrollador frontend: sitio **estático** hecho con Nuxt, bilingüe (español en `/`, inglés en `/en/`) y publicado en <https://andres-hernandez.com/>.
 
-1. [About The Project](#personal-portfolio)
-2. [Built With](#built-with)
-3. [Getting Started](#getting-started)
-   - [Prerequisites](#prerequisites)
-   - [Project installation](#project-installation)
-   - [Build and start the service](#build-and-start-service)
-     - [Vite localhost](#vite-localhost)
-     - [Vite build and preview](#vite-build-and-preview)
-   - [Commit recommendations](#commit-recomendations)
-4. [Testing and formatting](#testing)
-   - [Formatting the code](#formatting-code)
-   - [Testing the project](#testing-project)
-5. [Folder Structure](#folder-structure)
+Prioridades, en este orden: **SEO, accesibilidad (WCAG 2.2 AA), código limpio y escalable, rendimiento.** Última medición en producción: Lighthouse móvil 100/100/100/100, LCP 0,8 a 1,8 s, CLS 0, axe sin violaciones en los tres temas ([comparación con el punto de partida](brain/product/result-vs-baseline.md)).
 
-<!-- End table of contents -->
+## Tecnología
 
-# <span id="personal-portfolio">🥸Personal Portfolio</span>
+| Capa | Herramienta |
+|---|---|
+| Framework | Nuxt 4 (Vue 3, TypeScript), generación estática con `nuxt generate` |
+| i18n | `@nuxtjs/i18n` (es por defecto, en bajo `/en/`, `hreflang` y 301 desde las URL antiguas) |
+| SEO | `@nuxtjs/robots`, `@nuxtjs/sitemap`, `nuxt-schema-org` y un composable propio (`usePageSeo`) |
+| Estilos | CSS custom properties (`app/assets/styles/tokens.css`), SCSS solo para anidamiento BEM |
+| Imágenes | `@nuxt/image` (IPX en el build) |
+| Calidad | ESLint (con `vuejs-accessibility`), Stylelint estricto de tokens, Prettier, `vue-tsc` |
+| Pruebas | Vitest (unitarias y HTML generado), Playwright + axe (e2e), Lighthouse con presupuesto |
+| Alojamiento | Cloudflare Pages (build `pnpm generate`, salida `dist`) |
 
-<font size="4">**Welcome to my personal portfolio 👋.**</font>
+## Requisitos
 
-My personal portfolio has been meticulously crafted using Vue 3, Typescript, and Pinia for state management. I strive to demonstrate my development expertise and explore innovative ideas, while conducting experiments with leading-edge technologies in the field of frontend development.
+- Node 22.23.4 (ver `.nvmrc`; con nvm: `nvm use`).
+- pnpm 12.26.0 (lo fija `packageManager`; con Corepack: `corepack enable`).
 
-## To-Do List 🎉
+## Empezar
 
-Here are some things I have in mind to enhance my portfolio. It's a work in progress!
-
-- [x] Create an "README" section.📃
-- [x] Create base project.
-- [x] Deploy base project.🚀
-- [ ] Add personal data.
-- [ ] Implement interaction with api jokes.
-- [ ] Find more bad jokes. 😂
-
-## URL🌐:
-
-[URL Portfolio](https://andres-hernandez.com/)
-
-## <span id="built-with">🏗️Built with</span>
-
-**Below are the frameworks and libraries used in this project:**
-
-> - [Vue 3][vue]
-> - [Pinia][pinia]
-> - [Typescript][typescript]
-> - [VeeValidate][vee-validate]
-> - [VueUse][vue-use]
-> - [Fontawesome][fontawesome]
-> - [Sass][sass]
-> - [Prettier][prettier]
-> - [Eslint][eslint]
-> - [Stylelint][stylelint]
-> - [Playwright][playwright] and [axe][axe]
-> - [Vitest][vitest]
-
-**[Back to top](#table-of-contents)**
-
-## <span id="getting-started">⚙️Getting Started</span>
-
-This section details everything you need to install the project and the steps to follow for installation.
-
-### <span id="prerequisites">🚩Prerequisites</span>
-
-> - **Recomends**: Is recommended use [Vs Code Text Editor] and [Vue Language Features (Volar) extension]
-> - **WSL 2** _(Only Windows)_ : Is necessary have a [WSL 2] installed and configured
->   - Run as Administrator in Powershell the command `wsl --install`, if WSL is installed this will show a message indicating that is installed.
->   - Download in VS Code the extension [WSL Extension].
->   - Install a Ubuntu version for windows, for example [Ubuntu 22.04.02 LTS]
-> - **Node.js**: Have installed [Node JS] and [NPM] (Normally NPM is included with Node JS)
->   - To install Node.js it is highly recommended to use NVM, with NVM it will be easier to manage the different versions of Node.
->   - To install NVM in Linux (WSL) open the link [install NVM Linux]
->   - **The Node version required to this project is** `18.15`
-> - **Git**: Have installed [Git] control version
->   - To install Git here is the official documentation [download git].
->   - Another option to install git is to run the command `npm install -g git` (must be installed npm).
-> - **PNPM**: Have installed [PNPM] control version
->   - To install pnpm here is the official documentation [download pnpm].
->   - Another option to install git is to run the command `npm install -g pnpm` (must be installed npm).
-> - **Type Support For `.vue` Imports in TS**: Since TypeScript cannot handle type information for `.vue` imports, they are shimmed to be a generic Vue component type by default. In most cases this is fine if you don't really care about component prop types outside of templates. However, if you wish to get actual prop types in `.vue` imports (for example to get props validation when using manual `h(...)` calls), you can enable Volar's Take Over mode by following these steps:
->   - Run `Extensions: Show Built-in Extensions` from VS Code's command palette, look for `TypeScript and JavaScript Language Features`, then right click and select `Disable (Workspace)`. By default, Take Over mode will enable itself if the default TypeScript extension is disabled.
->   - Reload the VS Code window by running `Developer: Reload Window` from the command palette.
-
-### <span id="project-installation">🖥️Project installation</span>
-
-**Before starting the installation make sure that the terminal is in the folder where you want to have your projects.**
-
-1. Clone the repository
-   ```sh
-   git clone git@github.com:Andresws12/Portfolio-Nuxt3.git
-   ```
-2. Open the folder and run the required commands for installation
-   ```sh
-   cd Portfolio-Nuxt3
-   code .
-   pnpm install
-   ```
-3. Prepare husky with the correct permissions
-   ```sh
-   pnpm kusky:prepare
-   ```
-
-### <span id="build-and-start-service">🚀Build and Start the service</span>
-
-#### <span id="vite-localhost">💻Vite localhost</span>
-
-Start Vite dev server in the current directory.
-
-1.  Builds and starts containers for the service
-    ```sh
-    pnpm dev
-    ```
-2.  Check that the service is running
-    ```sh
-     http://localhost:5173/
-    ```
-
-#### <span id="vite-build-and-preview">🧱Vite build and preview</span>
-
-1. Build for specific environments
-   ```sh
-   pnpm build
-   pnpm build:development
-   pnpm build:production
-   ```
-2. Preview the environment build locally
-   ```sh
-   pnpm preview
-   ```
-
-### <span id="commit-recomendations">🔔Recommendations before open PR or upload a commit</span>
-
-> **When a new PR is opened or a commit is uploaded to an open PR, a pipeline will be run to check for changes, this pipeline includes formatting, stylelint and lint checks.
-> If the result of the check is an error, the pipeline will return an error and the code will need to be revised. To avoid this, it is recommended to execute the commands to format the code and > correct it.
-> The commands are explained in the following section** -> **[Formatting the code](#formatting-code)**
-
-**[Back to top](#table-of-contents)**
-
-## <span id="testing">🧪Testing and formatting</span>
-
-I have prepared simple testing and formatting commands to make our project more coherent.
-
-### <span id="formatting-code">🖊️Formatting the code</span>
-
-**Below is the different commands to check and format the code**
-
-1. **Run the lint**
-
-   - Check lint
-     ```sh
-     pnpm lint:check
-     ```
-   - Check and fix lint
-     ```sh
-     pnpm lint
-     ```
-
-2. **Run the stylelint**
-
-   - Check stylelint
-     ```sh
-     pnpm stylelint:check
-     ```
-   - Check and fix stylelint
-     ```sh
-     pnpm stylelint
-     ```
-
-3. **Run the format**
-
-   - Check format
-     ```sh
-     pnpm format:check
-     ```
-   - Check and fix format
-     ```sh
-     pnpm format
-     ```
-
-4. **Run all**
-
-   - Check all (Lint, stylelint and format)
-
-   ```sh
-   pnpm check
-   ```
-
-   - Check and fix all (Lint, stylelint and format)
-
-   ```sh
-   pnpm fix:all
-   ```
-
-### <span id="testing-project">🔬Testing the project</span>
-
-1. Unit Test
-
-   Commands:
-
-   ```sh
-   pnpm test:unit
-   pnpm test:coverage
-   ```
-
-2. End-to-end, accessibility and performance budget (Playwright, axe, Lighthouse)
-
-   They run against the generated site, so build it first (see [tests/e2e/README.md](tests/e2e/README.md)):
-
-   ```sh
-   pnpm generate
-   pnpm exec playwright install chromium   # once, only if Google Chrome is not installed
-   pnpm test:e2e
-   pnpm perf:budget
-   ```
-
-**[Back to top](#table-of-contents)**
-
-## <span id="folder-structure">📂Folder structure</span>
-
-```
-.Portfolio-Nuxt3
-├── tests                    // Unit (Vitest), generated-HTML and e2e (Playwright) tests
-├── dist                     // Compiled files (only when the project has been compiled)
-├── docs                     // Documentation files
-│   └── img                     // README.md images
-├── public                   // Content of application public data
-└── src                      // Content of application code
-    ├── assets                  // All assets used by the application
-    │   ├── fonts                   // Font files (woff2, ttf...)
-    │   └── img                     // Project images
-    ├── components              // Reusable Components
-    ├── localization            // All translations
-    │   └── locales
-    │       ├── en             // All translations from English
-    │       └── es             // All translations from Spanish
-    ├── models                  // Common models to code structure
-    │   ├── icons                   // Icons models
-    │   │   └── fontawesome             // Fontawesome models
-    │   └── utils                   // Common models
-    ├── routes                  // All routes
-    ├── stores                  // Common data
-    ├── styles                  // All global directories from the styles
-    │   ├── animations              // All global animations
-    │   ├── mixins                  // All global mixins
-    │   ├── modifiers               // All global modifiers
-    │   ├── modules                 // All global modules
-    │   ├── transitions             // All global transitions
-    │   └── variables               // All global variables
-    ├── tests                   // Unit tests
-    │   ├── components              // Components unit tests files
-    │   └── datastore               // Data unit tests files
-    ├── views                   // Components with the views
-    └── webservices             // Api connections files
-        └── models                  // Models to api connections
+```sh
+pnpm install --frozen-lockfile
+pnpm dev            # http://localhost:3000
 ```
 
-**[Back to top](#table-of-contents)**
+## Comandos
 
-<!-- Start Markdown images -->
+| Comando | Qué hace |
+|---|---|
+| `pnpm check` | Prettier, ESLint, Stylelint, tipos, pruebas unitarias y validador del cerebro |
+| `pnpm generate` | Build estático en `dist/` (añade la CSP con hashes a `dist/_headers`) |
+| `pnpm serve:dist` | Sirve `dist/` como Cloudflare Pages (puerto 4173) |
+| `pnpm test:html` | Genera el sitio y comprueba SEO, hreflang, JSON-LD y CSP sobre el HTML |
+| `pnpm test:e2e` | Playwright: axe por ruta y tema, navegación, teclado, reduced-motion, reflow, cabeceras |
+| `pnpm perf:budget` | Lighthouse móvil con límites (LCP, CLS, TBT, peso de JS e imágenes) |
+| `pnpm test:all` | Todo lo anterior |
+| `pnpm shots` | Capturas de página completa para revisar el diseño |
+| `pnpm format` / `pnpm lint:fix` | Formatear y corregir |
 
-<!-- End Markdown images -->
+Las pruebas e2e y el presupuesto necesitan `pnpm generate` antes. En local usan Google Chrome; si no lo tienes, `pnpm exec playwright install chromium`. Detalles en [tests/e2e/README.md](tests/e2e/README.md).
 
-<!-- Start Markdown links -->
+## Estructura
 
-[Git]: https://git-scm.com
-[bulma]: https://bulma.io/
-[sass]: https://sass-lang.com/
-[vue-use]: https://vueuse.org/
-[PNPM]: https://pnpm.io/
-[download pnpm]: https://pnpm.io/installation
-[prettier]: https://prettier.io/
-[stylelint]: https://stylelint.io/
-[vitest]: https://vitest.dev/
-[playwright]: https://playwright.dev/
-[axe]: https://github.com/dequelabs/axe-core
-[fontawesome]: https://fontawesome.com/
-[Node JS]: https://nodejs.org/es/about
-[download git]: https://git-scm.com/downloads
-[typescript]: https://www.typescriptlang.org/
-[vue]: https://vuejs.org/guide/quick-start.html
-[pinia]: https://pinia.vuejs.org/introduction.html
-[Vs Code Text Editor]: https://code.visualstudio.com/
-[vee-validate]: https://vee-validate.logaretm.com/v4/
-[NPM]: https://www.bambu-mobile.com/que-es-npm-de-node-js/
-[WSL 2]: https://learn.microsoft.com/es-es/windows/wsl/about
-[eslint]: https://eslint.org/docs/latest/user-guide/getting-started
-[WSL Extension]: https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl
-[Vue Language Features (Volar) extension]: https://marketplace.visualstudio.com/items?itemName=Vue.volar
-[install NVM Linux]: https://learn.microsoft.com/es-es/windows/dev-environment/javascript/nodejs-on-wsl#install-nvm-nodejs-and-npm
-[Ubuntu 22.04.02 LTS]: https://apps.microsoft.com/store/detail/ubuntu-22042-lts/9PN20MSR04DW?hl=en-us&gl=us&activetab=pivot%3Aoverviewtab
+```
+app/
+  assets/styles/   tokens.css y SCSS global
+  components/ui/   piezas de interfaz (cabecera, temas, idioma, saltos)
+  features/        profile, experience, projects (un directorio por funcionalidad)
+  composables/     usePageSeo, useTheme, useWorks
+  data/            works.ts y technologies.ts (contenido tipado)
+  layouts/ pages/  layout con <main>, home y /works/[slug]
+i18n/locales/      es.json y en.json (todo texto visible vive aquí)
+shared/            tipos y utilidades puras (fechas)
+tests/             html/ (Vitest) y e2e/ (Playwright)
+tools/             servidor de dist, CSP, presupuesto, capturas y validador del cerebro
+brain/             cerebro digital: auditorías, plan, decisiones (ADR) e investigación
+```
 
-<!-- End Markdown links -->
+Añadir un trabajo: una entrada en `app/data/works.ts`, su logotipo en `public/img/` y sus textos bajo `works.<id>` en los dos idiomas. La ruta, el sitemap y las pruebas se generan solos.
+
+## Reglas del proyecto
+
+- Ningún texto visible fuera de `i18n/locales/`; ningún color, espacio, radio, sombra o duración fuera de `tokens.css` (lo impone Stylelint).
+- Navegación con enlaces reales (`<NuxtLink>`), nunca botón más `router.push`.
+- Cada cambio de interfaz cumple la [definición de hecho](brain/process/definition-of-done.md) (SEO, accesibilidad, i18n, rendimiento).
+- Commits en inglés con Conventional Commits; documentación en español.
+
+## Cerebro digital y agentes
+
+`brain/` es la fuente de verdad del porqué: [índice](brain/index.md), [plan](brain/product/roadmap.md), [decisiones](brain/decisions/index.md) y [preguntas abiertas](brain/product/open-questions.md). Las reglas para agentes (Claude Code, Antigravity) están en [AGENTS.md](AGENTS.md); `node tools/brain-status.mjs` resume el estado y `node tools/okf-lint.mjs` valida el cerebro.
+
+## Despliegue y CI
+
+Cloudflare Pages construye cada push a `main` con `pnpm generate`. GitHub Actions (`.github/workflows/ci.yml`) ejecuta calidad, auditoría de dependencias, build y las pruebas sobre el sitio generado; Dependabot propone actualizaciones semanales.

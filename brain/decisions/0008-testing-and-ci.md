@@ -58,3 +58,10 @@ El CI actual tiene un job con la versión de Node vacía, acciones `@v3`, e2e co
 - Ganamos: SEO, accesibilidad y rendimiento con puerta automática; una regresión no llega a producción sin que algo falle.
 - Pagamos: más minutos de CI por ejecución (gratis en repos públicos) y umbrales que hay que calibrar.
 - Sin medir: los ajustes de pnpm no se han ejercitado (el pnpm local es 9.12). Decidido: e2e con Playwright (aceptado el 2026-12-08), hosting: Cloudflare Pages v3 (ver [Cloudflare Pages v3](/research/cloudflare-pages-build-v3.md)).
+
+# Aplicación (2026-12-08)
+
+- Hecho: pruebas del HTML (73), e2e y axe con Playwright (64), servidor `tools/serve-dist.mjs` que imita Pages, CI `quality` → `build` → `test` con acciones fijadas a SHA, `pnpm audit` y Dependabot.
+- Presupuesto de rendimiento con `tools/perf-budget.mjs` (Lighthouse mediana de 3), no Lighthouse CI; la puerta de LCP es 3,5 s en CI (objetivo 2,5 s, medido 1,7 s en producción).
+- CSP generada en el build con hashes (`tools/write-csp.mjs`), directamente en modo bloqueo.
+- Pendiente del usuario: Secret scanning y el secreto `CF_PAGES_DEPLOY_HOOK` para la reconstrucción semanal.

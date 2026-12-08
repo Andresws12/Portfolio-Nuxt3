@@ -46,3 +46,9 @@ La accesibilidad es prioridad del sitio y parte de lo que el portfolio demuestra
 - Ganamos: accesibilidad que no depende de acordarse, y un argumento demostrable en el propio portfolio.
 - Pagamos: la prueba manual cuesta tiempo en cada cambio de interfaz y exige aprender un lector de pantalla (Orca en Linux; idealmente también VoiceOver o NVDA).
 - Sin resolver: gestión de foco tras navegar en Nuxt; procedimiento de prueba con lector de pantalla; `@nuxt/a11y` cuando salga de alfa.
+
+# Aplicación (2026-12-08)
+
+- Hecho: layout con skip links y `<main>`, foco visible global, objetivos de 44 px, reflujo a 320 px y al 200 %, `prefers-reduced-motion`, axe en cada ruta y tema (Playwright) y lint de plantillas.
+- Desviación aceptada por el usuario: sin control de pausa del movimiento decorativo (punto 9); solo se detiene con `prefers-reduced-motion`.
+- Sin hacer: foco gestionado tras navegar, aviso de apertura en pestaña nueva (A13) y prueba con lector de pantalla.

@@ -1,6 +1,7 @@
 # Log
 
 ## 2026-12-08
+- Paso 10: README reescrito, comparación con la línea base (`/product/result-vs-baseline.md`) y notas de aplicación en las ADR 0003, 0006, 0007 y 0008.
 - Análisis de rendimiento en producción (HAR y Lighthouse): `/product/audit-performance-prod.md`.
 - Paso 2 hecho con salvedades; avisos de Q3 y Q8 limpiados.
 - Q3 y Q8 resueltas; añadido [Cloudflare Pages v3](/research/cloudflare-pages-build-v3.md); Node 22.23.4 instalado con nvm.
