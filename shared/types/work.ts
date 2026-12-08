@@ -10,6 +10,8 @@ export interface WorkLogo {
   src: string
   width: number
   height: number
+  /** The file has a wide transparent margin, which is cropped away when drawn. */
+  padded?: boolean
 }
 
 /** Language-independent data of a job; its texts live in `works.<id>` of the locales. */
@@ -24,4 +26,11 @@ export interface WorkData {
   technologies: TechId[]
   /** Keys of `works.<id>.highlights`, in display order. */
   highlights: string[]
+}
+
+/** A personal project; `image` is the file name (no extension) under `public/img/projects/`. */
+export interface ProjectData {
+  id: string
+  link: string
+  image: string
 }

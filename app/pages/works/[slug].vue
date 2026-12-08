@@ -43,8 +43,8 @@ useSchemaOrg([
   >
     <h2 class="work-page__title">{{ work.pageTitle }}</h2>
     <p>{{ work.intro }}</p>
-    <h3 class="work-page__subtitle">{{ work.projectsHeading }}</h3>
-    <ul>
+    <h3>{{ work.projectsHeading }}</h3>
+    <ul class="work-page__highlights">
       <li v-for="highlight in work.highlights" :key="highlight.key">
         <strong>{{ highlight.title }}</strong>
         {{ highlight.text }}
@@ -56,13 +56,14 @@ useSchemaOrg([
 <style lang="scss" scoped>
 .work-page {
   &__title {
-    margin-block: 1em;
-    font-size: 1.17em;
+    font-size: var(--font-size-lead);
   }
 
-  &__subtitle {
-    margin-block: 1.33em;
-    font-size: 1em;
+  &__highlights {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding-inline-start: var(--space-5);
   }
 }
 </style>

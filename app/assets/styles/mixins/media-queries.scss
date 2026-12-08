@@ -1,13 +1,13 @@
-// Mobile first: base styles are for small screens; `desktop` adds the wide layout.
+// Mobile first: base styles are for small screens.
 @mixin desktop() {
   @media (width >= 769px) {
     @content;
   }
 }
 
-// Decorative fixed art that shrinks below the large breakpoint.
-@mixin tablet() {
-  @media (width <= 1045px) {
+// Room for the bento of the hero: tiles on the left, the character on the right.
+@mixin wide() {
+  @media (width >= 900px) {
     @content;
   }
 }

@@ -1,46 +1,58 @@
-/* Design tokens: the only place with literal colors, sizes, radii, shadows and durations. */
+/* Design tokens: scales and the light theme. Dark, multicolor and «system» live in themes.scss.
+   Together they are the only place with literal colors, sizes, radii, shadows and durations. */
 :root {
   /* Color (light theme) */
   --color-bg: #ebf1f4;
   --color-text: #1b1f3a;
   --color-text-muted: #4a5170;
-  --color-surface: #fff;
   --color-tile: #fff;
   --color-tile-line: rgb(26 26 102 / 10%);
   --color-accent: #1a1a66;
   --color-on-accent: #fff;
   --color-highlight: #7340e8;
   --color-support: #0f7f7f;
-  --color-secondary: #884dff;
-  --color-on-secondary: #fff;
-  --color-secondary-hover: #3655b3;
-  --color-on-secondary-hover: #fff;
-  --color-badge: #884dff52;
   --color-focus: #3655b3;
   --color-spot: rgb(115 64 232 / 14%);
-  --color-gradient-1: #3655b3;
-  --color-gradient-2: #884dff;
-  --color-gradient-3: #36b3b3;
-  --color-icon: #1c274c;
+  --color-plate: #fff;
   --aurora:
     radial-gradient(40rem 30rem at 12% -8%, rgb(115 64 232 / 20%), transparent 65%),
     radial-gradient(36rem 28rem at 100% 20%, rgb(54 179 179 / 22%), transparent 65%);
+  --shadow-tile: 0 1px 0 #fff inset, 0 18px 40px -22px rgb(26 26 102 / 35%);
+
+  /* What each theme shows: scene, accessory and theme name (`block` or `none`) */
+  --show-light: block;
+  --show-dark: none;
+  --show-multicolor: none;
 
   color-scheme: light;
+
+  /* Scene of the character: the same in every theme, each theme shows its own group */
+  --scene-sun-from: #ffe9a8;
+  --scene-sun-to: #ffab6e;
+  --scene-moon-from: #f4f6ff;
+  --scene-moon-to: #9fb0ea;
+  --scene-crater: rgb(108 127 196 / 35%);
+  --scene-planet-from: #ffe066;
+  --scene-planet-to: #ff6fb1;
+  --scene-ring: rgb(255 255 255 / 85%);
+  --scene-star: #ffd23f;
+  --scene-ground: rgb(0 0 0 / 38%);
+  --shadow-character: 0 18px 18px rgb(0 0 0 / 28%);
 
   /* Type: Bricolage Grotesque for display, Familjen Grotesk for text */
   --font-display: 'Bricolage', 'Bricolage Fallback', sans-serif;
   --font-main: 'Familjen Grotesk', 'Familjen Fallback', sans-serif;
   --font-fallback: helvetica, arial, verdana, tahoma, sans-serif;
-  --font-size-base: 1.1rem;
   --font-size-hero: clamp(2.75rem, 1.2rem + 6.4vw, 6.5rem);
-  --font-size-title: clamp(1.75rem, 1.4rem + 1.5vw, 2rem);
-  --font-size-subtitle: clamp(1.5rem, 1.2rem + 1.2vw, 1.75rem);
-  --font-size-lg: 1.5rem;
-  --font-size-md: 1.25rem;
-  --font-size-sm: 1rem;
-  --font-size-xs: 0.85rem;
-  --font-size-button: 0.8333rem;
+  --font-size-figure: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --font-size-title: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  --font-size-lead: clamp(1.15rem, 1.05rem + 0.6vw, 1.45rem);
+  --font-size-base: 1.1rem;
+  --font-size-sm: 0.9rem;
+  --line-height-base: 1.55;
+  --line-height-tight: 1.02;
+  --tracking-hero: -0.045em;
+  --tracking-title: -0.03em;
 
   /* Space (4px base) and layout */
   --space-1: 4px;
@@ -50,95 +62,36 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 56px;
-  --space-8: 96px;
   --page-gutter: 16px;
+  --page-max: 74rem;
   --target-size: 44px;
-  --border-width: 2px;
+  --border-width: 1px;
   --focus-width: 3px;
-  --card-width: 332px;
+  --lift-sm: -2px;
+  --lift-md: -6px;
+  --rise-sm: 36px;
+  --rise-lg: 80px;
 
   /* Shape and depth */
   --radius-sm: 12px;
-  --radius-md: 24px;
   --radius-lg: 36px;
   --radius-pill: 999px;
-  --shadow-sm: rgb(0 0 0 / 24%) 0 3px 8px;
-  --shadow-md: rgb(0 0 0 / 9%) 0 3px 12px;
-  --shadow-lg: rgb(0 0 0 / 16%) 0 10px 36px 0, rgb(0 0 0 / 6%) 0 0 0 1px;
-  --shadow-tile: 0 1px 0 #fff inset, 0 18px 40px -22px rgb(26 26 102 / 35%);
   --blur-tile: 14px;
+  --blur-chip: 10px;
+  --spot-size: 22rem;
 
   /* Motion */
   --motion-base: 0.3s;
   --motion-slow: 0.6s;
-  --motion-loop: 3s;
-  --ease-standard: ease;
+  --motion-enter: 0.8s;
+  --motion-parallax: 0.25s;
+  --motion-stagger: 90ms;
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-float: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (width >= 769px) {
   :root {
-    --page-gutter: 56px;
+    --page-gutter: 24px;
   }
-}
-
-@media (width >= 1046px) {
-  :root {
-    --page-gutter: 150px;
-  }
-}
-
-.dark {
-  --color-bg: #1b2236;
-  --color-text: #eef1f8;
-  --color-text-muted: #b4bdd4;
-  --color-surface: rgb(255 255 255 / 6%);
-  --color-tile: rgb(255 255 255 / 6%);
-  --color-tile-line: rgb(255 255 255 / 12%);
-  --color-accent: #36b3b3;
-  --color-on-accent: #0c1a20;
-  --color-highlight: #b69cff;
-  --color-support: #5ed3d3;
-  --color-icon: #2fbf85;
-  --color-secondary: #a366ff;
-  --color-on-secondary: #1a1a1a;
-  --color-focus: #4dffff;
-  --color-spot: rgb(166 130 255 / 22%);
-  --color-gradient-1: #1a1a66;
-  --color-gradient-2: #a366ff;
-  --color-gradient-3: #1a8c8c;
-  --aurora:
-    radial-gradient(40rem 30rem at 8% -10%, rgb(163 102 255 / 28%), transparent 65%),
-    radial-gradient(38rem 30rem at 100% 25%, rgb(54 179 179 / 22%), transparent 65%);
-  --shadow-tile: 0 1px 0 rgb(255 255 255 / 8%) inset, 0 24px 48px -24px rgb(0 0 0 / 60%);
-
-  color-scheme: dark;
-}
-
-.multicolor {
-  --color-bg: #7b24ff;
-  --color-text: #fff;
-  --color-text-muted: #e9ddff;
-  --color-surface: rgb(32 8 90 / 28%);
-  --color-tile: rgb(32 8 90 / 28%);
-  --color-tile-line: rgb(255 255 255 / 30%);
-  --color-accent: #ffd23f;
-  --color-on-accent: #20104d;
-  --color-highlight: #ffd9ff;
-  --color-support: #8ff3ee;
-  --color-icon: #fff;
-  --color-secondary: #662db3;
-  --color-focus: #fff;
-  --color-spot: rgb(255 255 255 / 20%);
-  --color-gradient-1: #884dff;
-  --color-gradient-2: #662db3;
-  --color-gradient-3: #1a8c8c;
-  --aurora:
-    radial-gradient(42rem 32rem at 5% -5%, rgb(255 80 200 / 45%), transparent 65%),
-    radial-gradient(40rem 32rem at 100% 30%, rgb(40 120 255 / 50%), transparent 65%);
-  --shadow-tile: 0 1px 0 rgb(255 255 255 / 25%) inset, 0 24px 48px -24px rgb(32 8 90 / 70%);
-
-  color-scheme: dark;
 }

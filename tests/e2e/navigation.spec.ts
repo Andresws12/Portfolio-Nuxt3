@@ -55,16 +55,28 @@ test.describe('navigation', () => {
     await expect(page.locator('#main')).toBeFocused()
   })
 
-  test('the focused control always shows an outline', async ({ page }) => {
+  test('every focused control of the home shows an outline, on itself or on its tile', async ({
+    page,
+  }) => {
     await open(page, '/')
-    for (let i = 0; i < 6; i++) {
+    const seen = new Set<string>()
+    for (let i = 0; i < 60; i++) {
       await page.keyboard.press('Tab')
-      const outline = await page.evaluate(() => {
-        const style = getComputedStyle(document.activeElement!)
-        return { style: style.outlineStyle, width: parseFloat(style.outlineWidth) }
+      const focused = await page.evaluate(() => {
+        const element = document.activeElement!
+        if (element === document.body) return null
+        // A stretched link covers its tile, so the ring is drawn around the tile.
+        const ringed = [element, element.closest('.tile')].some((candidate) => {
+          if (!candidate) return false
+          const style = getComputedStyle(candidate)
+          return style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2
+        })
+        return { name: element.getAttribute('href') ?? element.textContent!.trim(), ringed }
       })
-      expect(outline.style).not.toBe('none')
-      expect(outline.width).toBeGreaterThanOrEqual(2)
+      if (!focused || seen.has(focused.name)) break
+      seen.add(focused.name)
+      expect(focused.ringed, focused.name).toBe(true)
     }
+    expect(seen.size).toBeGreaterThan(20)
   })
 })

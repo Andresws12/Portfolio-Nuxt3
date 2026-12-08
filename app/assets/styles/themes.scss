@@ -1,0 +1,57 @@
+// Themes over the light values of tokens.css. A theme class on `.app-container` is a manual choice;
+// with no class the system preference decides, with no JS (the dark values are emitted twice from one mixin).
+@mixin dark {
+  --color-bg: #1b2236;
+  --color-text: #eef1f8;
+  --color-text-muted: #b4bdd4;
+  --color-tile: rgb(255 255 255 / 6%);
+  --color-tile-line: rgb(255 255 255 / 12%);
+  --color-accent: #36b3b3;
+  --color-on-accent: #0c1a20;
+  --color-highlight: #b69cff;
+  --color-support: #5ed3d3;
+  --color-focus: #4dffff;
+  --color-spot: rgb(166 130 255 / 22%);
+  --aurora:
+    radial-gradient(40rem 30rem at 8% -10%, rgb(163 102 255 / 28%), transparent 65%),
+    radial-gradient(38rem 30rem at 100% 25%, rgb(54 179 179 / 22%), transparent 65%);
+  --shadow-tile: 0 1px 0 rgb(255 255 255 / 8%) inset, 0 24px 48px -24px rgb(0 0 0 / 60%);
+  --show-light: none;
+  --show-dark: block;
+  --show-multicolor: none;
+
+  color-scheme: dark;
+}
+
+.dark {
+  @include dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-container:not(.light, .dark, .multicolor) {
+    @include dark;
+  }
+}
+
+.multicolor {
+  --color-bg: #7b24ff;
+  --color-text: #fff;
+  --color-text-muted: #e9ddff;
+  --color-tile: rgb(32 8 90 / 28%);
+  --color-tile-line: rgb(255 255 255 / 30%);
+  --color-accent: #ffd23f;
+  --color-on-accent: #20104d;
+  --color-highlight: #ffd9ff;
+  --color-support: #8ff3ee;
+  --color-focus: #fff;
+  --color-spot: rgb(255 255 255 / 20%);
+  --aurora:
+    radial-gradient(42rem 32rem at 5% -5%, rgb(255 80 200 / 45%), transparent 65%),
+    radial-gradient(40rem 32rem at 100% 30%, rgb(40 120 255 / 50%), transparent 65%);
+  --shadow-tile: 0 1px 0 rgb(255 255 255 / 25%) inset, 0 24px 48px -24px rgb(32 8 90 / 70%);
+  --show-light: none;
+  --show-dark: none;
+  --show-multicolor: block;
+
+  color-scheme: dark;
+}

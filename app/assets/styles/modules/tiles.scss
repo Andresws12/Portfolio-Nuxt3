@@ -1,0 +1,65 @@
+// Tile: the glass surface of the bento. `tile--link` lifts on hover; `stretch` makes its one link cover it.
+.tile {
+  position: relative;
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-tile-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-tile);
+  box-shadow: var(--shadow-tile);
+  backdrop-filter: blur(var(--blur-tile));
+  overflow: clip;
+
+  // Pointer spotlight: --mx / --my are set by useSpotlight on fine pointers.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      var(--spot-size) circle at var(--mx, 100%) var(--my, 0%),
+      var(--color-spot),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity var(--motion-base) var(--ease-out);
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+
+  &--link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    transition: translate var(--motion-base) var(--ease-bounce);
+
+    &:hover {
+      translate: 0 var(--lift-md);
+    }
+  }
+}
+
+.stretch {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+// The focus ring goes around the whole tile, which is the real target of the link.
+@supports selector(:has(a)) {
+  .stretch:focus-visible {
+    outline: none;
+  }
+
+  .tile:has(.stretch:focus-visible) {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}

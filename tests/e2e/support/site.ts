@@ -40,10 +40,16 @@ export const appTheme = (page: Page) =>
       [...THEMES],
     )
 
-/** Cycles the theme button until the requested theme is active. */
+/** Cycles the theme button until the requested theme is active. With no click the system decides (no class). */
 export async function setTheme(page: Page, theme: Theme) {
-  const button = page.getByRole('button', { name: /tema de color|color theme/i })
-  for (let i = 0; i < THEMES.length && (await appTheme(page)) !== theme; i++) await button.click()
+  const button = page.getByRole('button', { name: /^(tema|theme)/i })
+  for (let i = 0; i < THEMES.length; i++) {
+    const current = await appTheme(page)
+    if (current === theme) break
+    await button.click()
+    // The change may run inside a view transition: wait for it before reading the theme again.
+    await expect.poll(() => appTheme(page)).not.toBe(current)
+  }
   await expect(page.locator('.app-container')).toHaveClass(new RegExp(`\\b${theme}\\b`))
 }
 

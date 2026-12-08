@@ -26,11 +26,3 @@ useSchemaOrg([
     <ProjectList />
   </div>
 </template>
-
-<style lang="scss" scoped>
-.home {
-  padding: var(--space-7) var(--page-gutter) 0;
-  display: flex;
-  flex-direction: column;
-}
-</style>

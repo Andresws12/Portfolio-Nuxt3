@@ -7,25 +7,25 @@ defineProps<{
   logoAlt: string
   technologies: Technology[]
 }>()
+
+const localePath = useLocalePath()
+const backPath = `${withTrailingSlash(localePath('/'))}#experience-data`
 </script>
 
 <template>
   <div class="work-detail">
-    <article class="work-detail__business-data">
-      <NuxtImg
-        :src="logo.src"
-        :alt="logoAlt"
-        :width="logo.width"
-        :height="logo.height"
-        fetchpriority="high"
-        class="work-detail__business-image"
-      />
-      <h1 class="work-detail__business-name">{{ name }}</h1>
-      <p class="work-detail__business-role">{{ role }}</p>
-      <p class="work-detail__business-period">{{ period }}</p>
+    <NuxtLink :to="backPath" class="button work-detail__back">
+      <span aria-hidden="true">←</span>
+      {{ $t('views.work.back') }}
+    </NuxtLink>
+    <article class="work-detail__business tile enter">
+      <CompanyLogo :logo="logo" :alt="logoAlt" eager />
+      <h1 class="work-detail__name">{{ name }}</h1>
+      <p class="work-detail__role">{{ role }}</p>
+      <p class="is-muted">{{ period }}</p>
       <TechStack :technologies="technologies" />
     </article>
-    <article class="work-detail__personal-data card">
+    <article class="work-detail__story tile enter">
       <slot />
     </article>
   </div>
@@ -35,46 +35,49 @@ defineProps<{
 @use '@/assets/styles/mixins/all' as mixins;
 
 .work-detail {
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-8) var(--page-gutter) var(--space-7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  margin-block-start: var(--space-5);
 
-  @include mixins.desktop {
-    flex-direction: row;
+  @include mixins.wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-5);
   }
 
-  &__business-data {
-    padding: var(--space-5);
-    backdrop-filter: blur(5px);
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  &__back {
+    justify-self: start;
 
-    @include mixins.desktop {
-      display: block;
+    @include mixins.wide {
+      grid-column: 1 / -1;
     }
   }
 
-  &__personal-data {
-    padding: var(--space-5);
-    flex: 1;
-    border-radius: var(--radius-lg);
-    position: relative;
-    z-index: 1;
+  &__business {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
   }
 
-  &__business-name {
-    font-size: var(--font-size-lg);
+  &__name {
+    font-size: var(--font-size-title);
+    font-weight: 800;
+    letter-spacing: var(--tracking-title);
   }
 
-  &__business-role {
-    font-size: var(--font-size-md);
-    font-weight: bold;
+  &__role {
+    color: var(--color-support);
+    font-family: var(--font-display), var(--font-fallback);
+    font-size: var(--font-size-lead);
+    font-weight: 600;
   }
 
-  &__business-period {
-    font-size: var(--font-size-sm);
+  &__story {
+    --i: 1;
+
+    display: grid;
+    gap: var(--space-4);
   }
 }
 </style>

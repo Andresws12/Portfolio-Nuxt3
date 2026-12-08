@@ -3,16 +3,15 @@ defineProps<{ technologies: Technology[] }>()
 </script>
 
 <template>
-  <ul class="tech-stack" :aria-label="$t('common.ariaLabel.technologies')">
+  <ul class="tech-stack plain-list" :aria-label="$t('common.ariaLabel.technologies')">
     <li v-for="tech in technologies" :key="tech.id" class="tech-stack__item">
       <img
         :src="tech.icon"
         :alt="tech.name"
-        width="20"
-        height="20"
+        width="24"
+        height="24"
         loading="lazy"
         decoding="async"
-        class="tech-stack__image"
       />
     </li>
   </ul>
@@ -22,17 +21,10 @@ defineProps<{ technologies: Technology[] }>()
 .tech-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: var(--space-2);
 
   &__item {
     display: flex;
-  }
-
-  &__image:hover {
-    transform: scale(1.1);
   }
 }
 </style>

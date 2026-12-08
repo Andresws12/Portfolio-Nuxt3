@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { appTheme, open, routes, setTheme, THEMES } from './support/site'
+import { appTheme, open, routes, setTheme, THEMES, wcagViolations } from './support/site'
 
 const infiniteAnimations = (page: import('@playwright/test').Page) =>
   page.evaluate(
@@ -21,16 +21,37 @@ test.describe('user preferences', () => {
     expect([...seen].sort()).toEqual([...THEMES].sort())
   })
 
-  test('decorative animations run by default', async ({ page }) => {
-    await open(page, '/')
-    await expect.poll(() => infiniteAnimations(page)).toBeGreaterThan(0)
+  test('with no choice the theme follows the system, with the same tokens as the manual one', async ({
+    page,
+  }) => {
+    const tokens = () =>
+      page.locator('.app-container').evaluate((el) => {
+        const style = getComputedStyle(el)
+        return ['--color-bg', '--color-text', '--color-tile', '--show-dark', '--shadow-tile'].map(
+          (name) => style.getPropertyValue(name),
+        )
+      })
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await open(page, '/', { freeze: true })
+    expect(await appTheme(page)).toBe('')
+    const system = await tokens()
+    expect(await wcagViolations(page)).toEqual([])
+    await page.emulateMedia({ colorScheme: 'light' })
+    expect(await tokens()).not.toEqual(system)
+    await setTheme(page, 'dark')
+    expect(await tokens()).toEqual(system)
   })
 
-  test('prefers-reduced-motion stops every infinite animation', async ({ page }) => {
+  test('the hero enters with motion and nothing loops', async ({ page }) => {
+    await page.goto('/')
+    expect(await page.evaluate(() => document.getAnimations().length)).toBeGreaterThan(0)
+    expect(await infiniteAnimations(page)).toBe(0)
+  })
+
+  test('prefers-reduced-motion stops every animation', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await open(page, '/')
-    await page.waitForTimeout(500)
-    expect(await infiniteAnimations(page)).toBe(0)
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
   })
 
   for (const route of routes) {

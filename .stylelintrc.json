@@ -47,7 +47,7 @@
   "plugins": ["stylelint-declaration-strict-value"],
   "overrides": [
     {
-      "files": ["**/tokens.css"],
+      "files": ["**/tokens.css", "**/themes.scss"],
       "rules": {
         "scale-unlimited/declaration-strict-value": null
       }

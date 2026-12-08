@@ -15,7 +15,7 @@ export const works: WorkData[] = [
   {
     id: 'cloudappi',
     slug: 'cloudappi',
-    logo: { src: '/img/cloudappi.webp', width: 250, height: 177 },
+    logo: { src: '/img/cloudappi.webp', width: 250, height: 177, padded: true },
     start: '2021-03-01',
     end: '2021-11-01',
     technologies: ['vue', 'angular', 'net', 'react', 'jquery', 'typescript'],

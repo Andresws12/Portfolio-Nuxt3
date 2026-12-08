@@ -5,91 +5,34 @@ defineProps<{
   role: string
   period: string
   logo: WorkLogo
-  logoAlt: string
   current: boolean
   technologies: Technology[]
 }>()
 </script>
 
 <template>
-  <article class="experience-card card">
-    <div class="experience-card__image-container">
-      <NuxtImg
-        :src="logo.src"
-        :alt="logoAlt"
-        :width="logo.width"
-        :height="logo.height"
-        densities="x1 x2"
-        loading="lazy"
-      />
-      <span v-if="current" class="experience-card__image-label is-extra is-strong">
-        {{ $t('views.home.homeWorkExperience.activeButtonText') }}
-      </span>
-    </div>
-    <div class="experience-card__text-container">
-      <h3 class="experience-card__title is-subtitle is-strong">{{ name }}</h3>
-      <p class="experience-card__subtitle is-light">{{ role }}</p>
-      <p class="experience-card__description is-extra">{{ period }}</p>
-    </div>
-    <div class="experience-card__technologies-container">
-      <TechStack :technologies="technologies" />
-    </div>
-    <div class="experience-card__button-container">
-      <NuxtLink :to="to" class="button">
-        {{ $t('views.home.homeWorkExperience.callToActionButton') }}
-        <span class="visually-hidden">{{ name }}</span>
-      </NuxtLink>
-    </div>
-  </article>
+  <li class="experience-card tile tile--link reveal">
+    <CompanyLogo :logo="logo" class="experience-card__logo" />
+    <span v-if="current" class="badge">
+      {{ $t('views.home.homeWorkExperience.activeButtonText') }}
+    </span>
+    <h3>
+      <NuxtLink :to="to" class="stretch">{{ name }}</NuxtLink>
+    </h3>
+    <p class="is-muted">{{ role }} · {{ period }}</p>
+    <TechStack :technologies="technologies" class="experience-card__technologies" />
+  </li>
 </template>
 
 <style lang="scss" scoped>
 .experience-card {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  inline-size: var(--card-width);
-  max-inline-size: 100%;
-  position: relative;
-
-  &__image-container {
-    height: 180px;
-    padding: var(--space-4);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
+  &__logo {
+    margin-block-end: var(--space-3);
   }
 
-  &__subtitle {
-    margin: 0;
-  }
-
-  &__description {
-    margin-bottom: 0;
-  }
-
-  &__text-container,
-  &__button-container {
-    padding: 0 var(--space-4) var(--space-4);
-  }
-
-  &__button-container {
-    font-size: var(--font-size-button);
-    line-height: normal;
-    position: absolute;
-    right: 0;
-    bottom: 5px;
-  }
-
-  &__technologies-container {
-    padding-left: var(--space-4);
-  }
-
-  &__image-label {
-    position: absolute;
-    left: 15px;
-    top: 15px;
+  &__technologies {
+    margin-block-start: auto;
+    padding-block-start: var(--space-3);
   }
 }
 </style>

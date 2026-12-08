@@ -8,59 +8,43 @@ defineProps<{
 </script>
 
 <template>
-  <div class="project-card card">
-    <NuxtImg :src="imageSource" alt="" loading="lazy" width="250" class="project-card__image" />
+  <li class="project-card tile tile--link reveal">
+    <NuxtImg
+      class="project-card__image"
+      :src="imageSource"
+      alt=""
+      width="400"
+      height="250"
+      fit="cover"
+      :modifiers="{ position: 'top' }"
+      densities="1x 2x"
+      loading="lazy"
+    />
     <div class="project-card__content">
-      <h3 class="project-card__title is-subtitle is-strong">
-        {{ title }}
-      </h3>
-      <p class="project-card__description">
-        {{ description }}
-      </p>
-      <a
-        class="button project-card__button is-secondary"
-        target="_blank"
-        rel="noopener noreferrer"
-        :href="link"
-      >
+      <h3>{{ title }}</h3>
+      <p class="is-muted">{{ description }}</p>
+      <a class="stretch" target="_blank" rel="noopener noreferrer" :href="link">
         {{ $t('views.home.homeTestProjects.callToActionButton') }}
+        <span class="visually-hidden">{{ title }}</span>
       </a>
     </div>
-  </div>
+  </li>
 </template>
 
 <style lang="scss" scoped>
-@use '@/assets/styles/mixins/all' as mixins;
-
 .project-card {
   padding: 0;
-  margin: var(--space-2);
-  width: 550px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  @include mixins.desktop {
-    flex-direction: row;
-    justify-content: normal;
-    align-items: normal;
-  }
 
   &__image {
-    width: 250px;
-    height: 250px;
-    object-fit: scale-down;
-  }
-
-  &__button {
-    display: flex;
-    text-align: center;
-    justify-content: center;
+    inline-size: 100%;
+    block-size: auto;
+    background: var(--color-plate);
   }
 
   &__content {
-    padding: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5) var(--space-5);
   }
 }
 </style>

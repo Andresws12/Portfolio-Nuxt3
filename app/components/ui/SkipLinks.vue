@@ -19,17 +19,16 @@ const isHome = computed(() => getRouteBaseName(route) === 'index')
 <style lang="scss" scoped>
 .skip-link {
   position: absolute;
-  left: -9999px;
-  top: 8px;
-  z-index: 10000;
+  inset-block-start: var(--space-2);
+  inset-inline-start: -9999px;
+  z-index: 10;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
-  background: var(--color-bg);
-  color: var(--color-text);
-  outline: 3px solid var(--color-focus);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 
   &:focus {
-    left: 8px;
+    inset-inline-start: var(--space-2);
   }
 }
 </style>

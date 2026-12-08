@@ -19,12 +19,12 @@ Failures leave a trace, a screenshot and `test-results/results.json` (machine re
 
 ## What each file proves
 
-| File                  | Proves                                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------------------- |
-| `a11y.spec.ts`        | axe (WCAG 2.0–2.2 A/AA) finds 0 violations on every route × theme (light, dark, multicolor)             |
-| `navigation.spec.ts`  | home → every work through real links, language switch, 404 status, 301 redirects, skip link, focus ring |
-| `preferences.spec.ts` | theme cycle, animations run, `prefers-reduced-motion` stops them, no horizontal scroll at 320 px / 200% |
-| `security.spec.ts`    | security headers, no CSP violations or console errors on any route                                      |
+| File                  | Proves                                                                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `a11y.spec.ts`        | axe (WCAG 2.0–2.2 A/AA) finds 0 violations on every route × theme (light, dark, multicolor)                                                      |
+| `navigation.spec.ts`  | home → every work through real links, language switch, 404 status, 301 redirects, skip link, focus ring                                          |
+| `preferences.spec.ts` | theme cycle, system theme with no click, entrance motion without loops, `prefers-reduced-motion` stops it, no horizontal scroll at 320 px / 200% |
+| `security.spec.ts`    | security headers, no CSP violations or console errors on any route                                                                               |
 
 Routes come from the generated sitemap (`support/site.ts`), so a new work is covered with no edit.
 

@@ -116,18 +116,17 @@
   "views": {
     "home": {
       "homeDescription": {
-        "title": "Andrés Felipe Hernández Galindo",
         "subtitle": "Senior Front-end Software Engineer",
-        "descriptionWelcome": "Hello! 👋",
-        "description": "Welcome to my digital corner! I've built this portfolio with lots of love and code, using Vue 3, Typescript, and Pinia for efficient state management. Here, you'll not only find me having fun experimenting with the latest trends in frontend development and bringing my most innovative ideas to life, but you'll also get a glimpse into my work experience."
+        "greeting": "Hi! I'm",
+        "givenName": "Andrés Felipe",
+        "familyName": "Hernández Galindo"
       },
       "homeWorkExperience": {
-        "title": "Explore My Work Experience! 🚀",
-        "callToActionButton": "More",
+        "title": "Where I've worked",
         "activeButtonText": "Current"
       },
       "homeTestProjects": {
-        "title": "Some of my personal projects and tests 🙇",
+        "title": "Personal projects and tests",
         "callToActionButton": "View Project",
         "projects": {
           "pokemon": {
@@ -179,7 +178,17 @@
       "seo": {
         "title": "Andrés Felipe Hernández - Senior Front End Developer",
         "description": "Senior front end developer with over 6 years of experience at Iskaypet, CloudAPPI, STAR and Pantallazo Azul. Based in Málaga, Spain."
+      },
+      "facts": {
+        "label": "In numbers",
+        "since": "building web interfaces, since {date}",
+        "companies": "companies | company | companies",
+        "technologies": "technologies | technology | technologies",
+        "projects": "projects | project | projects"
       }
+    },
+    "work": {
+      "back": "Back"
     }
   },
   "common": {
@@ -191,24 +200,16 @@
       "skipToGmail": "Go to my gmail"
     },
     "ariaLabel": {
-      "ariaLabelMainContent": "Main Content",
-      "ariaLabelPersonalData": "Personal Data",
-      "ariaLabelExperienceData": "Experience Data",
-      "ariaLabelWorkData": "Work Data",
       "ariaLabelLinkedin": "Linkedin Profile",
       "ariaLabelGithub": "Github Profile",
       "ariaLabelGmail": "My Email",
       "technologies": "Technologies",
-      "themeToggle": "Change color theme",
-      "skipLinks": "Page skip links"
+      "skipLinks": "Page skip links",
+      "contact": "Contact"
     },
     "images": {
       "dataBodyImage": "Andrés Hernández Front-end Software Engineer",
-      "dataAnimalsImage": "Animals in low poly",
-      "dataGithubImage": "Github logo",
-      "dataLinkedinImage": "Linkedin logo",
-      "dataGmailImage": "Gmail logo",
-      "dataCurriculumImage": "Curriculum"
+      "character": "3D illustration of Andrés smiling, in a black jacket"
     },
     "seo": {
       "author": "Andrés Felipe Hernández Galindo"
@@ -227,6 +228,16 @@
     "breadcrumb": {
       "home": "Home",
       "experience": "Experience"
-    }
+    },
+    "theme": {
+      "label": "Theme:",
+      "light": "Light",
+      "dark": "Dark",
+      "multicolor": "Multicolor"
+    },
+    "footer": {
+      "thanks": "Thanks for stopping by."
+    },
+    "downloadCv": "Download CV (PDF)"
   }
 }

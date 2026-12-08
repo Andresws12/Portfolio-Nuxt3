@@ -1,23 +1,34 @@
 <script lang="ts" setup>
 const { theme } = useTheme()
-const isMounted = ref(false)
 
-onMounted(() => {
-  isMounted.value = true
-})
+useSpotlight()
 </script>
 
 <template>
-  <div :class="isMounted ? theme : 'dark'" class="app-container site">
+  <div :class="theme" class="app-container site">
     <SkipLinks />
-    <header>
+    <header class="site__header wrap">
       <LanguageSwitch />
       <ThemeToggle />
     </header>
-    <main id="main" tabindex="-1">
+    <main id="main" tabindex="-1" class="site__main wrap">
       <slot />
     </main>
-    <LazyFloatingTechIcons hydrate-on-idle />
-    <LazyCharacterMe hydrate-on-idle />
+    <SiteFooter />
   </div>
 </template>
+
+<style lang="scss" scoped>
+.site {
+  &__header {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+
+  &__main {
+    flex: 1;
+  }
+}
+</style>

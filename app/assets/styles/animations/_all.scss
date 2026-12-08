@@ -1,1 +1,45 @@
-// Animations
+// Content is visible by default; movement only when allowed and supported. Nothing loops.
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 var(--rise-sm);
+      scale: 0.96;
+    }
+  }
+
+  // Entrance of the hero, staggered with --i.
+  .enter {
+    animation: rise var(--motion-enter) var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * var(--motion-stagger));
+  }
+
+  // Tiles below the fold appear as they scroll into view.
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+
+  // Theme change: the new theme grows as a circle from the toggle (--theme-x / --theme-y).
+  // Scoped to `html.theme-switch` so route transitions keep their default cross-fade.
+  @keyframes theme-grow {
+    from {
+      clip-path: circle(0 at var(--theme-x, 100%) var(--theme-y, 0));
+    }
+
+    to {
+      clip-path: circle(150vmax at var(--theme-x, 100%) var(--theme-y, 0));
+    }
+  }
+
+  .theme-switch::view-transition-old(root) {
+    animation: none;
+  }
+
+  .theme-switch::view-transition-new(root) {
+    animation: theme-grow var(--motion-slow) var(--ease-out);
+  }
+}

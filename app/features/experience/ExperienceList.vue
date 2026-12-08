@@ -3,11 +3,14 @@ const { works } = useWorks()
 </script>
 
 <template>
-  <section id="experience-data" aria-labelledby="experience-title" class="experience-list">
-    <h2 id="experience-title" class="experience-list__title is-subtitle is-strong">
-      {{ $t('views.home.homeWorkExperience.title') }}
-    </h2>
-    <div class="experience-list__cards">
+  <section id="experience-data" aria-labelledby="experience-title" class="home-section">
+    <div class="home-section__head">
+      <h2 id="experience-title">{{ $t('views.home.homeWorkExperience.title') }}</h2>
+      <span class="is-muted">
+        {{ works.length }} {{ $t('views.home.facts.companies', works.length) }}
+      </span>
+    </div>
+    <ul class="experience-list plain-list">
       <ExperienceCard
         v-for="work in works"
         :key="work.id"
@@ -16,25 +19,35 @@ const { works } = useWorks()
         :role="work.role"
         :period="work.period"
         :logo="work.logo"
-        :logo-alt="work.logoAlt"
         :current="work.current"
         :technologies="work.technologies"
       />
-    </div>
+    </ul>
   </section>
 </template>
 
 <style lang="scss" scoped>
-.experience-list {
-  &__title {
-    margin: var(--space-5);
-  }
+@use '@/assets/styles/mixins/all' as mixins;
 
-  &__cards {
-    flex-wrap: wrap;
-    display: flex;
-    gap: var(--space-4);
-    padding: var(--space-2);
+// Asymmetric tiles: wide and narrow alternate, row by row (7 + 5, then 5 + 7).
+.experience-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+
+  @include mixins.desktop {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-5);
+
+    > :nth-child(4n + 1),
+    > :nth-child(4n) {
+      grid-column: span 7;
+    }
+
+    > :nth-child(4n + 2),
+    > :nth-child(4n + 3) {
+      grid-column: span 5;
+    }
   }
 }
 </style>

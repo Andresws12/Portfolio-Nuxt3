@@ -98,7 +98,7 @@ try {
       const page = await context.newPage()
       await page.goto(`http://127.0.0.1:${PORT}${route}`)
       await page.waitForFunction(() => window.useNuxtApp?.().isHydrating === false)
-      const button = page.getByRole('button', { name: /tema de color|color theme/i })
+      const button = page.getByRole('button', { name: /^(tema|theme)/i })
       for (let i = 0; i < 3 && !(await page.locator(`.app-container.${theme}`).count()); i++)
         await button.click()
       await page.addStyleTag({

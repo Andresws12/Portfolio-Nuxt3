@@ -23,13 +23,17 @@ const browser = await chromium.launch({ channel: process.env.CI ? undefined : 'c
 try {
   for (const width of widths) {
     for (const route of routes) {
-      const page = await browser.newPage({ viewport: { width, height: 900 } })
+      // Reduced motion: the theme then changes at once, with no circle transition to catch half-way.
+      const page = await browser.newPage({
+        viewport: { width, height: 900 },
+        reducedMotion: 'reduce',
+      })
       await page.goto(`http://127.0.0.1:${PORT}${route}`)
       await page.waitForFunction(() => window.useNuxtApp?.().isHydrating === false)
       await page.addStyleTag({
         content: '*,*::before,*::after{animation:none!important;transition:none!important}',
       })
-      const button = page.getByRole('button', { name: /tema de color|color theme/i })
+      const button = page.getByRole('button', { name: /^(tema|theme)/i })
       for (const theme of themes) {
         for (let i = 0; i < 3 && !(await page.locator(`.app-container.${theme}`).count()); i++)
           await button.click()

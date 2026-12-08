@@ -1,12 +1,16 @@
-// This file is only to apply styles on
-// html, body or global html tags
+// Page-wide rules: the themed container, text defaults, the page column and helpers.
 // stylelint-disable-next-line
 .app-container {
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-main), var(--font-fallback);
   font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
 
   // Aurora: two soft radial lights per theme, on a fixed layer behind the content.
   &::before {
@@ -19,11 +23,41 @@
   }
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
 h1,
 h2,
 h3 {
   font-family: var(--font-display), var(--font-fallback);
+  line-height: var(--line-height-tight);
   overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: var(--tracking-title);
+}
+
+h3 {
+  font-size: var(--font-size-lead);
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
 }
 // stylelint-disable-next-line
 body {
@@ -39,6 +73,21 @@ body,
 }
 // stylelint-enable selector-max-type, selector-id-pattern
 
+.wrap {
+  inline-size: min(100% - 2 * var(--page-gutter), var(--page-max));
+  margin-inline: auto;
+}
+
+.is-muted {
+  color: var(--color-text-muted);
+}
+
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -49,7 +98,7 @@ body,
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: var(--focus-width) solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -58,16 +107,7 @@ body,
   *::before,
   *::after {
     animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
-  }
-
-  .equipment-enter-active,
-  .equipment-leave-active {
-    transition: opacity var(--motion-base) var(--ease-standard);
-  }
-
-  .equipment-enter-from,
-  .equipment-leave-to {
-    transform: none;
   }
 }

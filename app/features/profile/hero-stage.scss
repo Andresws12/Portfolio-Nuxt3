@@ -1,0 +1,95 @@
+// Stage: the character stands free in a scene that changes with the theme. No card.
+.hero-stage {
+  position: relative;
+  display: grid;
+  min-block-size: 26rem;
+  place-items: end center;
+  isolation: isolate;
+
+  &__ground {
+    position: absolute;
+    inset-inline: 14%;
+    inset-block-end: -1%;
+    z-index: -1;
+    block-size: 1.6rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--scene-ground), transparent);
+  }
+
+  &__character {
+    position: relative;
+    inline-size: min(96%, 24rem);
+    translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px);
+    transition: translate var(--motion-parallax) var(--ease-out);
+  }
+
+  &__me {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    filter: drop-shadow(var(--shadow-character));
+  }
+
+  // Accessories are placed in % of the character, so they follow it at any size.
+  &__accessory {
+    position: absolute;
+    block-size: auto;
+
+    &--glasses {
+      display: var(--show-light);
+      inset: 5.5% auto auto 33.5%;
+      inline-size: 27.2%;
+    }
+
+    &--helmet {
+      display: var(--show-multicolor);
+      inset: -2.7% auto auto 16.9%;
+      inline-size: 61.3%;
+    }
+  }
+
+  &__orbit {
+    position: absolute;
+    display: grid;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    place-items: center;
+    border: var(--border-width) solid var(--color-tile-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-tile);
+    backdrop-filter: blur(var(--blur-chip));
+    translate: calc(var(--px, 0) * var(--depth) * 1px) calc(var(--py, 0) * var(--depth) * 1px);
+    transition: translate var(--motion-parallax) var(--ease-out);
+
+    &--top-start {
+      inset: 6% auto auto 0;
+    }
+
+    &--middle-end {
+      inset: 30% 0 auto auto;
+    }
+
+    &--bottom-start {
+      inset: auto auto 28% 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes step-in {
+    from {
+      translate: 0 var(--rise-lg);
+      scale: 0.9;
+    }
+  }
+
+  // No fade here: the character is the largest paint of the page and must not start invisible.
+  .hero-stage__character {
+    animation: step-in var(--motion-enter) var(--ease-bounce) backwards;
+  }
+
+  .hero-stage__orbit {
+    animation: rise var(--motion-slow) var(--ease-bounce) backwards;
+    animation-delay: calc(var(--motion-slow) + var(--i, 0) * var(--motion-stagger));
+  }
+}

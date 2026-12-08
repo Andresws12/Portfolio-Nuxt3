@@ -116,18 +116,17 @@
   "views": {
     "home": {
       "homeDescription": {
-        "title": "Andrés Felipe Hernández Galindo",
         "subtitle": "Programador Front-end Senior",
-        "descriptionWelcome": "¡Hola! 👋",
-        "description": "¡Bienvenido a mi rincón digital! He construido este portafolio con mucho amor y código, utilizando Vue 3, Typescript y Pinia para una gestión de estados eficiente. Aquí no solo me divierto experimentando con las últimas tendencias en desarrollo frontend y poniendo en práctica mis ideas más innovadoras, sino que también podrás encontrar detalles sobre mi experiencia laboral."
+        "greeting": "¡Hola! Soy",
+        "givenName": "Andrés Felipe",
+        "familyName": "Hernández Galindo"
       },
       "homeWorkExperience": {
-        "title": "Descubre mi experiencia laboral 🚀",
-        "callToActionButton": "Ver más",
+        "title": "Dónde he trabajado",
         "activeButtonText": "Actualmente"
       },
       "homeTestProjects": {
-        "title": "Algunos de mis proyectos personales y pruebas 🙇",
+        "title": "Proyectos personales y pruebas",
         "callToActionButton": "Ver proyecto",
         "projects": {
           "pokemon": {
@@ -179,7 +178,17 @@
       "seo": {
         "title": "Andrés Felipe Hernández - Programador Front End Senior",
         "description": "Programador front end senior con más de 6 años de experiencia en Iskaypet, CloudAPPI, STAR y Pantallazo Azul. Basado en Málaga, España."
+      },
+      "facts": {
+        "label": "En cifras",
+        "since": "construyendo interfaces web, desde {date}",
+        "companies": "empresas | empresa | empresas",
+        "technologies": "tecnologías | tecnología | tecnologías",
+        "projects": "proyectos | proyecto | proyectos"
       }
+    },
+    "work": {
+      "back": "Volver"
     }
   },
   "common": {
@@ -191,24 +200,16 @@
       "skipToGmail": "Ir a mi Gmail"
     },
     "ariaLabel": {
-      "ariaLabelMainContent": "Contenido principal",
-      "ariaLabelExperienceData": "Datos experiencia laboral",
-      "ariaLabelWorkData": "Datos de trabajo",
-      "ariaLabelPersonalData": "Datos personales",
       "ariaLabelLinkedin": "Perfil de Linkedin",
       "ariaLabelGithub": "Perfil de Github",
       "ariaLabelGmail": "Mi Correo Electrónico",
       "technologies": "Tecnologías",
-      "themeToggle": "Cambiar tema de color",
-      "skipLinks": "Saltos de página"
+      "skipLinks": "Saltos de página",
+      "contact": "Contacto"
     },
     "images": {
       "dataBodyImage": "Andrés Hernández Programador Front-end",
-      "dataAnimalsImage": "Animales en low poly",
-      "dataGithubImage": "Github logo",
-      "dataLinkedinImage": "Linkedin logo",
-      "dataGmailImage": "Gmail logo",
-      "dataCurriculumImage": "Currículum"
+      "character": "Ilustración 3D de Andrés sonriendo, con chaqueta negra"
     },
     "seo": {
       "author": "Andrés Felipe Hernández Galindo"
@@ -227,6 +228,16 @@
     "breadcrumb": {
       "home": "Inicio",
       "experience": "Experiencia"
-    }
+    },
+    "theme": {
+      "label": "Tema:",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "multicolor": "Multicolor"
+    },
+    "footer": {
+      "thanks": "Gracias por pasarte por aquí."
+    },
+    "downloadCv": "Descargar CV (PDF)"
   }
 }

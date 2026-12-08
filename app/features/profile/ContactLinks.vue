@@ -1,98 +1,80 @@
 <script lang="ts" setup>
-const { locale } = useI18n()
+const cv = useCv()
 
-const cvDownload = computed(() => {
-  return locale.value === 'es'
-    ? '/AndresHernandezCurriculum.pdf'
-    : '/AndresHernandezCurriculumENG.pdf'
-})
+const links = [
+  {
+    id: 'gitHub',
+    href: 'https://github.com/Andresws12',
+    rel: 'me noopener',
+    icon: '/img/github.svg',
+    label: 'common.ariaLabel.ariaLabelGithub',
+  },
+  {
+    id: 'linkedIn',
+    href: 'https://www.linkedin.com/in/andreshernandez1995/',
+    rel: 'me noopener',
+    icon: '/img/linkedin.svg',
+    label: 'common.ariaLabel.ariaLabelLinkedin',
+  },
+  {
+    id: 'gmail',
+    href: 'mailto:andreshernandez12.1995@gmail.com',
+    rel: 'noopener',
+    icon: '/img/gmail.svg',
+    label: 'common.ariaLabel.ariaLabelGmail',
+  },
+]
 </script>
 
 <template>
-  <p class="contact-buttons">
-    <a
-      id="gitHub"
-      target="_blank"
-      rel="me noopener"
-      href="https://github.com/Andresws12"
-      :title="$t('common.images.dataGithubImage')"
-      :aria-label="$t('common.ariaLabel.ariaLabelGithub')"
-    >
-      <NuxtImg
-        src="/img/github.svg"
-        :alt="$t('common.images.dataGithubImage')"
-        class="contact-buttons__icon"
-        quality="100"
-        height="25"
-        width="25"
-        densities="x1 x2"
-        loading="lazy"
-      />
-    </a>
-    <a
-      id="linkedIn"
-      target="_blank"
-      rel="me noopener"
-      href="https://www.linkedin.com/in/andreshernandez1995/"
-      :title="$t('common.images.dataLinkedinImage')"
-      :aria-label="$t('common.ariaLabel.ariaLabelLinkedin')"
-    >
-      <NuxtImg
-        class="contact-buttons__icon"
-        src="/img/linkedin.svg"
-        :alt="$t('common.images.dataLinkedinImage')"
-        quality="100"
-        height="25"
-        width="25"
-        densities="x1 x2"
-        loading="lazy"
-      />
-    </a>
-    <a
-      id="gmail"
-      target="_blank"
-      rel="noopener"
-      href="mailto:andreshernandez12.1995@gmail.com"
-      :title="$t('common.images.dataGmailImage')"
-      :aria-label="$t('common.ariaLabel.ariaLabelGmail')"
-    >
-      <NuxtImg
-        class="contact-buttons__icon"
-        src="/img/gmail.svg"
-        :alt="$t('common.images.dataGmailImage')"
-        quality="100"
-        height="25"
-        width="33"
-        densities="x1 x2"
-        loading="lazy"
-      />
-    </a>
-    <a id="curriculum" target="_blank" rel="noopener noreferrer" :href="cvDownload" download>
-      <NuxtImg
-        class="contact-buttons__icon"
-        src="/img/cv.svg"
-        :alt="$t('common.images.dataCurriculumImage')"
-        quality="100"
-        height="25"
-        width="33"
-        densities="x1 x2"
-        loading="lazy"
-      />
-    </a>
-  </p>
+  <ul class="contact-links plain-list" :aria-label="$t('common.ariaLabel.contact')">
+    <li v-for="link in links" :key="link.id">
+      <a
+        :id="link.id"
+        class="contact-links__link"
+        target="_blank"
+        :rel="link.rel"
+        :href="link.href"
+      >
+        <img
+          class="contact-links__icon"
+          :src="link.icon"
+          :alt="$t(link.label)"
+          width="24"
+          height="24"
+        />
+      </a>
+    </li>
+    <li>
+      <a id="curriculum" class="button is-solid" :href="cv" download>
+        {{ $t('common.downloadCv') }}
+      </a>
+    </li>
+  </ul>
 </template>
 
 <style lang="scss" scoped>
-.contact-buttons {
+.contact-links {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
 
-  a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-inline-size: var(--target-size);
-    min-block-size: var(--target-size);
+  &__link {
+    display: grid;
+    inline-size: var(--target-size);
+    block-size: var(--target-size);
+    place-items: center;
+    border-radius: 50%;
+    transition: translate var(--motion-base) var(--ease-bounce);
+
+    &:hover {
+      translate: 0 var(--lift-sm);
+    }
+  }
+
+  &__icon {
+    object-fit: contain;
   }
 }
 </style>

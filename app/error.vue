@@ -12,10 +12,10 @@ useSeoMeta({ robots: 'noindex' })
 
 <template>
   <NuxtLayout>
-    <div class="error-page">
+    <div class="error-page tile">
       <h1>{{ isNotFound ? $t('common.error.notFoundTitle') : $t('common.error.genericTitle') }}</h1>
       <p>{{ isNotFound ? $t('common.error.notFoundText') : $t('common.error.genericText') }}</p>
-      <NuxtLink :to="localePath('/')" class="button" @click="clearError()">
+      <NuxtLink :to="localePath('/')" class="button is-solid" @click="clearError()">
         {{ $t('common.error.backHome') }}
       </NuxtLink>
     </div>
@@ -24,7 +24,11 @@ useSeoMeta({ robots: 'noindex' })
 
 <style lang="scss" scoped>
 .error-page {
-  padding: var(--space-8) var(--space-5) var(--space-7);
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  margin-block-start: var(--space-7);
+  padding-block: var(--space-7);
   text-align: center;
 }
 </style>
