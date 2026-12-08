@@ -34,8 +34,8 @@ const icons = {
 <style scoped lang="scss">
 .theme-toggle {
   position: absolute;
-  top: 20px;
-  right: 80px;
+  top: calc(20px - (var(--target-size) - 25px) / 2);
+  right: calc(80px - (var(--target-size) - 25px) / 2);
   z-index: 9999;
   display: inline-flex;
   align-items: center;
