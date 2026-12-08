@@ -12,7 +12,12 @@ export default defineNuxtConfig({
   ],
   devtools: { enabled: true },
   nitro: {
+    preset: 'cloudflare-pages-static',
     compressPublicAssets: true,
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/en-US', '/robots.txt', '/sitemap_index.xml'],
+    },
   },
   app: {
     head: {
