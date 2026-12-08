@@ -52,7 +52,14 @@ const failures = []
 try {
   for (const route of ROUTES) {
     const runs = []
-    for (let i = 0; i < RUNS; i++) runs.push(await measure(route))
+    // Lighthouse occasionally records no LCP on a slow runner (score null): discard those runs and retry.
+    for (let attempt = 0; runs.length < RUNS && attempt < RUNS * 3; attempt++) {
+      const run = await measure(route)
+      if (run.performance !== null && Number.isFinite(run.lcpMs)) runs.push(run)
+    }
+    if (runs.length < RUNS)
+      failures.push(`${route}: only ${runs.length} valid Lighthouse runs of ${RUNS}`)
+    if (!runs.length) continue
     const measured = Object.fromEntries(
       Object.keys(runs[0]).map((id) => [id, median(runs.map((run) => run[id]))]),
     )
