@@ -30,12 +30,17 @@ export default defineNuxtConfig({
     '/es-ES/**': { redirect: { to: '/:splat', statusCode: 301 } },
     '/en-US': { redirect: { to: '/en/', statusCode: 301 } },
     '/en-US/**': { redirect: { to: '/en/:splat', statusCode: 301 } },
+    // Pages matches `/path` and `/path/` as different rules, so each old URL is listed with and without slash.
     ...Object.fromEntries(
-      works.flatMap(({ slug }) => [
-        [`/works/${slug}-view`, { redirect: { to: `/works/${slug}/`, statusCode: 301 } }],
-        [`/es-ES/works/${slug}-view`, { redirect: { to: `/works/${slug}/`, statusCode: 301 } }],
-        [`/en-US/works/${slug}-view`, { redirect: { to: `/en/works/${slug}/`, statusCode: 301 } }],
-      ]),
+      works.flatMap(({ slug }) =>
+        [
+          [`/works/${slug}-view`, `/works/${slug}/`],
+          [`/es-ES/works/${slug}-view`, `/works/${slug}/`],
+          [`/en-US/works/${slug}-view`, `/en/works/${slug}/`],
+        ].flatMap(([from, to]) =>
+          [from, `${from}/`].map((path) => [path, { redirect: { to, statusCode: 301 } }]),
+        ),
+      ),
     ),
     // Image files have no content hash in their name: 30 days instead of immutable.
     '/img/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
