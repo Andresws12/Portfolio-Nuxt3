@@ -22,9 +22,9 @@ generated: { by: claude-code/sonnet-5.5, at: 2026-12-08T14:29:45Z }
 
 # Siguiente
 
-- Pendiente de este paso: E4 (iconos SVG con `currentColor` en lugar de filtros), mixins de media queries de escritorio primero y retirar `sass` si procede, escala tipográfica fluida.
-- Decidir si los iconos flotantes y el degradado multicolor (movimiento sin fin) se pausan o se retiran (ADR 0006, punto 9).
 - Paso 8: rendimiento y caché.
+- Cierre del paso 7 (tras aceptar el usuario): iconos del conmutador con máscara CSS y `--color-icon` (5,7:1 mínimo en los tres temas); botón de pausa de animaciones decorativas (WCAG 2.2.2, `aria-pressed`, sin almacenamiento); mixins móvil primero (`desktop` ≥769 px); tipografía fluida con `clamp()` en título y subtítulo.
+- Decisión: `sass` se mantiene, porque el anidamiento nativo de CSS no admite `&__elemento` (BEM) y el cambio obligaría a reescribir todos los componentes. El arte fijo del personaje conserva un `max-width` por ser decorativo.
 
 # Bloqueos y preguntas
 
