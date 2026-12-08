@@ -13,7 +13,8 @@ generated: { by: claude-code/sonnet-5.5, at: 2026-12-08T14:29:45Z }
 - Foco visible global (`:focus-visible`, token por tema), `prefers-reduced-motion` (sin animaciones infinitas, solo fundidos), sin `transition: all` ni `-webkit-fill-available`.
 - Contraste: axe da 0 violaciones en claro, oscuro y multicolor. Antes, multicolor fallaba (texto claro sobre `#a366ff`, 2,8:1); el fondo pasa a `#7b24ff` (4,67:1). Cambio visible, solo en ese tema.
 - Objetivos táctiles de 44 px en enlaces de contacto y conmutador de tema; `--page-gutter` móvil primero; tarjetas sin desborde. Sin desplazamiento horizontal a 320 px ni con texto al 200 % en 4 rutas.
-- Commits locales: `00ebf57`, `748fa36`, `2b9b7ab` (sin push).
+- Commits: `00ebf57`, `748fa36`, `2b9b7ab`, `4fa96fa`; push a `main` el 2026-12-08.
+- Producción validada: Lighthouse móvil 100/100/100/100 en 9 páginas (LCP 0,8–1,9 s, CLS 0), axe 0 violaciones en claro, oscuro y multicolor en 4 rutas, sin desborde a 320 px (ni al 200 %), 0 animaciones infinitas con reduced-motion, foco visible de 3 px, 301 de `/es-ES/` y sitemap en 200.
 
 # Decisiones
 
@@ -27,4 +28,4 @@ generated: { by: claude-code/sonnet-5.5, at: 2026-12-08T14:29:45Z }
 
 # Bloqueos y preguntas
 
-- Sin verificar: lector de pantalla, contraste de elementos con degradado/`backdrop-filter` (axe los marca incompletos en multicolor), producción.
+- Sin verificar: lector de pantalla y contraste de elementos con degradado/`backdrop-filter` (axe los marca incompletos en multicolor).
