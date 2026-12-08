@@ -81,8 +81,8 @@ Ya correcto: especificidad y complejidad de selectores bajas, sin `@import`, sin
 | Lote | Estado (2026-12-08) |
 |---|---|
 | 1 | Hecho y en producción (`9cb0ed1`): RS1, RS4, RS5, RS6 (iconos desde el retrato; sin SVG), RS7 (sin imágenes y con `lastmod`), RA1 (un solo enlace de salto, sin `<nav>`), RA3, RA5 (correo), RA7, RP2 (solo la caché) y RP3. Medido después: portada 0,98 / 1 / 1 / 1, LCP 2,48 s en local simulado, CLS 0; 81 unitarias, 73 del HTML, 65 e2e y contraste en verde |
-| 1, no hecho | RS8: Ghostscript reduce los PDF pero les quita el etiquetado de accesibilidad; mejor reexportarlos desde el documento original con la foto más pequeña |
-| 2 | Pendiente del usuario |
+| RS8 | Hecho (2026-12-08): los PDF se imprimen desde `cv/<idioma>.html` con `pnpm cv` (Chrome, PDF etiquetado, A4, 3 páginas, fuentes incrustadas); 87 KB cada uno frente a 1,9 MB. El currículum es además una página indexable, `/cv/` |
+| 2 | RS2 hecho (2026-12-08) con el enfoque del CV nuevo: presentación de dos frases en la portada, rol «Staff Frontend Engineer» y página de Iskaypet reescrita. Medido en local simulado, dos ejecuciones de cada: sin el párrafo 0,97 y LCP 2,55 s; con el párrafo 0,97 y LCP 2,55 s; CLS 0. El texto no mueve el LCP. Siguen pendientes del usuario RS3, RA6 y RS9; la imagen social aún dice «Front-end Developer» |
 | 3 | Investigado (2026-12-08), ver abajo; sin cambios de código |
 
 ## Resultado del lote 3

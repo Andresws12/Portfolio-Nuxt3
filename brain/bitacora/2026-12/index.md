@@ -1,5 +1,6 @@
 # Bitácora 2026-12
 
+* [CV nuevo y textos de Staff Frontend Engineer](2026-12-08-cv-y-textos-staff.md) - Los PDF del CV se generan desde HTML y el portfolio refleja el rol y el trabajo actuales en Iskaypet
 * [Despliegue del rediseño y auditoría de producción](2026-12-08-despliegue-y-auditoria.md) - Rediseño subido a main y desplegado; auditoría de SEO, accesibilidad, CSS y rendimiento sobre producción con lotes de trabajo.
 * [Rediseño: fase C (componentes y páginas)](2026-12-08-rediseno-fase-c.md) - Tema inicial por preferencia del sistema, cabecera, pie, hero con escenario, tiles de experiencia y proyectos, detalle y movimiento; verificación completa en verde.
 * [Rediseño: fase B (tokens y fuentes)](2026-12-08-fase-b-fundamentos.md) - Tokens y fuentes del rediseño en la app sobre los componentes antiguos; línea base verde y contraste medido

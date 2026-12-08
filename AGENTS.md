@@ -8,7 +8,8 @@ Portfolio personal de un desarrollador frontend: Nuxt, sitio casi estático, bil
 - `brain/` — cerebro digital (bundle OKF v0.2): auditoría, plan, decisiones (ADR) e investigación. Única fuente de verdad del porqué.
 - `brain/bitacora/` — una entrada por sesión; el estado actual lo genera `node tools/brain-status.mjs`.
 - `design/` — `prototype/` (HTML y CSS estáticos del rediseño, no se publica ni pasa por las herramientas) y `reference/` (capturas del sitio anterior y de la propuesta).
-- `tools/` — `okf-lint.mjs` (validador), `brain-status.mjs`, `bitacora-new.mjs`, `serve-dist.mjs`, `write-csp.mjs`, `perf-budget.mjs`, `screenshots.mjs`, `contrast-probe.mjs`.
+- `tools/` — `okf-lint.mjs` (validador), `brain-status.mjs`, `bitacora-new.mjs`, `serve-dist.mjs`, `write-csp.mjs`, `perf-budget.mjs`, `screenshots.mjs`, `contrast-probe.mjs`, `build-cv.mjs`.
+- `cv/` — fuente del currículum (`es.html`, `en.html`), la escribe el usuario y no se modifica; de ella salen la página `/cv/` y los PDF de `public/` (`pnpm cv`, necesita Chrome; los PDF se commitean).
 - `tests/` — `html/` (Vitest sobre el HTML generado) y `e2e/` (Playwright).
 - Código de la app: hoy en la raíz (`pages/`, `components/`, `stores/`…); estructura objetivo en ADR 0004.
 
