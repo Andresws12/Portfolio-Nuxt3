@@ -20,7 +20,7 @@ El CI actual tiene un job con la versión de Node vacía, acciones `@v3`, e2e co
 4. **e2e, pocas** (contra `nuxt preview` del build, nunca contra `dev`): la home enlaza a cada trabajo, el cambio de idioma lleva a la página equivalente, el 404 responde 404, navegación completa con teclado. Consultas por rol y nombre accesible; se retiran los `data-cy`.
 5. **Accesibilidad:** axe en navegador sobre cada ruta, idioma y tema ([ADR 0006](/decisions/0006-accessibility.md)), más la prueba manual.
 6. **Rendimiento:** Lighthouse CI con presupuesto (LCP, CLS, peso de JS y de imágenes) sobre el build; falla si se supera. Los umbrales se fijan tras la primera medición (paso 1 del [plan](/product/roadmap.md)).
-7. **Herramienta de e2e:** Playwright + `@axe-core/playwright` es la propuesta (un solo ejecutor para e2e, axe, emulación de reduced-motion y de tema). Mantener Cypress 16 es viable: Q9.
+7. **Herramienta de e2e:** Playwright + `@axe-core/playwright` es la propuesta (un solo ejecutor para e2e, axe, emulación de reduced-motion y de tema). Se mantiene Playwright (aceptado por el usuario el 2026-12-08).
 
 ## CI (GitHub Actions)
 8. Un flujo en `pull_request` y en `push` a la rama principal, con `concurrency` para cancelar ejecuciones viejas. Jobs: `quality` (formato, ESLint, Stylelint, tipos, validador del cerebro) → `build` (`nuxt generate`, sube el artefacto) → `test` (unitarias, HTML, e2e, axe, Lighthouse sobre ese artefacto).
@@ -57,4 +57,4 @@ El CI actual tiene un job con la versión de Node vacía, acciones `@v3`, e2e co
 
 - Ganamos: SEO, accesibilidad y rendimiento con puerta automática; una regresión no llega a producción sin que algo falle.
 - Pagamos: más minutos de CI por ejecución (gratis en repos públicos) y umbrales que hay que calibrar.
-- Sin medir: los ajustes de pnpm no se han ejercitado (el pnpm local es 9.12). Sin resolver: Q9. Decidido: hosting: Cloudflare Pages v3 (ver [Cloudflare Pages v3](/research/cloudflare-pages-build-v3.md)).
+- Sin medir: los ajustes de pnpm no se han ejercitado (el pnpm local es 9.12). Decidido: e2e con Playwright (aceptado el 2026-12-08), hosting: Cloudflare Pages v3 (ver [Cloudflare Pages v3](/research/cloudflare-pages-build-v3.md)).

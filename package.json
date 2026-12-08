@@ -18,7 +18,14 @@
     "test:html": "pnpm generate && vitest run tests/html",
     "typecheck": "nuxt typecheck",
     "check": "pnpm format:check && pnpm lint:eslint && pnpm lint:stylelint && pnpm typecheck && pnpm test && node tools/okf-lint.mjs",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:report": "playwright show-report",
+    "test:all": "pnpm check && pnpm generate && pnpm test:html && pnpm test:e2e",
+    "perf:budget": "node tools/perf-budget.mjs",
+    "shots": "node tools/screenshots.mjs",
+    "serve:dist": "node tools/serve-dist.mjs"
   },
   "dependencies": {
     "@nuxt/image": "2.2.1",
@@ -28,10 +35,12 @@
     "vue": "^3.5.47"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@nuxt/eslint": "1.17.0",
     "@nuxt/hints": "1.1.6",
     "@nuxtjs/robots": "^7.1.0",
     "@nuxtjs/sitemap": "^9.3.0",
+    "@playwright/test": "^1.65.2",
     "@typescript-eslint/parser": "8.75.0",
     "axe-core": "4.14.1",
     "chrome-launcher": "1.2.3",
@@ -49,6 +58,7 @@
     "stylelint-declaration-strict-value": "^1.13.0",
     "typescript": "6.0.3",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.1",
+    "@playwright/mcp": "0.0.86"
   }
 }

@@ -25,7 +25,7 @@ generated: { by: claude-code/fable-5.2, at: 2026-12-08T10:40:00Z }
 | 6 | SEO | hecho y validado en producción (2026-12-08); falta la prueba de resultados enriquecidos de Google (manual) |
 | 7 | Tokens, estilos y accesibilidad visual | hecho y validado en producción (2026-12-08); `sass` se mantiene (anidamiento BEM `&__`) |
 | 8 | Rendimiento y caché | hecho y validado en producción (2026-12-08); revisar el doble `Cache-Control` de `/_nuxt/builds/*` |
-| 9 | Pruebas y CI | pendiente |
+| 9 | Pruebas y CI | hecho en local (2026-12-08); falta la primera ejecución verde en GitHub Actions |
 | 10 | Documentación y cierre | pendiente |
 
 # 0. Decisiones previas del usuario
@@ -92,7 +92,7 @@ Imagen LCP sin `lazy` y con prioridad; configuración de `@nuxt/image` (densidad
 
 # 9. Pruebas y CI
 
-[ADR 0008](/decisions/0008-testing-and-ci.md) (Q9 para la herramienta de e2e). e2e mínimos por rol, axe en CI, Lighthouse CI con presupuesto, flujo nuevo de Actions, Dependabot, auditoría de dependencias, secret scanning, reconstrucción programada, retirada de `data-cy`.
+[ADR 0008](/decisions/0008-testing-and-ci.md) (herramienta de e2e: Playwright, decidido). e2e mínimos por rol, axe en CI, Lighthouse CI con presupuesto, flujo nuevo de Actions, Dependabot, auditoría de dependencias, secret scanning, reconstrucción programada, retirada de `data-cy`.
 - Cierra: P1 a P6.
 - Aceptación: el flujo pasa en un PR; una regresión provocada a propósito (quitar un `alt`, romper un `hreflang`) lo hace fallar.
 - Verificar: ejecución verde en GitHub Actions; `pnpm check && pnpm test && pnpm test:e2e` en local.

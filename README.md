@@ -15,6 +15,7 @@
    - [Formatting the code](#formatting-code)
    - [Testing the project](#testing-project)
 5. [Folder Structure](#folder-structure)
+
 <!-- End table of contents -->
 
 # <span id="personal-portfolio">🥸Personal Portfolio</span>
@@ -52,8 +53,8 @@ Here are some things I have in mind to enhance my portfolio. It's a work in prog
 > - [Prettier][prettier]
 > - [Eslint][eslint]
 > - [Stylelint][stylelint]
-> - [Cypress][cypress]
-> - [Jest][jest]
+> - [Playwright][playwright] and [axe][axe]
+> - [Vitest][vitest]
 
 **[Back to top](#table-of-contents)**
 
@@ -203,31 +204,15 @@ I have prepared simple testing and formatting commands to make our project more 
    pnpm test:coverage
    ```
 
-2. Unit e2e
+2. End-to-end, accessibility and performance budget (Playwright, axe, Lighthouse)
 
-   Commands:
-
-   ```sh
-   pnpm test:e2e-cy
-   pnpm test:e2e-cy-cli
-   ```
-
-   **¡Important! with Cypress** If you use Linux you will need install any dependencies:
+   They run against the generated site, so build it first (see [tests/e2e/README.md](tests/e2e/README.md)):
 
    ```sh
-   sudo apt update
-
-   sudo apt upgrade
-
-   sudo apt-get install libgtk2.0-0 libgtk-3-0 libgbm-dev libnotify-dev libgconf-2-4 libnss3 libxss1 libasound2 libxtst6 xauth xvfb
-
-   sudo apt install wget
-
-   wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-
-   sudo dpkg -i google-chrome-stable_current_amd64.deb
-
-   sudo apt-get install -f
+   pnpm generate
+   pnpm exec playwright install chromium   # once, only if Google Chrome is not installed
+   pnpm test:e2e
+   pnpm perf:budget
    ```
 
 **[Back to top](#table-of-contents)**
@@ -236,12 +221,7 @@ I have prepared simple testing and formatting commands to make our project more 
 
 ```
 .Portfolio-Nuxt3
-├── cypress                  // Cypress test files
-│   ├── component               // Test files for components
-│   ├── e2e                  // E2e test files
-│   │   └── utilities              // E2e utilities (i.e: Constants with selectors)
-│   ├── fixtures             // Cypress fixtures
-│   └── support              // Cypress examples
+├── tests                    // Unit (Vitest), generated-HTML and e2e (Playwright) tests
 ├── dist                     // Compiled files (only when the project has been compiled)
 ├── docs                     // Documentation files
 │   └── img                     // README.md images
@@ -292,8 +272,9 @@ I have prepared simple testing and formatting commands to make our project more 
 [download pnpm]: https://pnpm.io/installation
 [prettier]: https://prettier.io/
 [stylelint]: https://stylelint.io/
-[jest]: https://jestjs.io/
-[cypress]: https://docs.cypress.io/
+[vitest]: https://vitest.dev/
+[playwright]: https://playwright.dev/
+[axe]: https://github.com/dequelabs/axe-core
 [fontawesome]: https://fontawesome.com/
 [Node JS]: https://nodejs.org/es/about
 [download git]: https://git-scm.com/downloads

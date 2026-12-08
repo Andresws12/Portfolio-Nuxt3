@@ -24,7 +24,7 @@ Formato fijo (`- Q<n>. texto`): lo leen el validador y `brain-status`. Al resolv
 
 - Q4. ¿Cómo se comprueban en CI las fronteras entre funcionalidades si los autoimports de Nuxt no son sentencias `import` y no consta soporte de `.vue` en `dependency-cruiser`? Opciones: imports explícitos dentro de `features/` con `eslint-plugin-boundaries`, *layers* de Nuxt, o solo convención. Prueba en el paso 4.
 - Q5. ¿Contenido de los trabajos como datos TypeScript más locales (recomendado: cuatro trabajos) o como Markdown con Nuxt Content (mejor si habrá casos de estudio largos o blog)? Paso 4.
-- Q9. ¿e2e con Playwright (recomendado: un solo ejecutor para e2e, axe, tema y reduced-motion) o se mantiene Cypress 16? Paso 9.
+- Q9. Resuelta (2026-12-08: el usuario acepta Playwright). ¿e2e con Playwright (recomendado: un solo ejecutor para e2e, axe, tema y reduced-motion) o se mantiene Cypress 16? Paso 9.
 - Q10. ¿Funciona TypeScript 7 con `vue-tsc`, `nuxt typecheck` y el lint con tipos? Solo hay indicios. Prueba de humo en el paso 2; si falla algo, se queda la última versión que soporte `typescript-eslint`. **Respuesta del usuario (2026-12-08):** el usuario quiere usar TypeScript 7. Sigue abierta la prueba de humo: la investigación indica que Volar y `vue-tsc` piden TS 6.0 y que `typescript-eslint` declara `typescript <6.1.0`.
 
 # Preferencias

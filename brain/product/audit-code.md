@@ -63,10 +63,10 @@ Lectura estática; no se instaló ni compiló nada (el `pnpm-lock.yaml` tiene ca
 
 | # | Sev. | Hallazgo | Paso |
 |---|---|---|---|
-| P1 | A | El job de Cypress usa `matrix.node-version` **sin definir matriz**: la versión de Node queda vacía. El de lint usa Node 18 | 9 |
-| P2 | A | Sin prueba automática de accesibilidad ni de SEO (títulos, canonical, hreflang, JSON-LD, enlaces rotos) | 9 |
-| P3 | M | e2e contra `pnpm dev`, no contra el build de producción; un solo fichero que comprueba textos fijos en español | 9 |
-| P4 | M | Acciones en `@v3` (obsoletas), sin fijar a SHA, sin `permissions`, pnpm instalado con `npm i -g`, sin `--frozen-lockfile`, se ejecuta en cada push de cada rama | 9 |
-| P5 | M | Sin Dependabot, sin auditoría de dependencias, sin escáner de secretos, sin presupuesto de rendimiento | 9 |
-| P6 | B | Selectores `data-cy` en cada elemento (42): ruido en el HTML de producción; preferir consultas por rol y nombre accesible | 9 |
+| P1 | A | El job de Cypress usa `matrix.node-version` **sin definir matriz**: la versión de Node queda vacía. El de lint usa Node 18 | 9 **Cerrado el 2026-12-08** (paso 9) |
+| P2 | A | Sin prueba automática de accesibilidad ni de SEO (títulos, canonical, hreflang, JSON-LD, enlaces rotos) | 9 **Cerrado el 2026-12-08** (paso 9) |
+| P3 | M | e2e contra `pnpm dev`, no contra el build de producción; un solo fichero que comprueba textos fijos en español | 9 **Cerrado el 2026-12-08** (paso 9) |
+| P4 | M | Acciones en `@v3` (obsoletas), sin fijar a SHA, sin `permissions`, pnpm instalado con `npm i -g`, sin `--frozen-lockfile`, se ejecuta en cada push de cada rama | 9 **Cerrado el 2026-12-08** (paso 9) |
+| P5 | M | Sin Dependabot, sin auditoría de dependencias, sin escáner de secretos, sin presupuesto de rendimiento | 9 **Cerrado el 2026-12-08** (paso 9) |
+| P6 | B | Selectores `data-cy` en cada elemento (42): ruido en el HTML de producción; preferir consultas por rol y nombre accesible | 9 **Cerrado el 2026-12-08** (paso 9) |
 | P7 | B | Carpeta `cypress/e2e/utilities` con `loginCredentials.ts` y `RequestStatus.ts`, heredados de otro proyecto | 3 **Cerrado el 2026-12-08** (paso 3; H3, H7, P7 ya en el paso 2) |

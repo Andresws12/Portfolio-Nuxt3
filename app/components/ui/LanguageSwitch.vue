@@ -10,7 +10,6 @@ const targetLocale = computed(() => (locale.value === 'es' ? 'en' : 'es'))
     :lang="targetLocale"
     :hreflang="targetLocale"
     class="button button-translations"
-    data-cy="button-translation"
   >
     <span>{{ targetLocale }}</span>
     <span class="visually-hidden"> {{ $t(`common.languages.${targetLocale}`) }}</span>

@@ -9,7 +9,7 @@ const cvDownload = computed(() => {
 </script>
 
 <template>
-  <p class="contact-buttons" data-cy="button-contact">
+  <p class="contact-buttons">
     <a
       id="gitHub"
       target="_blank"
@@ -17,7 +17,6 @@ const cvDownload = computed(() => {
       href="https://github.com/Andresws12"
       :title="$t('common.images.dataGithubImage')"
       :aria-label="$t('common.ariaLabel.ariaLabelGithub')"
-      data-cy="button-contact-github"
     >
       <NuxtImg
         src="/img/github.svg"
@@ -37,7 +36,6 @@ const cvDownload = computed(() => {
       href="https://www.linkedin.com/in/andreshernandez1995/"
       :title="$t('common.images.dataLinkedinImage')"
       :aria-label="$t('common.ariaLabel.ariaLabelLinkedin')"
-      data-cy="button-contact-linkedin"
     >
       <NuxtImg
         class="contact-buttons__icon"
@@ -57,7 +55,6 @@ const cvDownload = computed(() => {
       href="mailto:andreshernandez12.1995@gmail.com"
       :title="$t('common.images.dataGmailImage')"
       :aria-label="$t('common.ariaLabel.ariaLabelGmail')"
-      data-cy="button-contact-gmail"
     >
       <NuxtImg
         class="contact-buttons__icon"
@@ -70,14 +67,7 @@ const cvDownload = computed(() => {
         loading="lazy"
       />
     </a>
-    <a
-      id="curriculum"
-      target="_blank"
-      rel="noopener noreferrer"
-      :href="cvDownload"
-      download
-      data-cy="button-contact-cv"
-    >
+    <a id="curriculum" target="_blank" rel="noopener noreferrer" :href="cvDownload" download>
       <NuxtImg
         class="contact-buttons__icon"
         src="/img/cv.svg"

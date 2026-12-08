@@ -1,13 +1,7 @@
 <template>
-  <section
-    id="personal-data"
-    aria-labelledby="home-title"
-    data-cy="home-description"
-    class="home-description card"
-  >
+  <section id="personal-data" aria-labelledby="home-title" class="home-description card">
     <NuxtImg
       class="home-description__image"
-      data-cy="home-description-image"
       src="/img/andres-front-programador.webp"
       :alt="$t('common.images.dataBodyImage')"
       sizes="220px sm:180px md:240px lg:250px xl:350px"
@@ -16,15 +10,11 @@
       height="175"
       fetchpriority="high"
     />
-    <article class="home-description__data" data-cy="home-description-data">
-      <h1
-        id="home-title"
-        class="home-description__title is-title"
-        data-cy="home-description-data-title"
-      >
+    <article class="home-description__data">
+      <h1 id="home-title" class="home-description__title is-title">
         {{ $t('views.home.homeDescription.title') }}
       </h1>
-      <p class="home-description__subtitle is-subtitle" data-cy="home-description-data-subtitle">
+      <p class="home-description__subtitle is-subtitle">
         {{ $t('views.home.homeDescription.subtitle') }}
       </p>
 

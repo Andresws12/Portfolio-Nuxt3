@@ -1,3 +1,6 @@
 /dist
 /coverage
 cache/*
+/playwright-report
+/test-results
+/screenshots

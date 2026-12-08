@@ -1,5 +1,6 @@
 # Bitácora 2026-12
 
+* [Paso 9: Playwright, CI y presupuesto de rendimiento](2026-12-08-paso9-pruebas-ci.md) - e2e con axe por ruta y tema, servidor que imita Cloudflare Pages, CI nuevo, Dependabot, presupuesto de Lighthouse y ayudas para la IA
 * [Paso 8: rendimiento, caché y cabeceras de seguridad](2026-12-08-paso8-rendimiento.md) - CSP por hash generada en el build, cabeceras de seguridad, LCP con prioridad, hidratación diferida y validación en producción
 * [Paso 7: tokens, foco visible, movimiento y contraste](2026-12-08-paso7-tokens.md) - tokens.css, regla estricta de Stylelint, foco, reduced-motion, contraste AA en tres temas y reflujo a 320 px
 * [Paso 6: SEO con composable, grafo schema.org y prueba del HTML](2026-12-08-paso6-seo.md) - usePageSeo, Open Graph con imagen, JSON-LD coherente, rel=me y 80 pruebas incluida la del HTML generado
