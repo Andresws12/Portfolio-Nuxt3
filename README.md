@@ -11,7 +11,7 @@ Prioridades, en este orden: **SEO, accesibilidad (WCAG 2.2 AA), código limpio y
 | Framework | Nuxt 4 (Vue 3, TypeScript), generación estática con `nuxt generate` |
 | i18n | `@nuxtjs/i18n` (es por defecto, en bajo `/en/`, `hreflang` y 301 desde las URL antiguas) |
 | SEO | `@nuxtjs/robots`, `@nuxtjs/sitemap`, `nuxt-schema-org` y un composable propio (`usePageSeo`) |
-| Estilos | CSS custom properties (`app/assets/styles/tokens.css`), SCSS solo para anidamiento BEM |
+| Estilos | CSS custom properties (`app/assets/styles/tokens.css` y `themes.scss`), SCSS solo para anidamiento BEM |
 | Imágenes | `@nuxt/image` (IPX en el build) |
 | Calidad | ESLint (con `vuejs-accessibility`), Stylelint estricto de tokens, Prettier, `vue-tsc` |
 | Pruebas | Vitest (unitarias y HTML generado), Playwright + axe (e2e), Lighthouse con presupuesto |
@@ -50,7 +50,7 @@ Las pruebas e2e y el presupuesto necesitan `pnpm generate` antes. En local usan 
 
 ```
 app/
-  assets/styles/   tokens.css y SCSS global
+  assets/styles/   tokens.css, themes.scss y SCSS global
   components/ui/   piezas de interfaz (cabecera, temas, idioma, saltos)
   features/        profile, experience, projects (un directorio por funcionalidad)
   composables/     usePageSeo, useTheme, useWorks
@@ -67,7 +67,7 @@ Añadir un trabajo: una entrada en `app/data/works.ts`, su logotipo en `public/i
 
 ## Reglas del proyecto
 
-- Ningún texto visible fuera de `i18n/locales/`; ningún color, espacio, radio, sombra o duración fuera de `tokens.css` (lo impone Stylelint).
+- Ningún texto visible fuera de `i18n/locales/`; ningún color, espacio, radio, sombra o duración fuera de `tokens.css` y `themes.scss` (lo impone Stylelint).
 - Navegación con enlaces reales (`<NuxtLink>`), nunca botón más `router.push`.
 - Cada cambio de interfaz cumple la [definición de hecho](brain/process/definition-of-done.md) (SEO, accesibilidad, i18n, rendimiento).
 - Commits en inglés con Conventional Commits; documentación en español.

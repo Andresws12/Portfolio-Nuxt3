@@ -1,6 +1,7 @@
 # Log
 
 ## 2026-12-08
+- Fase C del rediseño hecha (componentes y páginas, tema por sistema): plan del rediseño actualizado y bitácora `rediseno-fase-c`.
 - Q12 resuelta (tema inicial por preferencia del sistema); plan del rediseño con «Cómo retomar»; `pnpm contrast`; `AGENTS.md` y README al día.
 - Dirección visual B aprobada y documentada con capturas (`design/reference/`); plan de implementación del rediseño (`/product/redesign-plan.md`); fase B hecha (tokens y fuentes en la app, bitácora `fase-b-fundamentos`).
 - Dirección visual del rediseño y prototipo estático en `design/prototype/` (rama `redesign`).

@@ -66,4 +66,3 @@ Medido (Chrome, 390 y 1280 px): axe WCAG 2.2 AA sin violaciones en los tres tema
 # Pendiente de decidir
 
 - Enfoque alternativo de la tarjeta de experiencia (p. ej. años en la empresa actual).
-- Colores del escenario SVG: pasarlos a tokens.

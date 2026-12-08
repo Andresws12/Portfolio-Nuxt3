@@ -4,7 +4,7 @@ title: Plan de implementación del rediseño
 description: Estado, cómo retomar en una sesión nueva, decisiones vigentes y fases B (hecha), C (componentes) y D (verificación) del rediseño visual en la rama redesign.
 tags: [diseno, frontend, plan]
 status: draft
-generated: { by: claude-code/sonnet-5.5, at: 2026-12-08T21:30:00Z }
+generated: { by: claude-code/fable-5.2, at: 2026-12-08T18:05:00Z }
 ---
 
 Punto de entrada del rediseño. Dirección aprobada y capturas: [dirección visual](/product/visual-direction.md). Límites que no se rompen: [traspaso](/product/visual-iteration-handoff.md) y [definición de hecho](/process/definition-of-done.md).
@@ -13,16 +13,16 @@ Punto de entrada del rediseño. Dirección aprobada y capturas: [dirección visu
 |---|---|---|
 | A | Prototipo estático y aprobación visual | hecha (2026-12-08) |
 | B | Fundamentos: tokens y fuentes en la app | hecha y commiteada en `redesign` (2026-12-08) |
-| C | Componentes y páginas | **siguiente** |
-| D | Verificación y cierre | pendiente |
+| C | Componentes y páginas | hecha, sin commitear (2026-12-08); ver [bitácora](/bitacora/2026-12/2026-12-08-rediseno-fase-c.md) |
+| D | Verificación y cierre | **siguiente** |
 
 # Cómo retomar (sesión nueva)
 
 1. Rama `redesign` (sale de `main`; no está fusionada ni subida). `git log --oneline main..redesign` muestra lo hecho. Ejecuta `node tools/brain-status.mjs`.
 2. Lee, en este orden: este concepto, [dirección visual](/product/visual-direction.md) (mira las capturas de `design/reference/`) y la última entrada de la bitácora. Abre el prototipo: `xdg-open design/prototype/index.html` (`?theme=light|dark|multicolor`).
-3. Qué ya está en la app: fuentes Bricolage y Familjen, `tokens.css` con la paleta nueva (nombres antiguos como alias), aurora de fondo y titulares con fuente de display. Los componentes siguen siendo los antiguos: eso es la fase C.
-4. Qué NO está: el hero nuevo, el escenario del personaje, los tiles, los logos en silueta, el pie de página, el movimiento nuevo y el tema inicial por preferencia del sistema.
-5. Línea base para comparar (con los componentes antiguos y los tokens nuevos): 81 unitarias, 73 del HTML, 64 e2e; LCP 1,58 s, JS 348 KB, imágenes 173 KB, CLS 0; `pnpm contrast` con 0 textos bajo el límite.
+3. Qué ya está en la app: todo lo de las fases B y C (tokens en `tokens.css` y `themes.scss`, tema por sistema, cabecera, pie, hero con escenario, tiles, detalle y movimiento).
+4. Qué falta: la fase D (ADR de cierre, comparación con la línea base, capturas de referencia nuevas) y la revisión visual del detalle de trabajo y de la página de error, que no tenían prototipo.
+5. Medido tras la fase C: 81 unitarias, 73 del HTML, 65 e2e; portada con LCP 2,55 s (antes 1,58 s: ahora el LCP es el personaje), JS 347 KB, imágenes 241 KB, CLS 0; `pnpm contrast` con 0 textos bajo el límite.
 
 ## Entorno (lo que cuesta descubrir)
 
@@ -35,10 +35,10 @@ Punto de entrada del rediseño. Dirección aprobada y capturas: [dirección visu
 # Decisiones vigentes
 
 - Rediseño completo, propuesta B (evolución de la identidad actual); tres temas y es/en se mantienen. Detalle y fechas en [dirección visual](/product/visual-direction.md).
-- **Tema inicial: sigue la preferencia del sistema** (decidido por el usuario el 2026-12-08); el conmutador manual lo sobrescribe durante la visita, sin almacenamiento (ADR 0007, punto 6). Aún no implementado.
+- **Tema inicial: sigue la preferencia del sistema** (decidido por el usuario el 2026-12-08); el conmutador manual lo sobrescribe durante la visita, sin almacenamiento (ADR 0007, punto 6). Implementado en la fase C.
 - Sin dependencias nuevas de animación; sin ADR previa no entra ninguna librería (ADR 0007).
 
-# C. Componentes (orden propuesto)
+# C. Componentes (hecha; se conserva como registro del diseño)
 
 0. Antes de empezar: leer `tests/e2e/*.spec.ts` y `tests/e2e/support/site.ts` (consultan por rol y nombre accesible y asumen tema inicial oscuro: habrá que adaptarlos). Transición de tema circular acotada a un cambio de tema (clase temporal en `html`), sin afectar a las transiciones de ruta de Nuxt. El personaje es candidato a LCP: sin `loading="lazy"`, con `width` y `height`.
 1. **Tema inicial por preferencia del sistema + cabecera + pie.** Diseño propuesto (sin JS en el primer pintado, sin parpadeo y sin tocar la CSP):
