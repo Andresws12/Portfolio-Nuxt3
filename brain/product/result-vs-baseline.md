@@ -28,8 +28,8 @@ Línea base: [baseline](/product/baseline.md), servidor Node local, Lighthouse 1
 
 # Lo que empeoró o no mejoró
 
-- El JS creció un 5 %: i18n completo, JSON-LD y la nueva estructura. No se probó `bundle.dropMessageCompiler` (P7 de la [auditoría de rendimiento](/product/audit-performance-prod.md)).
-- La home sigue con un LCP de 1,7 s, el peor de las rutas; la foto se sirve más grande de lo que se ve.
+- El JS creció un 5 %: i18n completo, JSON-LD y la nueva estructura. Se probó `i18n.bundle` con `runtimeOnly` y `dropMessageCompiler` (−16 KB, −4,6 KB gzip): provoca desajustes de hidratación, así que se descartó (P7 de la [auditoría de rendimiento](/product/audit-performance-prod.md)).
+- Tras revisar un informe de PageSpeed (2026-12-08, 100/100/100/100) quedaban dos avisos propios y uno ajeno: JS sin usar en el chunk de entrada (38 KiB, de Vue/router/i18n), la foto de la home servida a 440 px para mostrarse a 175 px (corregido: `sizes` retirado, 175 px y 350 px para 2×; LCP local 1,8 → 1,4 s) y el `beacon.min.js` de Cloudflare Web Analytics (caché y JS antiguo, 4 y 10 KiB; se elimina desactivando Web Analytics en Cloudflare).
 
 # No medido
 
