@@ -1,0 +1,6 @@
+# Bitácora 2026-12
+
+* [Paso 2: plataforma y cadena de calidad](2026-12-08-paso2-plataforma.md) - Node 22.23.4, pnpm 12, Nuxt 4.7.1 y módulos, ESLint 10, Stylelint 18, tipos con TS 6.0.3; pnpm check en verde.
+* [Cambio de base a origin/main y línea base rehecha](2026-12-08-base-origin-main.md) - La remota tiene otra historia ya migrada a Nuxt 4; rama modernize-v2 y medidas nuevas.
+* [Paso 1 parcial: línea base y rama modernize](2026-12-08-paso1-linea-base.md) - Commit del estado previo, rama modernize, build verificado y HTML medido; faltan Lighthouse y axe.
+* [Preparación de la modernización: cerebro, auditoría, ADR y plan](2026-12-08-preparacion-modernizacion.md) - Se crea el cerebro digital del portfolio con auditoría del código, ocho ADR en borrador, investigación con fuentes y un plan de diez pasos; no se toca código de la app.

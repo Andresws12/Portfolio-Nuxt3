@@ -34,7 +34,6 @@ export default defineNuxtConfig({
     },
   },
   i18n: {
-    vueI18n: './nuxt-i18n.ts',
     baseUrl: 'https://andres-hernandez.com',
     defaultLocale: 'es-ES',
     strategy: 'prefix_and_default',

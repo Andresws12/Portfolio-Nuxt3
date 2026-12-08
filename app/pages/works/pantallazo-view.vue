@@ -13,7 +13,10 @@ useSeoMeta({
   ogTitle: i18n.t('views.works.pantallazo.seo.title'),
   description: i18n.t('views.works.pantallazo.seo.description'),
   ogDescription: i18n.t('views.works.pantallazo.seo.description'),
-  keywords: i18n.t('views.works.pantallazo.seo.keywords'),
+})
+
+useHead({
+  meta: [{ name: 'keywords', content: i18n.t('views.works.pantallazo.seo.keywords') }],
 })
 
 useSchemaOrg([
@@ -33,8 +36,9 @@ useSchemaOrg([
     <h4>{{ $t('views.works.pantallazo.coolProjects') }}</h4>
     <ul>
       <li>
-        <strong>{{ $t('views.works.pantallazo.posTitle') }}</strong
-        >{{ $t('views.works.pantallazo.pos') }}
+        <strong>{{ $t('views.works.pantallazo.posTitle') }}</strong>{{
+          $t('views.works.pantallazo.pos')
+        }}
       </li>
       <li>
         <strong>{{ $t('views.works.pantallazo.wordpressTitle') }}</strong>

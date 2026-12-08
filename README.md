@@ -183,7 +183,7 @@ I have prepared simple testing and formatting commands to make our project more 
    - Check all (Lint, stylelint and format)
 
    ```sh
-   pnpm check:all
+   pnpm check
    ```
 
    - Check and fix all (Lint, stylelint and format)

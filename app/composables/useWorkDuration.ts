@@ -1,6 +1,5 @@
 import { computed, unref } from 'vue'
 import type { MaybeRef } from 'vue'
-import { useI18n } from 'vue-i18n'
 
 interface WorkDuration {
   startDate: MaybeRef<string | undefined>

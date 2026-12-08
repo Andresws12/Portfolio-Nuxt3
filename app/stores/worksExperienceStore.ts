@@ -1,4 +1,3 @@
-import { useI18n } from 'vue-i18n' // Assuming you're using useI18n
 import { workImageHeight } from '@/models/ImagesHeight'
 
 export const useWorksExperienceStore = defineStore('worksExperienceStore', () => {
