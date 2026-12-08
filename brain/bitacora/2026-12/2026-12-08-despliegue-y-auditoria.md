@@ -13,6 +13,7 @@ generated: { by: claude-code/fable-5.2, at: 2026-12-08T18:41:29Z }
 - Analizados cuatro ficheros aportados por el usuario (informe accessScan, Project Wallace, HAR y un JSON de Lighthouse) y medida producción con Lighthouse móvil: portada 0,99 / 1 / 1 / 1, LCP 2,1 s, CLS 0.
 - Todo documentado en la [auditoría tras el rediseño](/product/audit-post-redesign.md): hallazgos RS, RA, RC y RP, veredicto de cada uno y tres lotes de trabajo.
 - Lote 1 de la auditoría aplicado en local (ver su tabla de estado); los PDF del CV no se comprimen porque la herramienta disponible les quita el etiquetado.
+- Lote 1 en producción (`9cb0ed1`) y lote 3 investigado: duplicación de CSS = artefacto de medida, avisos de `main` no reproducidos, composición del JS medida.
 
 # Decisiones
 
@@ -21,11 +22,12 @@ generated: { by: claude-code/fable-5.2, at: 2026-12-08T18:41:29Z }
 
 # Siguiente
 
-- Commit y despliegue del lote 1 cuando el usuario lo pida; después, lotes 2 y 3.
+- Lote 2 cuando el usuario dé el enfoque del texto y decida sobre los logos; valorar el recorte de i18n (RP1) tras leer su documentación.
 - Fase D del [plan del rediseño](/product/redesign-plan.md): ADR de cierre y comparación con la línea base.
 
 # Bloqueos y preguntas
 
+- El presupuesto de Lighthouse falló una vez en el CI (portada 0,92) y pasó al repetirlo (0,98) sin cambios: ruido del runner, a vigilar.
 - El JSON de Lighthouse aportado analizó la página del visor, no el sitio.
 - Pendiente del usuario: enfoque del texto de presentación (RS2), logos en temas oscuros (RA6) y bots de IA (Q6).
 - Sin datos de Search Console ni de usuarios reales.

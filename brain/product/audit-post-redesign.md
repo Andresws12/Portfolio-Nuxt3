@@ -80,9 +80,17 @@ Ya correcto: especificidad y complejidad de selectores bajas, sin `@import`, sin
 
 | Lote | Estado (2026-12-08) |
 |---|---|
-| 1 | Hecho en local, sin commitear: RS1, RS4, RS5, RS6 (iconos desde el retrato; sin SVG), RS7 (sin imágenes y con `lastmod`), RA1 (un solo enlace de salto, sin `<nav>`), RA3, RA5 (correo), RA7, RP2 (solo la caché) y RP3. Medido después: portada 0,98 / 1 / 1 / 1, LCP 2,48 s en local simulado, CLS 0; 81 unitarias, 73 del HTML, 65 e2e y contraste en verde |
+| 1 | Hecho y en producción (`9cb0ed1`): RS1, RS4, RS5, RS6 (iconos desde el retrato; sin SVG), RS7 (sin imágenes y con `lastmod`), RA1 (un solo enlace de salto, sin `<nav>`), RA3, RA5 (correo), RA7, RP2 (solo la caché) y RP3. Medido después: portada 0,98 / 1 / 1 / 1, LCP 2,48 s en local simulado, CLS 0; 81 unitarias, 73 del HTML, 65 e2e y contraste en verde |
 | 1, no hecho | RS8: Ghostscript reduce los PDF pero les quita el etiquetado de accesibilidad; mejor reexportarlos desde el documento original con la foto más pequeña |
-| 2 y 3 | Pendientes |
+| 2 | Pendiente del usuario |
+| 3 | Investigado (2026-12-08), ver abajo; sin cambios de código |
+
+## Resultado del lote 3
+
+- **RC1, cerrado como artefacto de medida.** Sobre la portada generada: el CSS en línea solo tiene un 31 % de declaraciones y un 10 % de selectores repetidos (lo normal en CSS por componente: `display: flex`, `gap`…); sumando las hojas enlazadas `disabled`, que repiten lo mismo, sale 53 % y 44 %, que es lo que mide Wallace. RC3: el CSS real de la portada son 17 KB en línea.
+- **RA2, no reproducido.** axe con las reglas de buenas prácticas (landmarks incluidos) da 0 violaciones en la portada y en una página de empresa; la estructura es `header`, `main`, `footer` como hermanos. Se cierra salvo que otra herramienta dé la causa.
+- **RP1, composición del JS de 320 KB (mapa de código, sin comprimir):** Vue 87 KB (27 %), Nuxt 51 KB (16 %), internacionalización 78 KB (25 %: `@nuxtjs/i18n` 24, compilador de mensajes 16,5, `@intlify/core-base` 16, `vue-i18n` 14, compartido 7), `vue-router` 23 KB, `unhead` 22 KB, reglas de ruta 4,4 KB (las redirecciones antiguas viajan al cliente). `@nuxt/hints` y schema.org no están en el cliente.
+- **Conclusión de RP1 (propuesta):** dos tercios son la base del framework. Lo recortable sin cambiar de arquitectura es poco: el compilador de mensajes (≈16 KB, ≈5 KB comprimidos) si los mensajes se precompilan, y las redirecciones (4,4 KB) si pasan a `public/_redirects`. Ambas opciones están sin verificar en la documentación de `@nuxtjs/i18n` 10 y de Nitro; con rendimiento 0,98–0,99 la ganancia esperable en LCP es pequeña.
 
 # Lotes de trabajo (propuesta)
 
