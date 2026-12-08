@@ -1,3 +1,5 @@
+import { works } from './app/data/works'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
@@ -5,7 +7,6 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxt/hints',
     '@nuxtjs/i18n',
-    '@pinia/nuxt',
     'nuxt-schema-org',
     '@nuxtjs/robots',
     '@nuxtjs/sitemap',
@@ -18,7 +19,14 @@ export default defineNuxtConfig({
     compressPublicAssets: true,
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/en-US', '/robots.txt', '/sitemap_index.xml'],
+      // `/es-ES/...` duplicates `/...`; kept until the 301 redirects of step 5.
+      routes: [
+        '/',
+        '/en-US',
+        '/robots.txt',
+        '/sitemap_index.xml',
+        ...works.map((work) => `/es-ES/works/${work.slug}`),
+      ],
     },
   },
   routeRules: {
@@ -32,7 +40,10 @@ export default defineNuxtConfig({
       viewport: 'width=device-width, initial-scale=1',
     },
   },
-  components: [{ path: '~/components', pathPrefix: false }],
+  components: [
+    { path: '~/components', pathPrefix: false },
+    { path: '~/features', pathPrefix: false },
+  ],
   css: ['assets/styles/main.scss'],
   site: {
     baseURL: 'https://andres-hernandez.com/',
@@ -40,6 +51,12 @@ export default defineNuxtConfig({
     name: 'Andres Felipe Hernandez Galindo - Website',
     autoI18n: true,
     trailingSlash: true,
+  },
+  runtimeConfig: {
+    public: {
+      // Fixed at build time so server and client agree on «today» (the site is static).
+      buildDate: new Date().toISOString().slice(0, 10),
+    },
   },
   compatibilityDate: '2025-07-15',
   eslint: {

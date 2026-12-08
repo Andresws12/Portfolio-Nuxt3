@@ -13,15 +13,6 @@ const withTrailingSlash = (url?: string) => {
   return parsed.toString()
 }
 
-const mainStore = useMainStore()
-
-const theme = computed(() => mainStore.theme)
-const isMounted = ref(false)
-
-onMounted(() => {
-  isMounted.value = true
-})
-
 useHead({
   htmlAttrs: {
     lang: i18nHead.value.htmlAttrs!.lang || 'es',
@@ -45,7 +36,7 @@ useSchemaOrg([
   definePerson({
     email: 'andreshernandez12.1995@gmail.com',
     jobTitle: i18n.t('views.home.homeDescription.subtitle'),
-    worksFor: i18n.t('common.works.iskaypet.name'),
+    worksFor: i18n.t('works.iskaypet.name'),
     image: '/img/andres-front-programador.webp',
     sameAs: ['https://github.com/Andresws12'],
   }),
@@ -63,13 +54,10 @@ useSeoMeta({
 </script>
 
 <template>
-  <div :class="isMounted ? theme : 'dark'" class="app-container site">
+  <NuxtRouteAnnouncer />
+  <NuxtLayout>
     <NuxtPage />
-    <ButtonTranslation />
-    <TechnologiesIcons />
-    <ToggleThemeButton />
-    <CharacterMe />
-  </div>
+  </NuxtLayout>
 </template>
 
 <style lang="scss">

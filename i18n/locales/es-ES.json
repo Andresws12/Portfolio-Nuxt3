@@ -1,12 +1,121 @@
 {
+  "works": {
+    "iskaypet": {
+      "name": "Grupo IskayPet",
+      "role": "Programador Front-end Senior",
+      "logoAlt": "Iskaypet logo",
+      "pageTitle": "En Iskaypet 🐾",
+      "intro": "Me sumergí de lleno en el mundo del ecommerce, trabajando en las webs de Tiendanimal y Kiwoko, que están montadas en Salesforce. Pero seguimos avanzando. Estamos en plena misión de migrar toda la arquitectura a Headless con Next.js, y como referente de Next.js en el equipo, me encargo de investigar, estandarizar y crear los proyectos base para esta gran aventura.",
+      "projectsHeading": "Proyectos destacados:",
+      "seo": {
+        "title": "Experiencia en Iskaypet - Andrés Felipe Hernández Galindo",
+        "description": "Conoce mi trabajo y proyectos en Iskaypet como programador front end. Desarrollo y mantenimiento de aplicaciones web y más.",
+        "keywords": "Iskaypet, programador front end senior, proyectos, desarrollo web"
+      },
+      "highlights": {
+        "ecommerce": {
+          "title": "Ecommerce Tiendanimal y Kiwoko:",
+          "text": "Trabajo diariamente con Salesforce, Jquery, JavaScript y Sass. ¡Un cóctel tecnológico!"
+        },
+        "componentLibrary": {
+          "title": "Librería de componentes para el Design System de Tiendanimal:",
+          "text": "Este lo he creado desde cero, usando React, Rollup y Sass. También he metido lint, jest, stylelint y Vitest para que todo quede perfecto."
+        },
+        "ssrProject": {
+          "title": "Migración de Salesforce a Next.js:",
+          "text": "Trabajamos en el cambio de Salesforce a Next.js con TypeScript, Zod, Sass y tRPC. Para esto se crearon las primeras bases, con todo lo básico y toda la observabilidad con Grafana Faro, trazas y logs de errores, creando dashboards base. Tras esto creamos la primera página headless para la sección de 'Mis Pedidos', resultando en un éxito, con un buen control de errores, visibilidad completa y excelente compatibilidad con el resto de páginas en headless, autenticación, componentes comunes, estilos, etc."
+        }
+      }
+    },
+    "cloudappi": {
+      "name": "CloudAPPI",
+      "role": "Programador Front-end",
+      "logoAlt": "CloudAPPI logo",
+      "pageTitle": "Aventuras en Cloudappi 🌩️",
+      "intro": "En Cloudappi, me convertí en un experto tecnológico, creando aplicaciones web con VUE 3, Angular y .NET Core. Vivíamos el método SCRUM a tope y trabajé con herramientas potentes como GitLab, Redmine, Odoo y Jira. Ya fuera un proyecto grande o pequeño, ahí estaba yo, aportando valor con Bootstrap, Buefy y Bulma, y claro, asegurándome de que todo estuviera en su punto con pruebas e2e y unitarias.",
+      "projectsHeading": "Proyectos apasionantes:",
+      "seo": {
+        "title": "Experiencia en CloudAPPI - Andrés Felipe Hernández Galindo",
+        "description": "Descubre mi trayectoria en CloudAPPI como programador front end. Participación en diversos proyectos y aplicaciones web.",
+        "keywords": "CloudAPPI, programador front end, proyectos, desarrollo web"
+      },
+      "highlights": {
+        "simulation": {
+          "title": "Simulador para obtener preofertas con un mapa:",
+          "text": "Trabajé con Vue 3, Bulma y TypeScript. ¡Era como construir un sistema de navegación, pero para instalaciones!"
+        },
+        "mapManagement": {
+          "title": "Gestión de mapa para puntos con datos:",
+          "text": "Este proyecto fue todo sobre Blazor y Bootstrap. ¡Como un cartógrafo, pero de datos!"
+        },
+        "listing": {
+          "title": "Listado y gestión de información:",
+          "text": "Me sumergí en Angular y TypeScript para este. ¡Era como ser bibliotecario, pero de datos!"
+        }
+      }
+    },
+    "star": {
+      "name": "Star",
+      "role": "Programador Front-end",
+      "logoAlt": "Star logo",
+      "pageTitle": "Mi Experiencia en STAR Group 🌟",
+      "intro": "Al unirme a STAR Group, mi primer trabajo en una empresa importante, pude demostrar mis habilidades en Vue 2 y .NET Core. Éramos un grupo amante del SCRUM, y tuve la oportunidad de trabajar con GitLab y Jira. Ya fuera un proyecto gigante o una mini-aplicación, yo aportaba soluciones creativas con Bootstrap, Buefy y Bulma. Y puedes apostar que me aseguré de que todo estuviera perfecto con pruebas e2e y unitarias.",
+      "projectsHeading": "Proyectos en los que pude crecer profesionalmente:",
+      "seo": {
+        "title": "Experiencia en STAR Group - Andrés Felipe Hernández Galindo",
+        "description": "Mi paso por STAR Group como Programador front end. Involucrado en múltiples proyectos y aplicaciones web.",
+        "keywords": "STAR Group, Programador front end, proyectos, aplicaciones web"
+      },
+      "highlights": {
+        "smartSearch": {
+          "title": "Buscador inteligente: ",
+          "text": "Participé en la creación y mantenimiento de este proyecto, que fue desarrollado con Vue 2, Bulma, Buefy, Cypress y Jest."
+        },
+        "techService": {
+          "title": "App de servicio técnico para mecánicos: ",
+          "text": "Fui uno de los Programadores en este proyecto, construido usando Vue 2, Bulma, Buefy, Cypress y Jest."
+        },
+        "productListing": {
+          "title": "Listado de productos con filtrado inteligente: ",
+          "text": "Colaboré en la creación y mantenimiento de este proyecto, hecho con Vue 2, Bulma, Buefy, Cypress y Jest."
+        },
+        "dataManager": {
+          "title": "Gestor de datos para el listado de productos: ",
+          "text": "Este fue un proyecto en el que participé, todo sobre .NET y Bootstrap."
+        },
+        "wholesale": {
+          "title": "Tienda para clientes al por mayor: ",
+          "text": "Fui uno de los colaboradores en este proyecto, otra obra maestra en .NET y Bootstrap."
+        }
+      }
+    },
+    "pantallazo": {
+      "name": "Pantallazo Azul",
+      "role": "Programador Front-end",
+      "logoAlt": "Pantallazo Azul logo",
+      "pageTitle": "Mi Etapa en Pantallazo Azul 🖥️",
+      "intro": "Mi primer trabajo en tecnología fue en Pantallazo Azul, ¡y vaya si aprendí de todo! Era el responsable de montar PCs, ya fuera un equipo básico o una máquina de alto rendimiento. Pero eso no es todo, también asesoraba sobre componentes tecnológicos a los clientes. ¿Tenías un problema técnico? Yo era tu solucionador. Pero espera, ¡hay más! También participé en el desarrollo de aplicaciones en PHP, instalé cámaras de seguridad y hasta diseñé sitios web en WordPress.",
+      "projectsHeading": "Proyectos de mis inicios:",
+      "seo": {
+        "title": "Experiencia en Pantallazo Azul - Andrés Felipe Hernández Galindo",
+        "description": "Mi inicio en el mundo tech con Pantallazo Azul. Desarrollo de aplicaciones, montaje de equipos y más.",
+        "keywords": "Pantallazo Azul, programador, desarrollo de aplicaciones, montaje de equipos"
+      },
+      "highlights": {
+        "pos": {
+          "title": "TPV web y aplicación web para hoteles en PHP:",
+          "text": "Era el chico del mantenimiento, asegurándome de que todo funcionara como un reloj."
+        },
+        "wordpress": {
+          "title": "Distintas webs de tiendas y estáticas en WordPress:",
+          "text": "Desde tiendas online hasta páginas estáticas, yo era el mago de WordPress que lo hacía todo posible."
+        }
+      }
+    }
+  },
   "duration": {
     "years": "0 años | 1 año | {count} años",
-    "months": "0 meses | 1 mes | {count} meses",
-    "yearsAndMonths": "{years} {months}",
-    "year_one": "1 año",
-    "year_other": "{count} años",
-    "month_one": "1 mes",
-    "month_other": "{count} meses"
+    "months": "0 meses | 1 mes | {count} meses"
   },
   "views": {
     "home": {
@@ -76,95 +185,9 @@
         "description": "Andrés Felipe Hernández Galindo, programador front end senior con más de 6 años de experiencia. Conoce mi trayectoria en empresas como Iskaypet, CloudAPPI, STAR y Pantallazo Azul. Basado en Málaga, España.",
         "keywords": "Andrés Felipe Hernández Galindo, programador front end Senior, Málaga, España, Iskaypet, CloudAPPI, STAR, Pantallazo Azul"
       }
-    },
-    "works": {
-      "iskaypet": {
-        "title": "En Iskaypet 🐾",
-        "intro": "Me sumergí de lleno en el mundo del ecommerce, trabajando en las webs de Tiendanimal y Kiwoko, que están montadas en Salesforce. Pero seguimos avanzando. Estamos en plena misión de migrar toda la arquitectura a Headless con Next.js, y como referente de Next.js en el equipo, me encargo de investigar, estandarizar y crear los proyectos base para esta gran aventura.",
-        "coolProjects": "Proyectos destacados:",
-        "ecommerceTitle": "Ecommerce Tiendanimal y Kiwoko:",
-        "ecommerce": "Trabajo diariamente con Salesforce, Jquery, JavaScript y Sass. ¡Un cóctel tecnológico!",
-        "componentLibraryTitle": "Librería de componentes para el Design System de Tiendanimal:",
-        "componentLibrary": "Este lo he creado desde cero, usando React, Rollup y Sass. También he metido lint, jest, stylelint y Vitest para que todo quede perfecto.",
-        "ssrProjectTitle": "Migración de Salesforce a Next.js:",
-        "ssrProject": "Trabajamos en el cambio de Salesforce a Next.js con TypeScript, Zod, Sass y tRPC. Para esto se crearon las primeras bases, con todo lo básico y toda la observabilidad con Grafana Faro, trazas y logs de errores, creando dashboards base. Tras esto creamos la primera página headless para la sección de 'Mis Pedidos', resultando en un éxito, con un buen control de errores, visibilidad completa y excelente compatibilidad con el resto de páginas en headless, autenticación, componentes comunes, estilos, etc.",
-        "seo": {
-          "title": "Experiencia en Iskaypet - Andrés Felipe Hernández Galindo",
-          "description": "Conoce mi trabajo y proyectos en Iskaypet como programador front end. Desarrollo y mantenimiento de aplicaciones web y más.",
-          "keywords": "Iskaypet, programador front end senior, proyectos, desarrollo web"
-        }
-      },
-      "cloudappi": {
-        "title": "Aventuras en Cloudappi 🌩️",
-        "intro": "En Cloudappi, me convertí en un experto tecnológico, creando aplicaciones web con VUE 3, Angular y .NET Core. Vivíamos el método SCRUM a tope y trabajé con herramientas potentes como GitLab, Redmine, Odoo y Jira. Ya fuera un proyecto grande o pequeño, ahí estaba yo, aportando valor con Bootstrap, Buefy y Bulma, y claro, asegurándome de que todo estuviera en su punto con pruebas e2e y unitarias.",
-        "coolProjects": "Proyectos apasionantes:",
-        "simulationTitle": "Simulador para obtener preofertas con un mapa:",
-        "simulation": "Trabajé con Vue 3, Bulma y TypeScript. ¡Era como construir un sistema de navegación, pero para instalaciones!",
-        "mapManagementTitle": "Gestión de mapa para puntos con datos:",
-        "mapManagement": "Este proyecto fue todo sobre Blazor y Bootstrap. ¡Como un cartógrafo, pero de datos!",
-        "listingTitle": "Listado y gestión de información:",
-        "listing": "Me sumergí en Angular y TypeScript para este. ¡Era como ser bibliotecario, pero de datos!",
-        "seo": {
-          "title": "Experiencia en CloudAPPI - Andrés Felipe Hernández Galindo",
-          "description": "Descubre mi trayectoria en CloudAPPI como programador front end. Participación en diversos proyectos y aplicaciones web.",
-          "keywords": "CloudAPPI, programador front end, proyectos, desarrollo web"
-        }
-      },
-      "pantallazo": {
-        "title": "Mi Etapa en Pantallazo Azul 🖥️",
-        "intro": "Mi primer trabajo en tecnología fue en Pantallazo Azul, ¡y vaya si aprendí de todo! Era el responsable de montar PCs, ya fuera un equipo básico o una máquina de alto rendimiento. Pero eso no es todo, también asesoraba sobre componentes tecnológicos a los clientes. ¿Tenías un problema técnico? Yo era tu solucionador. Pero espera, ¡hay más! También participé en el desarrollo de aplicaciones en PHP, instalé cámaras de seguridad y hasta diseñé sitios web en WordPress.",
-        "coolProjects": "Proyectos de mis inicios:",
-        "posTitle": "TPV web y aplicación web para hoteles en PHP:",
-        "pos": "Era el chico del mantenimiento, asegurándome de que todo funcionara como un reloj.",
-        "wordpressTitle": "Distintas webs de tiendas y estáticas en WordPress:",
-        "wordpress": "Desde tiendas online hasta páginas estáticas, yo era el mago de WordPress que lo hacía todo posible.",
-        "seo": {
-          "title": "Experiencia en Pantallazo Azul - Andrés Felipe Hernández Galindo",
-          "description": "Mi inicio en el mundo tech con Pantallazo Azul. Desarrollo de aplicaciones, montaje de equipos y más.",
-          "keywords": "Pantallazo Azul, programador, desarrollo de aplicaciones, montaje de equipos"
-        }
-      },
-      "star": {
-        "title": "Mi Experiencia en STAR Group 🌟",
-        "intro": "Al unirme a STAR Group, mi primer trabajo en una empresa importante, pude demostrar mis habilidades en Vue 2 y .NET Core. Éramos un grupo amante del SCRUM, y tuve la oportunidad de trabajar con GitLab y Jira. Ya fuera un proyecto gigante o una mini-aplicación, yo aportaba soluciones creativas con Bootstrap, Buefy y Bulma. Y puedes apostar que me aseguré de que todo estuviera perfecto con pruebas e2e y unitarias.",
-        "coolProjects": "Proyectos en los que pude crecer profesionalmente:",
-        "smartSearchTitle": "Buscador inteligente: ",
-        "smartSearch": "Participé en la creación y mantenimiento de este proyecto, que fue desarrollado con Vue 2, Bulma, Buefy, Cypress y Jest.",
-        "techServiceTitle": "App de servicio técnico para mecánicos: ",
-        "techService": "Fui uno de los Programadores en este proyecto, construido usando Vue 2, Bulma, Buefy, Cypress y Jest.",
-        "productListingTitle": "Listado de productos con filtrado inteligente: ",
-        "productListing": "Colaboré en la creación y mantenimiento de este proyecto, hecho con Vue 2, Bulma, Buefy, Cypress y Jest.",
-        "dataManagerTitle": "Gestor de datos para el listado de productos: ",
-        "dataManager": "Este fue un proyecto en el que participé, todo sobre .NET y Bootstrap.",
-        "wholesaleTitle": "Tienda para clientes al por mayor: ",
-        "wholesale": "Fui uno de los colaboradores en este proyecto, otra obra maestra en .NET y Bootstrap.",
-        "seo": {
-          "title": "Experiencia en STAR Group - Andrés Felipe Hernández Galindo",
-          "description": "Mi paso por STAR Group como Programador front end. Involucrado en múltiples proyectos y aplicaciones web.",
-          "keywords": "STAR Group, Programador front end, proyectos, aplicaciones web"
-        }
-      }
     }
   },
   "common": {
-    "works": {
-      "iskaypet": {
-        "name": "Grupo IskayPet",
-        "title": "Programador Front-end Senior"
-      },
-      "cloudappi": {
-        "name": "CloudAPPI",
-        "title": "Programador Front-end"
-      },
-      "star": {
-        "name": "Star",
-        "title": "Programador Front-end"
-      },
-      "pantallazo": {
-        "name": "Pantallazo Azul",
-        "title": "Programador Front-end"
-      }
-    },
     "skips": {
       "skipToMainContent": "Ir al contenido",
       "skipToPersonalData": "Ir a mi información personal",
@@ -179,21 +202,27 @@
       "ariaLabelPersonalData": "Datos personales",
       "ariaLabelLinkedin": "Perfil de Linkedin",
       "ariaLabelGithub": "Perfil de Github",
-      "ariaLabelGmail": "Mi Correo Electrónico"
+      "ariaLabelGmail": "Mi Correo Electrónico",
+      "technologies": "Tecnologías",
+      "themeToggle": "Cambiar tema de color",
+      "skipLinks": "Saltos de página"
     },
     "images": {
       "dataBodyImage": "Andrés Hernández Programador Front-end",
       "dataAnimalsImage": "Animales en low poly",
       "dataGithubImage": "Github logo",
       "dataLinkedinImage": "Linkedin logo",
-      "dataGmailImage": "Gmail logo",
-      "dataIskaypetImage": "Iskaypet logo",
-      "dataCloudappiImage": "CloudAPPI logo",
-      "dataStarImage": "Star logo",
-      "dataPantallazoImage": "Pantallazo Azul logo"
+      "dataGmailImage": "Gmail logo"
     },
     "seo": {
       "author": "Andrés Felipe Hernández Galindo"
+    },
+    "error": {
+      "notFoundTitle": "Página no encontrada",
+      "notFoundText": "La página que buscas no existe o se ha movido.",
+      "genericTitle": "Algo ha fallado",
+      "genericText": "Ha ocurrido un error inesperado. Inténtalo de nuevo más tarde.",
+      "backHome": "Volver al inicio"
     }
   }
 }

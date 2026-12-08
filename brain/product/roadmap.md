@@ -20,7 +20,7 @@ generated: { by: claude-code/fable-5.2, at: 2026-12-08T10:40:00Z }
 | 1 | Línea base medida | rehecha sobre origin/main (2026-12-08); plan por revisar |
 | 2 | Plataforma y cadena de calidad | hecho con salvedades (2026-12-08, sin commit): faltan el hook de formato, Pinia y TS 7 |
 | 3 | Limpieza | hecho (2026-12-08), sin commit |
-| 4 | Estructura, contenido y semántica | pendiente |
+| 4 | Estructura, contenido y semántica | hecho con salvedades (2026-12-08, sin push): sin pie de página, A13 y foco tras navegar |
 | 5 | Internacionalización real | pendiente |
 | 6 | SEO | pendiente |
 | 7 | Tokens, estilos y accesibilidad visual | pendiente |

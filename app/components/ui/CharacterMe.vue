@@ -1,8 +1,7 @@
 <script lang="ts" setup>
 import { Theme } from '@/models/Theme'
 
-const mainStore = useMainStore()
-const currentTheme = computed(() => mainStore.theme)
+const { theme: currentTheme } = useTheme()
 </script>
 
 <template>

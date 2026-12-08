@@ -1,9 +1,7 @@
-<script lang="ts" setup></script>
-
 <template>
   <section
     id="personal-data"
-    :aria-label="$t('common.ariaLabel.ariaLabelPersonalData')"
+    aria-labelledby="home-title"
     data-cy="home-description"
     class="home-description card"
   >
@@ -19,14 +17,18 @@
       fetchpriority="high"
     />
     <article class="home-description__data" data-cy="home-description-data">
-      <h1 class="home-description__title is-title" data-cy="home-description-data-title">
+      <h1
+        id="home-title"
+        class="home-description__title is-title"
+        data-cy="home-description-data-title"
+      >
         {{ $t('views.home.homeDescription.title') }}
       </h1>
-      <h2 class="home-description__subtitle is-subtitle" data-cy="home-description-data-subtitle">
+      <p class="home-description__subtitle is-subtitle" data-cy="home-description-data-subtitle">
         {{ $t('views.home.homeDescription.subtitle') }}
-      </h2>
+      </p>
 
-      <ButtonContact />
+      <ContactLinks />
     </article>
   </section>
 </template>

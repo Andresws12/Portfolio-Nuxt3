@@ -21,13 +21,11 @@ useSchemaOrg([
 </script>
 
 <template>
-  <main id="main-content" :aria-label="$t('common.ariaLabel.ariaLabelMainContent')" class="home">
-    <HomeDescription />
-    <HomeExperience />
-    <HomeTestProjects />
-    <!-- Hidden links for skipping blocks -->
-    <AccessibilitySkips />
-  </main>
+  <div class="home">
+    <ProfileIntro />
+    <ExperienceList />
+    <ProjectList />
+  </div>
 </template>
 
 <style lang="scss" scoped>

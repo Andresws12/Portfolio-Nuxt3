@@ -1,5 +1,6 @@
 # Bitácora 2026-12
 
+* [Paso 4: contenido tipado, ruta dinámica y layout semántico](2026-12-08-paso4-estructura.md) - Datos de trabajos en un fichero, ruta única, fechas con pruebas, Pinia retirada, layout con skip link y enlaces reales
 * [Paso 3: limpieza de código muerto e imports](2026-12-08-paso3-limpieza.md) - Modelos muertos, claves de locale sin uso e imports redundantes borrados; componentes autoimportados sin prefijo de ruta
 * [Despliegue en Cloudflare Pages: 500 con SSR y arreglo con generate](2026-12-08-despliegue-pages.md) - El primer despliegue de main dio 500 en todas las páginas; con pnpm generate el sitio vuelve a servirse.
 * [Paso 2: plataforma y cadena de calidad](2026-12-08-paso2-plataforma.md) - Node 22.23.4, pnpm 12, Nuxt 4.7.1 y módulos, ESLint 10, Stylelint 18, tipos con TS 6.0.3; pnpm check en verde.

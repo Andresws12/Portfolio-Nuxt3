@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-interface Technology {
+interface FloatingIcon {
   name: string
   icon: string
   delay: number
@@ -12,7 +12,7 @@ const POSITION_MARGIN = 10
 const POSITION_RANGE = 80
 const ANIMATION_START_DELAY = 100
 
-const technologies = ref<Technology[]>([
+const technologies = ref<FloatingIcon[]>([
   { name: 'Vue', icon: '/img/tech/vue.svg', delay: 0, duration: 45 },
   { name: 'Angular', icon: '/img/tech/angular.svg', delay: 2, duration: 48 },
   { name: '.NET', icon: '/img/tech/net.svg', delay: 4, duration: 50 },

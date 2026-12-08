@@ -24,17 +24,17 @@ Lectura estática; no se instaló ni compiló nada (el `pnpm-lock.yaml` tiene ca
 
 | # | Sev. | Hallazgo | Dónde | Paso |
 |---|---|---|---|---|
-| C1 | A | ~110 líneas de lógica de fechas **duplicadas** letra a letra, con «meses»/«años» fijos en español y un mes aproximado a 30 días (`Math.ceil` infla la duración) | `CommonCardExperience.vue`, `LayoutWork.vue` | 4 |
-| C2 | A | Modelo de datos por banderas: `hasVue`, `hasAngular`… (siete booleanos, siete bloques `<img v-if>` copiados dos veces). Añadir una tecnología toca cuatro sitios | componentes, store | 4 |
-| C3 | A | El contenido de cada trabajo está repartido entre la store, cuatro páginas `.vue` casi idénticas, `models/ImagesHeight.ts` y los locales. Añadir un trabajo toca cinco ficheros | `pages/works/*`, store | 4 |
-| C4 | M | La store guarda el resultado de `t()` dentro de un `ref`: no reacciona al cambio de idioma. `useI18n()` dentro de una store depende del contexto de quien la llama | `stores/worksExperienceStore.ts` | 4 |
-| C5 | M | Prop única `args` (objeto) + `toRefs(props.args)` + valores por defecto de cadena vacía: se pierde el tipado por prop y la validación; nombre heredado de Storybook | componentes | 4 |
-| C6 | M | Las páginas eligen su dato por índice: `workArgs[1]` | `pages/works/*` | 4 |
-| C7 | M | `ButtonTranslation.vue` usa `changeLanguage` y `locale` que están comentados: rompería al montarse. Hoy no se usa | `components/common/` | 5 |
+| C1 | A | ~110 líneas de lógica de fechas **duplicadas** letra a letra, con «meses»/«años» fijos en español y un mes aproximado a 30 días (`Math.ceil` infla la duración) | `CommonCardExperience.vue`, `LayoutWork.vue` | 4 **Cerrado el 2026-12-08** (paso 4) |
+| C2 | A | Modelo de datos por banderas: `hasVue`, `hasAngular`… (siete booleanos, siete bloques `<img v-if>` copiados dos veces). Añadir una tecnología toca cuatro sitios | componentes, store | 4 **Cerrado el 2026-12-08** (paso 4) |
+| C3 | A | El contenido de cada trabajo está repartido entre la store, cuatro páginas `.vue` casi idénticas, `models/ImagesHeight.ts` y los locales. Añadir un trabajo toca cinco ficheros | `pages/works/*`, store | 4 **Cerrado el 2026-12-08** (paso 4) |
+| C4 | M | La store guarda el resultado de `t()` dentro de un `ref`: no reacciona al cambio de idioma. `useI18n()` dentro de una store depende del contexto de quien la llama | `stores/worksExperienceStore.ts` | 4 **Cerrado el 2026-12-08** (paso 4) |
+| C5 | M | Prop única `args` (objeto) + `toRefs(props.args)` + valores por defecto de cadena vacía: se pierde el tipado por prop y la validación; nombre heredado de Storybook | componentes | 4 **Cerrado el 2026-12-08** (paso 4) |
+| C6 | M | Las páginas eligen su dato por índice: `workArgs[1]` | `pages/works/*` | 4 **Cerrado el 2026-12-08** (paso 4) |
+| C7 | M | `ButtonTranslation.vue` usa `changeLanguage` y `locale` que están comentados: rompería al montarse. Hoy no se usa | `components/common/` | 5 **Cerrado el 2026-12-08** (paso 4): el selector vive en `components/ui/LanguageSwitch.vue`; el `reload` forzado queda para el paso 5 |
 | C8 | B | Código muerto: `utils/colorPalette.ts` (paleta distinta de la real), `models/formUtils/FormRegEx.ts`, `models/user/JokesData.ts`, `models/utils/MediaQueries.ts`, `models/Language.ts`, `models/utils/Code.ts`, `models/icons/fontawesome/`; claves de locale `maintenancePage`, `inputs`, `notifications`, `errors` | varios | 3 **Cerrado el 2026-12-08** (paso 3; H3, H7, P7 ya en el paso 2) |
 | C9 | B | Imports explícitos de componentes que Nuxt autoimporta, e `import { NuxtImg, NuxtPage } from '#components'` añadido en cinco ficheros (`NuxtPage` no se usa en cuatro) | componentes | 3 **Cerrado el 2026-12-08** (paso 3; H3, H7, P7 ya en el paso 2) |
 | C10 | B | Bloques `<script>` y `<style>` vacíos con comentarios `// Code`, `//styles` | varios | 3 **Cerrado el 2026-12-08** (paso 3; H3, H7, P7 ya en el paso 2) |
-| C11 | B | `CommonCardExperience.vue` tiene 380 líneas; el límite objetivo es 150 | — | 4 |
+| C11 | B | `CommonCardExperience.vue` tiene 380 líneas; el límite objetivo es 150 | — | 4 **Cerrado el 2026-12-08** (paso 4) |
 
 # Estilos
 
