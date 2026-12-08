@@ -49,12 +49,12 @@ Lectura estática del código del árbol de trabajo (con los cambios sin commite
 
 | # | Sev. | Hallazgo | Paso |
 |---|---|---|---|
-| R1 | M | La imagen principal de cada página de trabajo (candidata a LCP) lleva `loading="lazy"`; la foto de la home no declara `fetchpriority` ni `preload` | 8 |
-| R2 | M | `server/middleware/cache-control.ts` emite `max-age=N s-maxage=N` **sin coma**: cabecera inválida. Además la regex cachea un año cualquier URL que contenga `.js` o `.css`, tenga o no hash, y el HTML una hora | 8 |
+| R1 | M | La imagen principal de cada página de trabajo (candidata a LCP) lleva `loading="lazy"`; la foto de la home no declara `fetchpriority` ni `preload` | 8 **Cerrado el 2026-12-08** (paso 8) |
+| R2 | M | `server/middleware/cache-control.ts` emite `max-age=N s-maxage=N` **sin coma**: cabecera inválida. Además la regex cachea un año cualquier URL que contenga `.js` o `.css`, tenga o no hash, y el HTML una hora | 8 **Cerrado el 2026-12-08** (paso 8) |
 | R3 | M | `nuxt-delay-hydration` y `nuxt-purgecss`: parches de 2023; comprobar si siguen mantenidos y si hacen falta (ver [stack](/research/nuxt-ecosystem-2026-12.md)): el primero está archivado y el segundo sin versión desde 2022 | 2 |
 | R4 | M | `new Date()` y `toLocaleDateString(undefined)` dentro de un `computed` renderizado en servidor: el texto depende del reloj y del idioma del servidor, distinto del cliente → desajuste de hidratación y contenido prerenderizado que caduca | 4 **Cerrado el 2026-12-08** (paso 4) |
 | R5 | B | `@font-face` sin `unicode-range`, sin `size-adjust` en la alternativa y sin `preload`; peso único declarado pero se usan 300, 400 y negrita | 7 |
-| R6 | B | `densities: [0.5, 1]` en la config de imagen (media densidad en pantallas 2x) y `provider="cloudflare"` repetido en cada `<NuxtImg>`, también en SVG | 8 |
+| R6 | B | `densities: [0.5, 1]` en la config de imagen (media densidad en pantallas 2x) y `provider="cloudflare"` repetido en cada `<NuxtImg>`, también en SVG | 8 **Cerrado el 2026-12-08** (paso 8) |
 | R7 | B | Pinia y una store entera para una lista estática de cuatro elementos | 4 **Cerrado el 2026-12-08** (paso 4) |
 
 # Lo que ya está bien

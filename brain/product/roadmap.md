@@ -24,7 +24,7 @@ generated: { by: claude-code/fable-5.2, at: 2026-12-08T10:40:00Z }
 | 5 | Internacionalización real | hecho y validado en producción (2026-12-08) |
 | 6 | SEO | hecho y validado en producción (2026-12-08); falta la prueba de resultados enriquecidos de Google (manual) |
 | 7 | Tokens, estilos y accesibilidad visual | hecho y validado en producción (2026-12-08); `sass` se mantiene (anidamiento BEM `&__`) |
-| 8 | Rendimiento y caché | pendiente |
+| 8 | Rendimiento y caché | hecho y validado en producción (2026-12-08); revisar el doble `Cache-Control` de `/_nuxt/builds/*` |
 | 9 | Pruebas y CI | pendiente |
 | 10 | Documentación y cierre | pendiente |
 
