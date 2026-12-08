@@ -60,19 +60,19 @@
   --color-on-accent: #313131;
   --color-secondary: #a366ff;
   --color-on-secondary: #1a1a1a;
-  --color-focus: #1a1a66;
+  --color-focus: #4dffff;
   --color-gradient-1: #1a1a66;
   --color-gradient-2: #a366ff;
   --color-gradient-3: #1a8c8c;
 }
 
 .multicolor {
-  --color-bg: #a366ff;
+  --color-bg: #7b24ff;
   --color-text: #e4e4e4;
   --color-surface: #3655b352;
   --color-accent: #4d4dff;
   --color-secondary: #662db3;
-  --color-focus: #884dff;
+  --color-focus: #fff;
   --color-gradient-1: #884dff;
   --color-gradient-2: #662db3;
   --color-gradient-3: #1a8c8c;

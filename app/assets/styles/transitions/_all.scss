@@ -1,10 +1,14 @@
 // Transitions
 .equipment-enter-active {
-  transition: all var(--motion-slow) var(--ease-bounce);
+  transition:
+    transform var(--motion-slow) var(--ease-bounce),
+    opacity var(--motion-slow) var(--ease-bounce);
 }
 
 .equipment-leave-active {
-  transition: all var(--motion-base) var(--ease-out);
+  transition:
+    transform var(--motion-base) var(--ease-out),
+    opacity var(--motion-base) var(--ease-out);
 }
 
 .equipment-enter-from {

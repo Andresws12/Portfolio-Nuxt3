@@ -60,7 +60,7 @@ defineProps<{
 
   &__personal-data {
     padding: 25px;
-    width: -webkit-fill-available;
+    flex: 1;
     border-radius: var(--radius-lg);
     position: relative;
     z-index: 1;

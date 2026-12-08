@@ -29,3 +29,27 @@ body,
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .equipment-enter-active,
+  .equipment-leave-active {
+    transition: opacity var(--motion-base) var(--ease-standard);
+  }
+
+  .equipment-enter-from,
+  .equipment-leave-to {
+    transform: none;
+  }
+}
