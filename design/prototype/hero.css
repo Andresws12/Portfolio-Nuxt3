@@ -1,0 +1,180 @@
+/* Hero: a bento of tiles on the left, the character standing free on the right. */
+.bento {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (width >= 900px) {
+  .bento {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-5);
+  }
+
+  .tile--name {
+    grid-column: 1 / span 8;
+  }
+
+  .stage {
+    grid-column: 9 / span 4;
+    grid-row: 1 / span 2;
+  }
+
+  .tile--facts {
+    grid-column: 1 / span 8;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.tile {
+  position: relative;
+  padding: var(--space-5);
+  border: 1px solid var(--color-tile-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-tile);
+  box-shadow: var(--shadow-tile);
+  backdrop-filter: blur(14px);
+  overflow: clip;
+}
+
+/* Pointer spotlight: --mx / --my are set by app.js */
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(22rem circle at var(--mx, 100%) var(--my, 0%), var(--color-spot), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.tile:hover::before {
+  opacity: 1;
+}
+
+.tile--name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+}
+
+.hello {
+  padding: var(--space-1) var(--space-4);
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+  font-size: var(--step-small);
+}
+
+.name {
+  font-size: var(--step-hero);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.name span {
+  display: block;
+  font-weight: 250;
+  color: var(--color-muted);
+}
+
+.role {
+  font: 600 var(--step-lead) var(--font-display);
+  color: var(--color-teal);
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacts a {
+  display: grid;
+  inline-size: var(--target);
+  block-size: var(--target);
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate var(--dur) var(--ease-pop);
+}
+
+.contacts a:hover {
+  translate: 0 -4px;
+}
+
+.contacts img {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.greet {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.greet img {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.tile--facts {
+  display: grid;
+  gap: var(--space-4);
+  align-content: center;
+}
+
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: baseline;
+}
+
+.years strong {
+  font: 800 clamp(3.5rem, 2.5rem + 4vw, 6rem) / 0.9 var(--font-display);
+  letter-spacing: -0.05em;
+  color: var(--color-violet);
+}
+
+.years span {
+  font: 600 var(--step-lead) / 1.15 var(--font-display);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  white-space: nowrap;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-tile-line);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: var(--step-small);
+}
+
+.stats b {
+  color: var(--color-teal);
+}
+
+@media (width >= 900px) {
+  .stats {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

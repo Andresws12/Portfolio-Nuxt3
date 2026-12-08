@@ -10,6 +10,7 @@ Cada concepto indica qué está verificado en fuente primaria, qué se ha trasla
 * [Cloudflare Pages, imagen de build v3](cloudflare-pages-build-v3.md) - Node y pnpm por defecto, cómo fijarlos, límites de v3 y efecto sobre el preset de Nitro
 * [Migración de la pila Nuxt (2026-12-08)](migration-nuxt-stack-2026-12.md) - Cambios incompatibles de pnpm 10 a 12, Nuxt 4.7, Unhead 3, i18n 10.8, módulos SEO, imagen, hints y Pinia 4, cruzados con el código
 * [Migración de herramientas de calidad (2026-12-08)](migration-quality-tooling-2026-12.md) - ESLint 10, Stylelint 18, Sass, Prettier, TypeScript 7 y estado de Lighthouse, axe y puppeteer-core
+* [Frontend de IA sin "AI slop" (2026-12-08)](ai-frontend-distinctive-design-2026-12.md) - Rasgos de diseño genérico, guía oficial de Anthropic, CSS moderno con soporte, temas como ambientes, movimiento accesible, fuentes OFL y checklist por pantalla
 
 ## Trasladado de investigación previa
 

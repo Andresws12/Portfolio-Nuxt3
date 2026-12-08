@@ -18,7 +18,7 @@ Formato fijo (`- Q<n>. texto`): lo leen el validador y `brain-status`. Al resolv
 
 - Q3. Resuelta. Respuesta del usuario (2026-12-08): idioma bajo path; español principal por el SEO en España. Se aplica la recomendación: español solo en `/`, inglés en `/en/`, 301 desde `/es-ES` y desde las URL antiguas. Nombre de las URL de trabajo decidido en el paso 5: `/works/<id>/` (sin `-view`), con 301 desde las antiguas.
 - Q8. Resuelta. Respuesta del usuario (2026-12-08): Cloudflare Pages, build system v3, Node por defecto del proyecto (22.23.4) y `PNPM_VERSION` en el panel. Ver [Cloudflare Pages v3](/research/cloudflare-pages-build-v3.md). Falta confirmar el preset de Nitro en Pages.
-- Q7. Alcance visual: ¿se mantiene el diseño actual pasándolo a tokens (recomendado para este plan) o se rediseña? ¿Se mantiene la fuente Yantramanav? ¿Hace falta un conmutador manual de tema o basta la preferencia del sistema (recomendado)? Bloquea el paso 7.
+- Q7. Resuelta (2026-12-08: el usuario pide un rediseño completo conservando la idea: tres temas, bilingüe, mostrar su trabajo y su personaje dibujado; fuente, conmutador y tema inicial se deciden en el rediseño). Alcance visual: ¿se mantiene el diseño actual pasándolo a tokens (recomendado para este plan) o se rediseña? ¿Se mantiene la fuente Yantramanav? ¿Hace falta un conmutador manual de tema o basta la preferencia del sistema (recomendado)? Bloquea el paso 7.
 
 # Se resuelven con una prueba o al llegar al paso
 
@@ -30,4 +30,5 @@ Formato fijo (`- Q<n>. texto`): lo leen el validador y `brain-status`. Al resolv
 # Preferencias
 
 - Q6. ¿Se permite a los bots de IA rastrear el sitio (recomendado para un portfolio: sí) y se publica `llms.txt` (opcional; Google lo ignora)? Paso 6.
+- Q12. Resuelta (2026-12-08: el usuario decide que el tema inicial siga la preferencia del sistema; el conmutador la sobrescribe durante la visita). ¿El tema inicial sigue `prefers-color-scheme` o sigue siempre oscuro? Se implementa en la fase C del rediseño.
 - Q11. ¿Se fija `sonnet` como modelo por defecto de este proyecto en `.claude/settings.json`, con advisor para las decisiones (recomendación de la ADR 0002), o se mantiene el predeterminado global del usuario? No bloquea nada.

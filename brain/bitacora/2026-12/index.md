@@ -1,5 +1,7 @@
 # Bitácora 2026-12
 
+* [Rediseño: fase B (tokens y fuentes)](2026-12-08-fase-b-fundamentos.md) - Tokens y fuentes del rediseño en la app sobre los componentes antiguos; línea base verde y contraste medido
+* [Traspaso a la iteración visual](2026-12-08-traspaso-visual.md) - Documento de estado, inventario y límites para empezar el rediseño de la interfaz
 * [Paso 10: documentación y cierre](2026-12-08-paso10-cierre.md) - README real, comparación con la línea base, notas de aplicación en las ADR y verificación desde un clon limpio
 * [Paso 9: Playwright, CI y presupuesto de rendimiento](2026-12-08-paso9-pruebas-ci.md) - e2e con axe por ruta y tema, servidor que imita Cloudflare Pages, CI nuevo, Dependabot, presupuesto de Lighthouse y ayudas para la IA
 * [Paso 8: rendimiento, caché y cabeceras de seguridad](2026-12-08-paso8-rendimiento.md) - CSP por hash generada en el build, cabeceras de seguridad, LCP con prioridad, hidratación diferida y validación en producción

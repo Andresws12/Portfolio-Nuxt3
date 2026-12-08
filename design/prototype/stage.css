@@ -1,0 +1,89 @@
+/* Stage: the character stands free in a scene that changes with the theme. No card. */
+.stage {
+  position: relative;
+  display: grid;
+  min-block-size: 26rem;
+  place-items: end center;
+  isolation: isolate;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: -1;
+  overflow: visible;
+}
+
+.scene > g {
+  display: none;
+  translate: calc(var(--px, 0) * var(--depth, 0) * 1px) calc(var(--py, 0) * var(--depth, 0) * 1px);
+  transition: translate 0.25s var(--ease-out);
+}
+
+.light .scene--light,
+.dark .scene--dark,
+.multicolor .scene--multicolor {
+  display: block;
+}
+
+.ground {
+  position: absolute;
+  inset-inline: 14%;
+  inset-block-end: -1%;
+  block-size: 1.6rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 38%), transparent);
+  z-index: -1;
+}
+
+.char {
+  position: relative;
+  inline-size: min(96%, 24rem);
+  translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px);
+  transition: translate 0.25s var(--ease-out);
+}
+
+.char > img:first-child {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  filter: drop-shadow(0 18px 18px rgb(0 0 0 / 28%));
+}
+
+.accessory {
+  position: absolute;
+  display: none;
+  block-size: auto;
+}
+
+.light .accessory--glasses {
+  display: block;
+  inset: 5.5% auto auto 33.5%;
+  inline-size: 27.2%;
+}
+
+.multicolor .accessory--helmet {
+  display: block;
+  inset: -2.7% auto auto 16.9%;
+  inline-size: 61.3%;
+}
+
+.orbit {
+  position: absolute;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  padding: 0.7rem;
+  border: 1px solid var(--color-tile-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-tile);
+  backdrop-filter: blur(10px);
+  translate: calc(var(--px, 0) * var(--depth) * 1px) calc(var(--py, 0) * var(--depth) * 1px);
+  transition: translate 0.25s var(--ease-out);
+}
+
+.orbit img {
+  inline-size: 100%;
+  block-size: 100%;
+}

@@ -1,0 +1,93 @@
+/* Prototype B tokens: same identity as today (navy / violet / teal, soft surfaces), new composition. */
+@font-face {
+  font-family: Bricolage;
+  src: url('../../app/assets/fonts/Bricolage.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('../../app/assets/fonts/FamiljenGrotesk.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --font-display: Bricolage, 'Trebuchet MS', sans-serif;
+  --font-body: 'Familjen Grotesk', 'Trebuchet MS', sans-serif;
+  --step-hero: clamp(2.75rem, 1.2rem + 6.4vw, 6.5rem);
+  --step-title: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  --step-lead: clamp(1.15rem, 1.05rem + 0.6vw, 1.45rem);
+  --step-body: 1.1rem;
+  --step-small: 0.9rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 72px;
+  --target: 44px;
+  --radius-sm: 12px;
+  --radius-md: 24px;
+  --radius-lg: 36px;
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.45s;
+
+  /* Light: cool paper, indigo ink */
+  --color-bg: #ebf1f4;
+  --color-text: #1b1f3a;
+  --color-muted: #4a5170;
+  --color-tile: #fff;
+  --color-tile-line: rgb(26 26 102 / 10%);
+  --color-accent: #1a1a66;
+  --color-on-accent: #fff;
+  --color-violet: #7340e8;
+  --color-teal: #0f7f7f;
+  --color-focus: #3655b3;
+  --color-spot: rgb(115 64 232 / 14%);
+  --shadow-tile: 0 1px 0 #fff inset, 0 18px 40px -22px rgb(26 26 102 / 35%);
+  --aurora:
+    radial-gradient(40rem 30rem at 12% -8%, rgb(115 64 232 / 20%), transparent 65%),
+    radial-gradient(36rem 28rem at 100% 20%, rgb(54 179 179 / 22%), transparent 65%);
+}
+
+.dark {
+  /* Dark: navy night, teal and violet light */
+  --color-bg: #1b2236;
+  --color-text: #eef1f8;
+  --color-muted: #b4bdd4;
+  --color-tile: rgb(255 255 255 / 6%);
+  --color-tile-line: rgb(255 255 255 / 12%);
+  --color-accent: #36b3b3;
+  --color-on-accent: #0c1a20;
+  --color-violet: #b69cff;
+  --color-teal: #5ed3d3;
+  --color-focus: #4dffff;
+  --color-spot: rgb(166 130 255 / 22%);
+  --shadow-tile: 0 1px 0 rgb(255 255 255 / 8%) inset, 0 24px 48px -24px rgb(0 0 0 / 60%);
+  --aurora:
+    radial-gradient(40rem 30rem at 8% -10%, rgb(163 102 255 / 28%), transparent 65%),
+    radial-gradient(38rem 30rem at 100% 25%, rgb(54 179 179 / 22%), transparent 65%);
+}
+
+.multicolor {
+  /* Multicolor: electric violet with warm yellow */
+  --color-bg: #7b24ff;
+  --color-text: #fff;
+  --color-muted: #e9ddff;
+  --color-tile: rgb(32 8 90 / 28%);
+  --color-tile-line: rgb(255 255 255 / 30%);
+  --color-accent: #ffd23f;
+  --color-on-accent: #20104d;
+  --color-violet: #ffd9ff;
+  --color-teal: #8ff3ee;
+  --color-focus: #fff;
+  --color-spot: rgb(255 255 255 / 20%);
+  --shadow-tile: 0 1px 0 rgb(255 255 255 / 25%) inset, 0 24px 48px -24px rgb(32 8 90 / 70%);
+  --aurora:
+    radial-gradient(42rem 32rem at 5% -5%, rgb(255 80 200 / 45%), transparent 65%),
+    radial-gradient(40rem 32rem at 100% 30%, rgb(40 120 255 / 50%), transparent 65%);
+}

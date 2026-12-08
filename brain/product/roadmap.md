@@ -30,7 +30,7 @@ generated: { by: claude-code/fable-5.2, at: 2026-12-08T10:40:00Z }
 
 # 0. Decisiones previas del usuario
 
-Sin código. Responder en [preguntas abiertas](/product/open-questions.md): Las dos preguntas previas (ficheros sin commitear y `.env`) están resueltas desde el 2026-12-08; idioma bajo path con español en `/` e inglés en `/en/` (decidido) y hosting: Cloudflare Pages v3 (decidido; ver [Cloudflare Pages v3](/research/cloudflare-pages-build-v3.md)) ya no bloquean; **Q7**, el 7. Revisar las ADR y pasar a `stable` las aceptadas.
+Sin código. Responder en [preguntas abiertas](/product/open-questions.md): Las dos preguntas previas (ficheros sin commitear y `.env`) están resueltas desde el 2026-12-08; idioma bajo path con español en `/` e inglés en `/en/` (decidido) y hosting: Cloudflare Pages v3 (decidido; ver [Cloudflare Pages v3](/research/cloudflare-pages-build-v3.md)) ya no bloquean; **alcance visual (resuelto)**, el 7. Revisar las ADR y pasar a `stable` las aceptadas.
 - Aceptación: árbol de trabajo limpio en una rama de trabajo; preguntas previas resueltas.
 - Verificar: `git status --short` vacío (salvo lo nuevo de esta preparación, ya commiteado si el usuario lo decide).
 
@@ -78,7 +78,7 @@ Borrar código muerto, dependencias sin uso, scripts duplicados, imports explíc
 
 # 7. Tokens, estilos y accesibilidad visual
 
-[ADR 0007](/decisions/0007-design-tokens-and-motion.md) y [ADR 0006](/decisions/0006-accessibility.md) puntos 6 a 9 y 12 (requiere Q7 para el alcance visual). `tokens.css`, migración de todos los estilos, regla de Stylelint de valores estrictos, foco visible, objetivos táctiles, móvil primero, tema oscuro por preferencia, movimiento con reduced-motion, iconos SVG con `currentColor`, fuente.
+[ADR 0007](/decisions/0007-design-tokens-and-motion.md) y [ADR 0006](/decisions/0006-accessibility.md) puntos 6 a 9 y 12 (requiere el alcance visual para el alcance visual). `tokens.css`, migración de todos los estilos, regla de Stylelint de valores estrictos, foco visible, objetivos táctiles, móvil primero, tema oscuro por preferencia, movimiento con reduced-motion, iconos SVG con `currentColor`, fuente.
 - Cierra: A3, A5, A9, A10, A12, E1 a E5, R5.
 - Aceptación: ningún color, tamaño, radio, sombra o duración literal fuera de `tokens.css`; contraste AA en los dos temas; sin desplazamiento horizontal a 320 px ni con texto al 200 %.
 - Verificar: `pnpm check` (Stylelint estricto); axe en navegador en claro y oscuro; checklist manual de la [investigación de accesibilidad](/research/accessibility-wcag-22.md).

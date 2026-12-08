@@ -31,7 +31,7 @@ Teclado y foco:
 
 Visual ([ADR 0007](/decisions/0007-design-tokens-and-motion.md)):
 - [ ] Solo tokens semánticos: ningún color, tamaño, radio, sombra o duración literal.
-- [ ] Contraste 4,5:1 en texto y 3:1 en lo no textual, en claro y en oscuro.
+- [ ] Contraste 4,5:1 en texto y 3:1 en lo no textual, en los tres temas; sobre vidrio o degradado, `pnpm contrast`.
 - [ ] Objetivos de 24×24 px como mínimo; 44 px en acciones principales.
 - [ ] Sin desplazamiento horizontal a 320 px ni con texto al 200 %.
 - [ ] Animación solo con `transform` y `opacity`, con alternativa en `prefers-reduced-motion`.

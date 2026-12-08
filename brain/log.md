@@ -1,6 +1,12 @@
 # Log
 
 ## 2026-12-08
+- Q12 resuelta (tema inicial por preferencia del sistema); plan del rediseño con «Cómo retomar»; `pnpm contrast`; `AGENTS.md` y README al día.
+- Dirección visual B aprobada y documentada con capturas (`design/reference/`); plan de implementación del rediseño (`/product/redesign-plan.md`); fase B hecha (tokens y fuentes en la app, bitácora `fase-b-fundamentos`).
+- Dirección visual del rediseño y prototipo estático en `design/prototype/` (rama `redesign`).
+- Nuevo `/research/ai-frontend-distinctive-design-2026-12.md`: diseño distintivo con IA, CSS moderno, fuentes OFL y checklist anti-slop para el rediseño.
+- Q7 resuelta: rediseño completo conservando la idea (tres temas, es/en, trabajos y personaje).
+- Creado el traspaso a la iteración visual (`/product/visual-iteration-handoff.md`).
 - Paso 10: README reescrito, comparación con la línea base (`/product/result-vs-baseline.md`) y notas de aplicación en las ADR 0003, 0006, 0007 y 0008.
 - Análisis de rendimiento en producción (HAR y Lighthouse): `/product/audit-performance-prod.md`.
 - Paso 2 hecho con salvedades; avisos de Q3 y Q8 limpiados.

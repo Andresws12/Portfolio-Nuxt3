@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prototipo B · Andrés Felipe Hernández Galindo</title>
+    <link rel="preload" href="../../app/assets/fonts/Bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="hero.css" />
+    <link rel="stylesheet" href="stage.css" />
+    <link rel="stylesheet" href="tiles.css" />
+    <link rel="stylesheet" href="motion.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <header class="wrap bar">
+      <a class="btn" href="#" lang="en" hreflang="en">EN</a>
+      <button class="btn" id="theme" type="button" data-theme="dark">
+        <i class="dot" aria-hidden="true"></i>Tema: <span>Oscuro</span>
+      </button>
+    </header>
+
+    <main id="main" class="wrap" tabindex="-1">
+      <section class="bento" aria-labelledby="title">
+        <div class="tile tile--name enter" style="--i: 0">
+          <div class="greet">
+            <img src="../../public/img/andres-front-programador.webp" width="175" height="175" alt="Andrés en la ciudad" />
+            <p class="hello">¡Hola! Soy</p>
+          </div>
+          <h1 class="name" id="title">Andrés Felipe <span>Hernández Galindo</span></h1>
+          <p class="role">Programador Front-end Senior</p>
+          <ul class="contacts" aria-label="Contacto">
+            <li><a href="#"><img src="../../public/img/github.svg" alt="GitHub" /></a></li>
+            <li><a href="#"><img src="../../public/img/linkedin.svg" alt="LinkedIn" /></a></li>
+            <li><a href="#"><img src="../../public/img/gmail.svg" alt="Correo" /></a></li>
+            <li><a href="#"><img src="../../public/img/cv.svg" alt="Descargar CV" /></a></li>
+          </ul>
+        </div>
+
+        <div class="stage enter" style="--i: 1">
+          <svg class="scene" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8" /><stop offset="1" stop-color="#ffab6e" /></linearGradient>
+              <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6ff" /><stop offset="1" stop-color="#9fb0ea" /></linearGradient>
+              <linearGradient id="planet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066" /><stop offset="1" stop-color="#ff6fb1" /></linearGradient>
+              <path id="spark" d="M0-14C1-5 5-1 14 0 5 1 1 5 0 14-1 5-5 1-14 0-5-1-1-5 0-14Z" />
+            </defs>
+            <g class="scene--light" style="--depth: -8"><circle cx="200" cy="270" r="165" fill="url(#sun)" /></g>
+            <g class="scene--light" style="--depth: 26"><g fill="#fff"><circle cx="58" cy="150" r="22" /><circle cx="86" cy="140" r="28" /><circle cx="118" cy="152" r="20" /><rect x="40" y="150" width="96" height="22" rx="11" /></g></g>
+            <g class="scene--light" style="--depth: -34"><g fill="#fff" opacity=".9"><circle cx="318" cy="400" r="18" /><circle cx="342" cy="390" r="24" /><circle cx="368" cy="402" r="16" /><rect x="300" y="400" width="82" height="18" rx="9" /></g></g>
+            <g class="scene--dark" style="--depth: -8"><circle cx="200" cy="270" r="165" fill="url(#moon)" /><g fill="#6c7fc4" opacity=".35"><circle cx="150" cy="210" r="26" /><circle cx="250" cy="330" r="34" /><circle cx="262" cy="190" r="14" /><circle cx="140" cy="340" r="12" /></g></g>
+            <g class="scene--dark" style="--depth: 28" fill="#fff"><use href="#spark" x="60" y="110" /><use href="#spark" x="330" y="440" /><use href="#spark" x="350" y="150" /><circle cx="40" cy="380" r="3" /><circle cx="372" cy="90" r="3" /><circle cx="90" cy="470" r="2.5" /></g>
+            <g class="scene--multicolor" style="--depth: -8"><circle cx="200" cy="280" r="130" fill="url(#planet)" /></g>
+            <g class="scene--multicolor" style="--depth: 14"><ellipse cx="200" cy="290" rx="205" ry="48" fill="none" stroke="#fff" stroke-width="12" opacity=".85" transform="rotate(-16 200 290)" /></g>
+            <g class="scene--multicolor" style="--depth: 30" fill="#ffd23f"><use href="#spark" x="56" y="120" /><use href="#spark" x="352" y="150" /><use href="#spark" x="344" y="470" /><circle cx="48" cy="400" r="3.5" fill="#fff" /></g>
+          </svg>
+          <span class="ground"></span>
+          <div class="char">
+            <img src="../../public/img/andres-personaje.webp" width="683" height="1024"
+                 alt="Ilustración 3D de Andrés sonriendo, con chaqueta negra" />
+            <img class="accessory accessory--glasses" src="../../public/img/sunglases.webp" width="720" height="480" alt="" />
+            <img class="accessory accessory--helmet" src="../../public/img/helmet.webp" width="750" height="500" alt="" />
+          </div>
+          <span class="orbit" style="--i: 0; --depth: -26; inset: 6% auto auto 0"><img src="../../public/img/tech/vue.svg" alt="" /></span>
+          <span class="orbit" style="--i: 1; --depth: 34; inset: 30% 0 auto auto"><img src="../../public/img/tech/typescript.svg" alt="" /></span>
+          <span class="orbit" style="--i: 2; --depth: -40; inset: auto auto 28% 0"><img src="../../public/img/tech/nuxt.svg" alt="" /></span>
+        </div>
+
+        <div class="tile tile--facts enter" style="--i: 2">
+          <p class="years"><strong>8 años</strong><span>construyendo interfaces web, desde agosto de 2018</span></p>
+          <ul class="stats" aria-label="En cifras">
+            <li><b>4</b> empresas</li>
+            <li><b>7</b> tecnologías</li>
+            <li><b>11</b> proyectos</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="exp">
+        <div class="section__head"><h2 id="exp">Dónde he trabajado</h2><span>4 empresas</span></div>
+        <ul class="jobs">
+          <li class="tile job reveal">
+            <div class="job__logo"><img src="../../public/img/iskaypet.webp" width="250" height="58" alt="" /></div>
+            <span class="badge">Actualmente</span>
+            <h3><a class="stretch" href="#">Grupo IskayPet</a></h3>
+            <p class="muted">Programador Front-end Senior · Nov 2021 · 5 años 1 mes</p>
+            <ul class="techs" aria-label="Tecnologías">
+              <li><img src="../../public/img/tech/vue.svg" alt="Vue" /></li>
+              <li><img src="../../public/img/tech/react.svg" alt="React" /></li>
+              <li><img src="../../public/img/tech/jquery.svg" alt="jQuery" /></li>
+              <li><img src="../../public/img/tech/typescript.svg" alt="TypeScript" /></li>
+            </ul>
+          </li>
+          <li class="tile job reveal">
+            <div class="job__logo"><img src="../../public/img/cloudappi.webp" width="250" height="177" alt="" data-pad /></div>
+            <h3><a class="stretch" href="#">CloudAPPI</a></h3>
+            <p class="muted">Programador Front-end · Mar 2021 · 8 meses</p>
+            <ul class="techs" aria-label="Tecnologías">
+              <li><img src="../../public/img/tech/vue.svg" alt="Vue" /></li>
+              <li><img src="../../public/img/tech/angular.svg" alt="Angular" /></li>
+              <li><img src="../../public/img/tech/typescript.svg" alt="TypeScript" /></li>
+            </ul>
+          </li>
+          <li class="tile job reveal">
+            <div class="job__logo"><img src="../../public/img/star.webp" width="250" height="129" alt="" data-keep /></div>
+            <h3><a class="stretch" href="#">Star</a></h3>
+            <p class="muted">Programador Front-end · Feb 2019 · 2 años</p>
+            <ul class="techs" aria-label="Tecnologías">
+              <li><img src="../../public/img/tech/vue.svg" alt="Vue" /></li>
+              <li><img src="../../public/img/tech/net.svg" alt=".NET" /></li>
+              <li><img src="../../public/img/tech/typescript.svg" alt="TypeScript" /></li>
+            </ul>
+          </li>
+          <li class="tile job reveal">
+            <div class="job__logo"><img src="../../public/img/pantallazo.webp" width="250" height="96" alt="" /></div>
+            <h3><a class="stretch" href="#">Pantallazo Azul</a></h3>
+            <p class="muted">Programador Front-end · Ago 2018 · 6 meses</p>
+            <ul class="techs" aria-label="Tecnologías">
+              <li><img src="../../public/img/tech/jquery.svg" alt="jQuery" /></li>
+              <li><img src="../../public/img/tech/typescript.svg" alt="TypeScript" /></li>
+              <li><img src="../../public/img/tech/php.svg" alt="PHP" /></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="proj">
+        <div class="section__head"><h2 id="proj">Proyectos personales y pruebas</h2></div>
+        <ul class="projects">
+          <li class="tile project reveal">
+            <img src="../../public/img/projects/pokemon.webp" width="250" height="160" alt="" loading="lazy" />
+            <div><h3>Pokémon</h3><p class="muted">Dashboard de Pokémon en el que puedes listar y ver su información.</p>
+            <a class="stretch" href="#">Ver proyecto</a></div>
+          </li>
+          <li class="tile project reveal">
+            <img src="../../public/img/projects/dragonball.webp" width="250" height="160" alt="" loading="lazy" />
+            <div><h3>Dragonball</h3><p class="muted">Dashboard de Dragon Ball: lista los personajes de la serie.</p>
+            <a class="stretch" href="#">Ver proyecto</a></div>
+          </li>
+          <li class="tile project reveal">
+            <img src="../../public/img/projects/asafe.webp" width="250" height="160" alt="" loading="lazy" />
+            <div><h3>Asafe</h3><p class="muted">Dashboard de posts con autenticación y gráfico por categoría.</p>
+            <a class="stretch" href="#">Ver proyecto</a></div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>Gracias por pasarte por aquí.</p>
+        <a class="btn btn--solid" href="#">Descargar CV (PDF)</a>
+      </div>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>

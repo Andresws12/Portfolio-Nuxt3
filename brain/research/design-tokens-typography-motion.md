@@ -102,9 +102,9 @@ Soporte a 2026-12 (datos de web-features[^wf]; no se abrió caniuse):
 
 # Sin resolver
 
-- Patrones propios de un portfolio (hero, casos de estudio, animación de entrada al hacer scroll): la investigación de origen era sobre aplicaciones de trabajo. Falta una pasada de referencias (Q7).
+- Patrones propios de un portfolio (hero, casos de estudio, animación de entrada al hacer scroll): la investigación de origen era sobre aplicaciones de trabajo. Falta una pasada de referencias (alcance visual: rediseño completo, decidido el 2026-12-08).
 - Tamaño base, interlineado y medida: sin fuente leída.
-- Si Yantramanav trae los pesos y cifras necesarios o conviene otra fuente (Q7).
+- Si Yantramanav trae los pesos y cifras necesarios o conviene otra fuente (alcance visual: rediseño completo, decidido el 2026-12-08).
 - Accesibilidad de View Transitions con lector de pantalla.
 
 [^dtcg]: Design Tokens CG.

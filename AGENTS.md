@@ -2,12 +2,13 @@
 
 Portfolio personal de un desarrollador frontend: Nuxt, sitio casi estático, bilingüe es/en. Prioridades, en este orden: **SEO, accesibilidad (WCAG 2.2 AA), código limpio y escalable, rendimiento**.
 
-**Fase actual: modernización preparada, sin ejecutar.** El plan está en `brain/product/roadmap.md`; se ejecuta paso a paso y en orden.
+**Fase actual: rediseño visual en la rama `redesign`.** La modernización (10 pasos de `brain/product/roadmap.md`) está hecha. Para retomar el rediseño empieza por `brain/product/redesign-plan.md` (sección «Cómo retomar»); la dirección aprobada está en `brain/product/visual-direction.md` y el prototipo en `design/prototype/`.
 
 ## Mapa
 - `brain/` — cerebro digital (bundle OKF v0.2): auditoría, plan, decisiones (ADR) e investigación. Única fuente de verdad del porqué.
 - `brain/bitacora/` — una entrada por sesión; el estado actual lo genera `node tools/brain-status.mjs`.
-- `tools/` — `okf-lint.mjs` (validador), `brain-status.mjs`, `bitacora-new.mjs`, `serve-dist.mjs`, `write-csp.mjs`, `perf-budget.mjs`, `screenshots.mjs`.
+- `design/` — `prototype/` (HTML y CSS estáticos del rediseño, no se publica ni pasa por las herramientas) y `reference/` (capturas del sitio anterior y de la propuesta).
+- `tools/` — `okf-lint.mjs` (validador), `brain-status.mjs`, `bitacora-new.mjs`, `serve-dist.mjs`, `write-csp.mjs`, `perf-budget.mjs`, `screenshots.mjs`, `contrast-probe.mjs`.
 - `tests/` — `html/` (Vitest sobre el HTML generado) y `e2e/` (Playwright).
 - Código de la app: hoy en la raíz (`pages/`, `components/`, `stores/`…); estructura objetivo en ADR 0004.
 
@@ -47,7 +48,7 @@ Reglas completas en `brain/process/conventions.md` (léelo antes de tu primera e
 ## Comandos
 - Cerebro: `node tools/okf-lint.mjs` (obligatorio tras tocar `brain/`).
 - Calidad: `pnpm check` (prettier, eslint, stylelint estricto de tokens, tipos, unitarias y validador del cerebro) · `pnpm generate` (build estático; añade la CSP a `dist/_headers`).
-- Pruebas sobre el sitio generado (haz `pnpm generate` antes): `pnpm test:html` (SEO, hreflang, JSON-LD, CSP) · `pnpm test:e2e` (Playwright: axe por ruta y tema, navegación, redirecciones, teclado, reduced-motion, reflow a 320 px, cabeceras) · `pnpm perf:budget` (Lighthouse móvil con límites) · `pnpm test:all` (todo).
+- Pruebas sobre el sitio generado (haz `pnpm generate` antes): `pnpm test:html` (SEO, hreflang, JSON-LD, CSP) · `pnpm test:e2e` (Playwright: axe por ruta y tema, navegación, redirecciones, teclado, reduced-motion, reflow a 320 px, cabeceras) · `pnpm perf:budget` (Lighthouse móvil con límites) · `pnpm contrast` (contraste real del texto sobre fondos translúcidos o con degradado, que axe da por «incompletos») · `pnpm test:all` (todo).
 - Ver el sitio: `pnpm shots --widths 390,1280 --routes / --themes dark` deja capturas completas en `screenshots/` (animaciones congeladas); `pnpm serve:dist` sirve `dist/` como Cloudflare Pages en el puerto 4173.
 - Cómo se escriben y leen las pruebas e2e: `tests/e2e/README.md`. Consultas por rol y nombre accesible, nunca por clase.
 - Navegador para la IA: `.mcp.json` registra el servidor MCP de Playwright (`@playwright/mcp`) para abrir `pnpm serve:dist`, tomar capturas y leer el árbol de accesibilidad.

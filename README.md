@@ -41,6 +41,7 @@ pnpm dev            # http://localhost:3000
 | `pnpm perf:budget` | Lighthouse móvil con límites (LCP, CLS, TBT, peso de JS e imágenes) |
 | `pnpm test:all` | Todo lo anterior |
 | `pnpm shots` | Capturas de página completa para revisar el diseño |
+| `pnpm contrast` | Contraste real del texto sobre vidrio y degradados (mide píxeles; axe no puede) |
 | `pnpm format` / `pnpm lint:fix` | Formatear y corregir |
 
 Las pruebas e2e y el presupuesto necesitan `pnpm generate` antes. En local usan Google Chrome; si no lo tienes, `pnpm exec playwright install chromium`. Detalles en [tests/e2e/README.md](tests/e2e/README.md).
