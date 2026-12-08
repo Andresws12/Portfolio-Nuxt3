@@ -1,7 +1,7 @@
 // After `nuxt generate`: add a Content-Security-Policy to dist/_headers whose script-src
 // allows only this site's scripts plus the hashes of the inline scripts found in the generated HTML.
 import { createHash } from 'node:crypto'
-import { appendFileSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const DIST = join(process.cwd(), 'dist')
@@ -50,6 +50,15 @@ export function buildPolicy(hashes) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   if (!existsSync(DIST)) throw new Error('dist/ not found: run `nuxt generate` first')
   const policy = buildPolicy(inlineScriptHashes(htmlFiles(DIST)))
-  appendFileSync(join(DIST, '_headers'), `\n/*\n  Content-Security-Policy: ${policy}\n`)
+  const file = join(DIST, '_headers')
+  const line = `  Content-Security-Policy: ${policy}`
+  const headers = readFileSync(file, 'utf8')
+  // Pages ignores a repeated `/*` block, so the policy goes inside the existing one.
+  writeFileSync(
+    file,
+    /^\/\*$/m.test(headers)
+      ? headers.replace(/^\/\*$/m, `/*\n${line}`)
+      : `${headers}\n/*\n${line}\n`,
+  )
   console.log(`CSP written to dist/_headers (${policy.length} characters)`)
 }
