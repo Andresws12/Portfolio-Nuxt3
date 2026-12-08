@@ -33,16 +33,16 @@ Lectura estática del código del árbol de trabajo (con los cambios sin commite
 |---|---|---|---|---|
 | A1 | A | Skip links al final de `<main>` (deben ser lo primero enfocable), ocultos con `left: -9999px` **sin estilo de foco**: un usuario de teclado vidente nunca los ve. Uno apunta a `#main-content`, que es su propio contenedor | 2.4.1, 2.4.7 | 4 **Cerrado el 2026-12-08** (paso 4) |
 | A2 | A | Las páginas de trabajo no tienen `<main>` ni skip link; el layout es un `<section>` con dos `<article>` | 1.3.1, 2.4.1 | 4 **Cerrado el 2026-12-08** (paso 4) |
-| A3 | A | Ningún estilo `:focus-visible` en todo el proyecto; `.button` quita el borde. Se depende del anillo por defecto del navegador sobre fondos de color | 2.4.7, 2.4.11 | 7 |
+| A3 | A | Ningún estilo `:focus-visible` en todo el proyecto; `.button` quita el borde. Se depende del anillo por defecto del navegador sobre fondos de color | 2.4.7, 2.4.11 | 7 **Cerrado el 2026-12-08** (paso 7) |
 | A4 | M | Navegación con botón (S1): rol incorrecto para un destino | 4.1.2 | 4 **Cerrado el 2026-12-08** (paso 4) |
-| A5 | M | Enlaces de contacto de 25×25 px con 10 px de margen: en el límite de 24×24; el recomendable es 44 px | 2.5.8 | 7 |
+| A5 | M | Enlaces de contacto de 25×25 px con 10 px de margen: en el límite de 24×24; el recomendable es 44 px | 2.5.8 | 7 **Cerrado el 2026-12-08** (paso 7) |
 | A6 | M | `aria-label` + `title` + `alt` con el mismo texto en cada icono: triple anuncio en algunos lectores. `aria-label` en un `<div>` sin rol (no se anuncia de forma fiable) | 4.1.2 | 4 **Parcial** (paso 4): tarjetas, tecnologías, selector de tema y proyectos sin triple texto; quedan `ContactLinks` y los `alt` fijos del personaje |
 | A7 | M | Jerarquía de encabezados: en la home, `h1` → `h2` (subtítulo, que no es un encabezado) → `h2` → `h3`/`h4` por tarjeta (el `h4` es un subtítulo). En las páginas de trabajo, `h1` y `h2` en la columna lateral y el contenido empieza en `h3` | 1.3.1, 2.4.6 | 4 **Cerrado el 2026-12-08** (paso 4) |
 | A8 | M | Textos fijos fuera de i18n: `'Technologies '`, `alt="vue"`, `title="vue logo"`, «meses», «años» | 3.1.1, 3.1.2 | 5 **Cerrado el 2026-12-08** (paso 5) |
-| A9 | M | Contraste sin medir: `.is-light` (peso 300), `.is-extra` (0,85rem), etiquetas sobre fondos de color y `backdrop-filter: blur` detrás de texto | 1.4.3 | 7 |
-| A10 | M | `transition: all 0.3s` sin `prefers-reduced-motion`; no hay ninguna media query de preferencias del usuario | 2.3.3 | 7 |
+| A9 | M | Contraste sin medir: `.is-light` (peso 300), `.is-extra` (0,85rem), etiquetas sobre fondos de color y `backdrop-filter: blur` detrás de texto | 1.4.3 | 7 **Cerrado el 2026-12-08** (paso 7: axe 0 en los tres temas; multicolor corregido de 2,8:1 a 4,67:1) |
+| A10 | M | `transition: all 0.3s` sin `prefers-reduced-motion`; no hay ninguna media query de preferencias del usuario | 2.3.3 | 7 **Cerrado el 2026-12-08** (paso 7) |
 | A11 | M | Sin anuncio de cambio de ruta ni gestión de foco en navegación cliente | 2.4.3, 4.1.3 | 4 **Parcial** (paso 4): `<NuxtRouteAnnouncer>` añadido; sin gestión de foco tras navegar (a decidir con lector de pantalla) |
-| A12 | B | Paddings fijos (`55px 200px`, `100px 150px`), tarjeta de 300 px y botón en posición absoluta: comprobar reflujo a 320 px y texto al 200 % | 1.4.10, 1.4.4 | 7 |
+| A12 | B | Paddings fijos (`55px 200px`, `100px 150px`), tarjeta de 300 px y botón en posición absoluta: comprobar reflujo a 320 px y texto al 200 % | 1.4.10, 1.4.4 | 7 **Cerrado el 2026-12-08** (paso 7: sin desborde a 320 px ni al 200 %) |
 | A13 | B | `target="_blank"` sin aviso de «se abre en pestaña nueva»; también en el `mailto:` | 3.2.5 (AAA) | 4 **Abierto** tras el paso 4: los enlaces con `target="_blank"` siguen sin aviso |
 
 # Rendimiento

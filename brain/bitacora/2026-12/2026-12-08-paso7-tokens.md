@@ -1,0 +1,30 @@
+---
+type: Journal
+title: Paso 7: tokens, foco visible, movimiento y contraste
+description: tokens.css, regla estricta de Stylelint, foco, reduced-motion, contraste AA en tres temas y reflujo a 320 px
+tags: [frontend, a11y]
+generated: { by: claude-code/sonnet-5.5, at: 2026-12-08T14:29:45Z }
+---
+
+# Hecho
+
+- `app/assets/styles/tokens.css`: colores por tema, espaciado en base 4 px, radios, sombras, tipografía y movimiento como propiedades CSS. Se retiran las variables SCSS (`_custom-variables.scss`). Primer commit idéntico al píxel en 72 capturas (3 temas, 8 anchos, 3 rutas).
+- `stylelint-declaration-strict-value` (1.13, compatible con Stylelint 18): colores, tamaños de fuente, radios, sombras, duraciones y espaciado deben salir de tokens; `tokens.css` exento. Comprobado con un fichero de prueba que falla.
+- Foco visible global (`:focus-visible`, token por tema), `prefers-reduced-motion` (sin animaciones infinitas, solo fundidos), sin `transition: all` ni `-webkit-fill-available`.
+- Contraste: axe da 0 violaciones en claro, oscuro y multicolor. Antes, multicolor fallaba (texto claro sobre `#a366ff`, 2,8:1); el fondo pasa a `#7b24ff` (4,67:1). Cambio visible, solo en ese tema.
+- Objetivos táctiles de 44 px en enlaces de contacto y conmutador de tema; `--page-gutter` móvil primero; tarjetas sin desborde. Sin desplazamiento horizontal a 320 px ni con texto al 200 % en 4 rutas.
+- Commits locales: `00ebf57`, `748fa36`, `2b9b7ab` (sin push).
+
+# Decisiones
+
+- Se mantiene el diseño actual, la fuente Yantramanav, el conmutador manual y los tres temas (Q7, parcial). No se cambia el tema inicial por preferencia del sistema: cambiaría lo que ve un visitante nuevo; queda abierto.
+
+# Siguiente
+
+- Pendiente de este paso: E4 (iconos SVG con `currentColor` en lugar de filtros), mixins de media queries de escritorio primero y retirar `sass` si procede, escala tipográfica fluida.
+- Decidir si los iconos flotantes y el degradado multicolor (movimiento sin fin) se pausan o se retiran (ADR 0006, punto 9).
+- Paso 8: rendimiento y caché.
+
+# Bloqueos y preguntas
+
+- Sin verificar: lector de pantalla, contraste de elementos con degradado/`backdrop-filter` (axe los marca incompletos en multicolor), producción.

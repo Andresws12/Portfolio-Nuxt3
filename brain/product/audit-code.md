@@ -40,11 +40,11 @@ Lectura estática; no se instaló ni compiló nada (el `pnpm-lock.yaml` tiene ca
 
 | # | Sev. | Hallazgo | Paso |
 |---|---|---|---|
-| E1 | M | Variables SCSS en tiempo de compilación (`$main-color`): no permiten tema oscuro, alto contraste ni preferencias en ejecución. Sin capa semántica: los componentes usan el color crudo | 7 |
-| E2 | M | Valores mágicos por todas partes: `55px 200px`, `25px`, `15px`, radios 5/15/25, cinco sombras distintas. Sin escala de espaciado, radios ni tipografía | 7 |
-| E3 | M | Breakpoints de escritorio primero (`width <= 768px`) y layout por paddings fijos en vez de contenedor con ancho máximo | 7 |
+| E1 | M | Variables SCSS en tiempo de compilación (`$main-color`): no permiten tema oscuro, alto contraste ni preferencias en ejecución. Sin capa semántica: los componentes usan el color crudo | 7 **Cerrado el 2026-12-08** (paso 7) |
+| E2 | M | Valores mágicos por todas partes: `55px 200px`, `25px`, `15px`, radios 5/15/25, cinco sombras distintas. Sin escala de espaciado, radios ni tipografía | 7 **Cerrado el 2026-12-08** (paso 7, espaciado en tokens) |
+| E3 | M | Breakpoints de escritorio primero (`width <= 768px`) y layout por paddings fijos en vez de contenedor con ancho máximo | 7 **Cerrado el 2026-12-08** (paso 7, salvo los mixins SCSS de bloque que quedan por componente) |
 | E4 | B | Filtros CSS precalculados para teñir SVG (`$main-filter-color`): sustituir por `currentColor` en SVG en línea | 7 |
-| E5 | B | `-webkit-fill-available`, `transition: all`, `font-size: 1.15rem` en `body`; `.stylelintignore` apunta a rutas `src/` que no existen | 7 |
+| E5 | B | `-webkit-fill-available`, `transition: all`, `font-size: 1.15rem` en `body`; `.stylelintignore` apunta a rutas `src/` que no existen | 7 **Cerrado el 2026-12-08** (paso 7) |
 
 # Herramientas y dependencias
 

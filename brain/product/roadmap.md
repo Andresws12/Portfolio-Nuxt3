@@ -23,7 +23,7 @@ generated: { by: claude-code/fable-5.2, at: 2026-12-08T10:40:00Z }
 | 4 | Estructura, contenido y semántica | hecho con salvedades (2026-12-08, sin push): sin pie de página, A13 y foco tras navegar |
 | 5 | Internacionalización real | hecho y validado en producción (2026-12-08) |
 | 6 | SEO | hecho y validado en producción (2026-12-08); falta la prueba de resultados enriquecidos de Google (manual) |
-| 7 | Tokens, estilos y accesibilidad visual | pendiente |
+| 7 | Tokens, estilos y accesibilidad visual | hecho con salvedades (2026-12-08, sin push): E4 (iconos con `currentColor`), mixins de media queries en componentes y movimiento infinito pendientes |
 | 8 | Rendimiento y caché | pendiente |
 | 9 | Pruebas y CI | pendiente |
 | 10 | Documentación y cierre | pendiente |
