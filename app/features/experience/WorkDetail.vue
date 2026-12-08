@@ -17,7 +17,7 @@ defineProps<{
         :alt="logoAlt"
         :width="logo.width"
         :height="logo.height"
-        loading="lazy"
+        fetchpriority="high"
         class="work-detail__business-image"
       />
       <h1 class="work-detail__business-name">{{ name }}</h1>

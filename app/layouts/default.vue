@@ -22,7 +22,7 @@ onMounted(() => {
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <FloatingTechIcons />
-    <CharacterMe />
+    <LazyFloatingTechIcons hydrate-on-idle />
+    <LazyCharacterMe hydrate-on-idle />
   </div>
 </template>

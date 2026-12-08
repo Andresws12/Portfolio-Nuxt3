@@ -1,6 +1,8 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+// @ts-expect-error plain JS build tool without types
+import { inlineScriptHashes } from '../../tools/write-csp.mjs'
 
 const DIST = join(process.cwd(), 'dist')
 const ORIGIN = 'https://andres-hernandez.com'
@@ -122,5 +124,16 @@ describe.runIf(existsSync(join(DIST, 'index.html')))('generated HTML', () => {
     )
     expect(new Set(titles).size).toBe(titles.length)
     expect(new Set(descriptions).size).toBe(descriptions.length)
+  })
+
+  it('allows every inline script through the Content-Security-Policy', () => {
+    const headers = read('_headers')
+    const hashes: string[] = inlineScriptHashes(
+      sitemapUrls.map((url) => join(DIST, new URL(url).pathname, 'index.html')),
+    )
+    expect(hashes.length).toBeGreaterThan(0)
+    for (const hash of hashes) expect(headers).toContain(hash)
+    expect(headers).toMatch(/frame-ancestors 'none'/)
+    expect(headers).toMatch(/strict-transport-security/i)
   })
 })

@@ -6,7 +6,7 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
-    "generate": "nuxt generate",
+    "generate": "nuxt generate && node tools/write-csp.mjs",
     "preview": "nuxt preview",
     "format:check": "prettier --list-different \"./**/*.?(vue|ts|js|scss|html|json)\"",
     "format": "prettier --write \"./**/*.?(vue|ts|js|scss|html|json)\"",

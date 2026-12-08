@@ -13,7 +13,7 @@ export default defineNuxtConfig({
   ],
   devtools: { enabled: true },
   features: { inlineStyles: true },
-  experimental: { payloadExtraction: false },
+  experimental: { payloadExtraction: false, viewTransition: true },
   nitro: {
     preset: 'cloudflare-pages-static',
     compressPublicAssets: true,
@@ -43,6 +43,14 @@ export default defineNuxtConfig({
       ),
     ),
     // Image files have no content hash in their name: 30 days instead of immutable.
+    '/**': {
+      headers: {
+        'strict-transport-security': 'max-age=31536000',
+        'x-frame-options': 'DENY',
+        'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+        'cross-origin-opener-policy': 'same-origin',
+      },
+    },
     '/img/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
     '/_ipx/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
   },
