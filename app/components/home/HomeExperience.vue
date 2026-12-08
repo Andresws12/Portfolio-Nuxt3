@@ -1,10 +1,4 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
-
-import CommonCardExperience from '@/components/common/CommonCardExperience.vue'
-
-import { useWorksExperienceStore } from '~/stores/worksExperienceStore'
-
 const { t } = useI18n()
 const worksExperienceStore = useWorksExperienceStore()
 

@@ -1,8 +1,4 @@
 <script lang="ts" setup>
-import { NuxtImg } from '#components'
-
-import CommonTechStack from '@/components/common/CommonTechStack.vue'
-
 export interface Args {
   imageSource: string
   imageData: string

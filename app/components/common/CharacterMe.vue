@@ -1,7 +1,4 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
-import { NuxtImg } from '#components'
-import { useMainStore } from '@/stores/mainStore'
 import { Theme } from '@/models/Theme'
 
 const mainStore = useMainStore()

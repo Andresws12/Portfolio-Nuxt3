@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { ref, onMounted } from 'vue'
-
 interface Technology {
   name: string
   icon: string

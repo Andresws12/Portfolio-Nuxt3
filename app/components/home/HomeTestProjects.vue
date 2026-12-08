@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import LayoutTestProjects from '@/components/common/layouts/LayoutTestProjects.vue'
-
 const { t } = useI18n()
 
 const testProjects = ref([

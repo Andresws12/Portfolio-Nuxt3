@@ -1,7 +1,4 @@
 {
-  "code": "en-US",
-  "name": "English",
-  "language": "en-US",
   "duration": {
     "years": "0 years | 1 year | {count} years",
     "months": "0 months | 1 month | {count} months",
@@ -12,7 +9,6 @@
     "month_other": "{count} months"
   },
   "views": {
-    "maintenancePage": {},
     "home": {
       "homeDescription": {
         "title": "Andrés Felipe Hernández Galindo",
@@ -151,14 +147,6 @@
     }
   },
   "common": {
-    "components": {
-      "loading": {
-        "altText": "Loading icon"
-      },
-      "contact": {
-        "email": "andreshernandez12.1995{'@'}gmail.com"
-      }
-    },
     "works": {
       "iskaypet": {
         "name": "IskayPet Group",
@@ -178,9 +166,6 @@
         "title": "Front-end Software Engineer"
       }
     },
-    "title": {
-      "home": "Home"
-    },
     "skips": {
       "skipToMainContent": "Go to content",
       "skipToPersonalData": "Go to my personal data",
@@ -197,13 +182,6 @@
       "ariaLabelGithub": "Github Profile",
       "ariaLabelGmail": "My Email"
     },
-    "subtitle": {},
-    "inputs": {},
-    "buttons": {},
-    "notifications": {
-      "success": {},
-      "error": {}
-    },
     "images": {
       "dataBodyImage": "Andrés Hernández Front-end Software Engineer",
       "dataAnimalsImage": "Animals in low poly",
@@ -217,8 +195,6 @@
     },
     "seo": {
       "author": "Andrés Felipe Hernández Galindo"
-    },
-    "languages": { "spanish": "Spanish", "english": "English" },
-    "errors": {}
+    }
   }
 }

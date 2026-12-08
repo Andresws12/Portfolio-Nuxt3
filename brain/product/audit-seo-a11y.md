@@ -20,7 +20,7 @@ Lectura estática del código del árbol de trabajo (con los cambios sin commite
 | S3 | M | `locale: 'es'` frente a `fallbackLocale: 'es-ES'` (código que no existe en `messages`); `vue-i18n.config.ts` no está referenciado | `nuxt-i18n.ts`, `vue-i18n.config.ts` | 5 |
 | S4 | M | Sin `og:image`, `og:type`, `og:url` ni tarjeta de Twitter/X. Canonical: no se ve en el código; depende de lo que emita el módulo (comprobar en el HTML generado) | `app.vue`, páginas | 6 |
 | S5 | M | Datos estructurados: `defineWebSite({ name: <título de la página> })` se repite en cada página con un nombre distinto; `definePerson` sin `name`, `url` ni `sameAs` de LinkedIn; `worksFor` como texto; sin `ProfilePage` ni `BreadcrumbList` | `app.vue`, `pages/**` | 6 |
-| S6 | M | `createHead()` de `unhead` invocado a mano en `app.vue`: Nuxt ya crea su instancia; esta llamada es, como mínimo, código muerto | `app.vue` | 3 |
+| S6 | M | `createHead()` de `unhead` invocado a mano en `app.vue`: Nuxt ya crea su instancia; esta llamada es, como mínimo, código muerto | `app.vue` | 3 **Cerrado el 2026-12-08** (paso 3) |
 | S7 | M | `useServerHead` / `useServerSeoMeta`: el head no se actualiza en navegación cliente ni al cambiar de idioma | `app.vue` | 6 |
 | S8 | B | `meta keywords` (los buscadores principales la ignoran: comprobar fuente en el paso 6) y `rel="nofollow"` en los enlaces a los perfiles propios de GitHub y LinkedIn, que son justo los que conviene asociar a la persona (`sameAs`, `rel="me"`) | locales, `ButtonContact.vue` | 6 |
 | S9 | B | URLs `/works/cloudappi-view`: el sufijo `-view` no aporta. Cambiarlas exige redirecciones 301 (idioma bajo path con español en `/` e inglés en `/en/`, decidido) | `pages/works/` | 5 |

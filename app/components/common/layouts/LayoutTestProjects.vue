@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { NuxtImg } from '#components'
-
 export interface Args {
   title: string
   description: string

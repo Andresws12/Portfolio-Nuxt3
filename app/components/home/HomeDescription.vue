@@ -1,7 +1,4 @@
-<script lang="ts" setup>
-import ButtonContact from '@/components/common/ButtonContact.vue'
-import { NuxtImg } from '#components'
-</script>
+<script lang="ts" setup></script>
 
 <template>
   <section

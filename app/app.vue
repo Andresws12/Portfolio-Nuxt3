@@ -1,11 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
-import { NuxtPage } from '#components'
-
-import ButtonTranslation from '@/components/common/ButtonTranslation.vue'
-import TechnologiesIcons from '@/components/common/TechnologiesIcons.vue'
-import ToggleThemeButton from '@/components/common/ToggleThemeButton.vue'
-import CharacterMe from '@/components/common/CharacterMe.vue'
 import yantramanavFont from '@/assets/fonts/Yantramanav.woff2?url'
 
 const i18n = useI18n()

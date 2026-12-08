@@ -1,7 +1,4 @@
 <script lang="ts" setup>
-import { NuxtImg } from '#components'
-import CommonTechStack from '@/components/common/CommonTechStack.vue'
-
 /**
  * Represents the argument object for the CommonCardExperience component.
  */

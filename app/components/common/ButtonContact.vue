@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { NuxtImg } from '#components'
-
 const { locale } = useI18n()
 
 const cvDownload = computed(() => {

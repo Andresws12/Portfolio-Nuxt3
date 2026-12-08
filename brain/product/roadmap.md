@@ -19,7 +19,7 @@ generated: { by: claude-code/fable-5.2, at: 2026-12-08T10:40:00Z }
 | 0 | Decisiones previas del usuario | pendiente |
 | 1 | Línea base medida | rehecha sobre origin/main (2026-12-08); plan por revisar |
 | 2 | Plataforma y cadena de calidad | hecho con salvedades (2026-12-08, sin commit): faltan el hook de formato, Pinia y TS 7 |
-| 3 | Limpieza | pendiente |
+| 3 | Limpieza | hecho (2026-12-08), sin commit |
 | 4 | Estructura, contenido y semántica | pendiente |
 | 5 | Internacionalización real | pendiente |
 | 6 | SEO | pendiente |

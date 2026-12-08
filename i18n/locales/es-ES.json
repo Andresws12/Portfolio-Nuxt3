@@ -1,7 +1,4 @@
 {
-  "code": "es-ES",
-  "name": "Español",
-  "language": "es-ES",
   "duration": {
     "years": "0 años | 1 año | {count} años",
     "months": "0 meses | 1 mes | {count} meses",
@@ -12,7 +9,6 @@
     "month_other": "{count} meses"
   },
   "views": {
-    "maintenancePage": {},
     "home": {
       "homeDescription": {
         "title": "Andrés Felipe Hernández Galindo",
@@ -151,14 +147,6 @@
     }
   },
   "common": {
-    "components": {
-      "loading": {
-        "altText": "Icono de carga"
-      },
-      "contact": {
-        "email": "andreshernandez12.1995{'@'}gmail.com"
-      }
-    },
     "works": {
       "iskaypet": {
         "name": "Grupo IskayPet",
@@ -177,9 +165,6 @@
         "title": "Programador Front-end"
       }
     },
-    "title": {
-      "home": "Inicio"
-    },
     "skips": {
       "skipToMainContent": "Ir al contenido",
       "skipToPersonalData": "Ir a mi información personal",
@@ -196,13 +181,6 @@
       "ariaLabelGithub": "Perfil de Github",
       "ariaLabelGmail": "Mi Correo Electrónico"
     },
-    "subtitle": {},
-    "inputs": {},
-    "buttons": {},
-    "notifications": {
-      "success": {},
-      "error": {}
-    },
     "images": {
       "dataBodyImage": "Andrés Hernández Programador Front-end",
       "dataAnimalsImage": "Animales en low poly",
@@ -216,8 +194,6 @@
     },
     "seo": {
       "author": "Andrés Felipe Hernández Galindo"
-    },
-    "languages": { "spanish": "Español", "english": "Inglés" },
-    "errors": {}
+    }
   }
 }

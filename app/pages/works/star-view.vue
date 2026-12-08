@@ -1,8 +1,4 @@
 <script lang="ts" setup>
-import LayoutWork from '@/components/common/layouts/LayoutWork.vue'
-
-import { useWorksExperienceStore } from '~/stores/worksExperienceStore'
-
 const worksExperienceStore = useWorksExperienceStore()
 
 const workExperiences = computed(() => worksExperienceStore.workArgs[2])

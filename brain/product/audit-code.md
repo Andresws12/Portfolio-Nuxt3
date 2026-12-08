@@ -31,9 +31,9 @@ Lectura estática; no se instaló ni compiló nada (el `pnpm-lock.yaml` tiene ca
 | C5 | M | Prop única `args` (objeto) + `toRefs(props.args)` + valores por defecto de cadena vacía: se pierde el tipado por prop y la validación; nombre heredado de Storybook | componentes | 4 |
 | C6 | M | Las páginas eligen su dato por índice: `workArgs[1]` | `pages/works/*` | 4 |
 | C7 | M | `ButtonTranslation.vue` usa `changeLanguage` y `locale` que están comentados: rompería al montarse. Hoy no se usa | `components/common/` | 5 |
-| C8 | B | Código muerto: `utils/colorPalette.ts` (paleta distinta de la real), `models/formUtils/FormRegEx.ts`, `models/user/JokesData.ts`, `models/utils/MediaQueries.ts`, `models/Language.ts`, `models/utils/Code.ts`, `models/icons/fontawesome/`; claves de locale `maintenancePage`, `inputs`, `notifications`, `errors` | varios | 3 |
-| C9 | B | Imports explícitos de componentes que Nuxt autoimporta, e `import { NuxtImg, NuxtPage } from '#components'` añadido en cinco ficheros (`NuxtPage` no se usa en cuatro) | componentes | 3 |
-| C10 | B | Bloques `<script>` y `<style>` vacíos con comentarios `// Code`, `//styles` | varios | 3 |
+| C8 | B | Código muerto: `utils/colorPalette.ts` (paleta distinta de la real), `models/formUtils/FormRegEx.ts`, `models/user/JokesData.ts`, `models/utils/MediaQueries.ts`, `models/Language.ts`, `models/utils/Code.ts`, `models/icons/fontawesome/`; claves de locale `maintenancePage`, `inputs`, `notifications`, `errors` | varios | 3 **Cerrado el 2026-12-08** (paso 3; H3, H7, P7 ya en el paso 2) |
+| C9 | B | Imports explícitos de componentes que Nuxt autoimporta, e `import { NuxtImg, NuxtPage } from '#components'` añadido en cinco ficheros (`NuxtPage` no se usa en cuatro) | componentes | 3 **Cerrado el 2026-12-08** (paso 3; H3, H7, P7 ya en el paso 2) |
+| C10 | B | Bloques `<script>` y `<style>` vacíos con comentarios `// Code`, `//styles` | varios | 3 **Cerrado el 2026-12-08** (paso 3; H3, H7, P7 ya en el paso 2) |
 | C11 | B | `CommonCardExperience.vue` tiene 380 líneas; el límite objetivo es 150 | — | 4 |
 
 # Estilos
@@ -52,11 +52,11 @@ Lectura estática; no se instaló ni compiló nada (el `pnpm-lock.yaml` tiene ca
 |---|---|---|---|
 | H1 | A | Versiones de marzo de 2025: Nuxt 3.15, i18n 9.2, ESLint 9, Cypress 14. Estado actual en [ecosistema Nuxt](/research/nuxt-ecosystem-2026-12.md) | 2 |
 | H2 | M | `.nvmrc` y `.node-version` en 20.9.0 (Node 20 terminó su soporte el 2026-04-30); la máquina local tiene Node 26.14 y pnpm 9.12.3; `engines.pnpm: "*"`, sin `packageManager` | 2 |
-| H3 | M | `eslint-plugin-jest` en `dependencies` y configurado en ESLint para `src/**/*.spec.ts` (ni hay Jest ni existe `src/`); `vitest` instalado sin ninguna prueba; `@intlify/unplugin-vue-i18n` sin uso aparente | 3 |
+| H3 | M | `eslint-plugin-jest` en `dependencies` y configurado en ESLint para `src/**/*.spec.ts` (ni hay Jest ni existe `src/`); `vitest` instalado sin ninguna prueba; `@intlify/unplugin-vue-i18n` sin uso aparente | 3 **Cerrado el 2026-12-08** (paso 3; H3, H7, P7 ya en el paso 2) |
 | H4 | M | `.npmrc` con `shamefully-hoist=true` oculta dependencias no declaradas: `eslint.config.js` importa `typescript-eslint`, que no está en `package.json` y solo resuelve por el hoisting | 2 |
 | H5 | M | `@nuxt/devtools: "latest"`: versión sin fijar | 2 |
 | H6 | M | Sin `nuxt typecheck` / `vue-tsc` en ningún script; `tsconfig.json` solo extiende el de Nuxt | 2 |
-| H7 | B | Doce scripts `test:*` casi iguales; `name: "nuxt-app"`; `lint` con `npx` | 3 |
+| H7 | B | Doce scripts `test:*` casi iguales; `name: "nuxt-app"`; `lint` con `npx` | 3 **Cerrado el 2026-12-08** (paso 3; H3, H7, P7 ya en el paso 2) |
 | H8 | B | `README.md` describe un proyecto Vue 3 + Vite con Storybook que ya no es este | 10 |
 
 # Pruebas y CI
@@ -69,4 +69,4 @@ Lectura estática; no se instaló ni compiló nada (el `pnpm-lock.yaml` tiene ca
 | P4 | M | Acciones en `@v3` (obsoletas), sin fijar a SHA, sin `permissions`, pnpm instalado con `npm i -g`, sin `--frozen-lockfile`, se ejecuta en cada push de cada rama | 9 |
 | P5 | M | Sin Dependabot, sin auditoría de dependencias, sin escáner de secretos, sin presupuesto de rendimiento | 9 |
 | P6 | B | Selectores `data-cy` en cada elemento (42): ruido en el HTML de producción; preferir consultas por rol y nombre accesible | 9 |
-| P7 | B | Carpeta `cypress/e2e/utilities` con `loginCredentials.ts` y `RequestStatus.ts`, heredados de otro proyecto | 3 |
+| P7 | B | Carpeta `cypress/e2e/utilities` con `loginCredentials.ts` y `RequestStatus.ts`, heredados de otro proyecto | 3 **Cerrado el 2026-12-08** (paso 3; H3, H7, P7 ya en el paso 2) |

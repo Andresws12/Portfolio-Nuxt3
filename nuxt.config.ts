@@ -32,6 +32,7 @@ export default defineNuxtConfig({
       viewport: 'width=device-width, initial-scale=1',
     },
   },
+  components: [{ path: '~/components', pathPrefix: false }],
   css: ['assets/styles/main.scss'],
   site: {
     baseURL: 'https://andres-hernandez.com/',

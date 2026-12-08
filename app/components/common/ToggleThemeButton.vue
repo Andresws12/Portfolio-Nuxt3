@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
 import { Theme } from '@/models/Theme'
 
 const mainStore = useMainStore()

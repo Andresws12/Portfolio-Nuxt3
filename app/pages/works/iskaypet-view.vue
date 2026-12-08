@@ -1,7 +1,4 @@
 <script lang="ts" setup>
-import LayoutWork from '@/components/common/layouts/LayoutWork.vue'
-import { useWorksExperienceStore } from '~/stores/worksExperienceStore'
-
 const worksExperienceStore = useWorksExperienceStore()
 
 // Agregando una verificación para asegurar que workArgs existe y tiene elementos

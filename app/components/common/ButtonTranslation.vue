@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { NuxtLink } from '#components'
-
 const { locale } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const targetLocale = computed(() => (locale.value === 'es-ES' ? 'en-US' : 'es-ES'))
