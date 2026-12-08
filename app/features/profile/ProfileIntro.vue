@@ -19,6 +19,7 @@
         </span>
       </h1>
       <p class="profile-intro__role">{{ $t('views.home.homeDescription.subtitle') }}</p>
+      <p class="profile-intro__summary">{{ $t('views.home.homeDescription.summary') }}</p>
       <ContactLinks />
     </div>
     <HeroStage class="profile-intro__stage" />
@@ -93,6 +94,10 @@
     font-family: var(--font-display), var(--font-fallback);
     font-size: var(--font-size-lead);
     font-weight: 600;
+  }
+
+  &__summary {
+    max-inline-size: 60ch;
   }
 }
 </style>

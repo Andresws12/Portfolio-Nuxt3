@@ -45,7 +45,7 @@ const links = [
       </a>
     </li>
     <li>
-      <a id="curriculum" class="button is-solid" :href="cv" download>
+      <a id="curriculum" class="button is-solid" :href="cv.href" :download="cv.fileName">
         {{ $t('common.downloadCv') }}
       </a>
     </li>

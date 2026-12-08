@@ -2,33 +2,65 @@
   "works": {
     "iskaypet": {
       "name": "IskayPet Group",
-      "role": "SeniorFront-end Software Engineer",
+      "role": "Staff Frontend Engineer and Frontend Lead",
       "logoAlt": "Iskaypet logo",
       "pageTitle": "At Iskaypet 🐾",
-      "intro": "I dove headfirst into the ecommerce world, working on the Tiendanimal and Kiwoko websites, which are built on Salesforce. But we're continuing to advance. We're on a mission to migrate everything to Headless using Next.js, and as the team's Next.js lead, I'm leading the charge on research, standardization, and setting up the foundational projects for this epic journey.",
-      "projectsHeading": "Featured Projects:",
+      "intro": "I joined in 2021 as a frontend developer on the group's ecommerce: Kiwoko, Tiendanimal and Animalis, 5 online stores in Spain, Portugal and France on top of Salesforce Commerce Cloud. Since then I have worked across product, platform and architecture, and today, as Staff Frontend Engineer, I lead frontend and its Frontend Guild. I like to document what I decide, and I prefer standards that a tool can verify over rules that are only read.",
+      "projectsHeading": "What I have worked on:",
       "seo": {
-        "title": "Experience at IskayPet Group - Andrés Hernández",
-        "description": "Discover my work and projects at Iskaypet as a front end developer. Web application development and maintenance."
+        "title": "Staff Frontend Engineer at Iskaypet - Andrés Hernández",
+        "description": "My work at Iskaypet since 2021: frontend leadership, standards and ADRs, headless with React and Next.js, design systems, observability and AI."
       },
       "highlights": {
+        "leadership": {
+          "title": "Frontend leadership and Frontend Guild:",
+          "text": "I bring the company's strategy and decisions to the team, define the standards and support the technical growth of the developers."
+        },
+        "standards": {
+          "title": "Company-wide standards and ADRs:",
+          "text": "Author or co-author of 5 Architecture Decision Records (ADR): semantic versioning, Next.js frontend structure, observability, documentation standard and web to native app compatibility. Also of the React testing and coverage standard and the design system requirements."
+        },
+        "ai": {
+          "title": "AI-assisted development:",
+          "text": "Co-author of the internal agent-based development framework (spec-driven development, agent orchestration and automated code review against the ADRs), creator of the AI rules and skills in each repository, and designer of the company technical knowledge base, validated automatically in CI."
+        },
+        "headless": {
+          "title": "Headless architecture with React and Next.js:",
+          "text": "I led the consolidation of the headless architecture on top of Salesforce Commerce Cloud and created the base templates for new projects. I built end to end the first headless application in production, the customer orders area, with Next.js, TypeScript, tRPC, Zod and Zustand, including authentication, internationalization, Docker and Helm. Its codebase is now the template for the main headless frontend."
+        },
+        "observability": {
+          "title": "Observability:",
+          "text": "I instrumented the frontends with OpenTelemetry, Grafana Faro (Real User Monitoring) and structured logging, and defined the company observability standard (metrics, logs, traces and alerting criteria), approved after review with the SRE team."
+        },
+        "designSystem": {
+          "title": "Design systems:",
+          "text": "I created the design system and the component library with Vue 3, Storybook and SASS, with design tokens generated from Figma. Years later I founded the React and TypeScript component library for the headless frontend, with per-brand tokens."
+        },
+        "customers": {
+          "title": "Customer unification:",
+          "text": "I designed and built the frontend for the group's customer unification program: login, guided registration and account area for consumers and professionals, ready for a progressive rollout with feature flags across the 5 stores."
+        },
+        "retailMedia": {
+          "title": "Retail Media:",
+          "text": "I started the platform, created its advertising service in the ecommerce site and led its rollout across 3 brands: a new revenue stream for the group."
+        },
+        "backoffice": {
+          "title": "Internal back office:",
+          "text": "Built with React, Next.js, tRPC, TypeScript and Zod (feature flags, content, advertising and operations tools), with corporate authentication through Azure Active Directory. Following a penetration test, I audited and fixed the security of its endpoints."
+        },
+        "platform": {
+          "title": "CI/CD and quality:",
+          "text": "I unified the build system, migrated to pnpm, automated release publishing in GitLab CI/CD and integrated ESLint, Prettier and automated testing."
+        },
         "ecommerce": {
-          "title": "Ecommerce Tiendanimal and Kiwoko:",
-          "text": "Here, I work with Salesforce, Jquery, JavaScript, and Sass. A real tech cocktail!"
-        },
-        "componentLibrary": {
-          "title": "Component Library for Tiendanimal's Design System:",
-          "text": "Built this one from scratch, using React, Rollup, and Sass. Also threw in lint, jest, stylelint, and Vitest to keep things neat."
-        },
-        "ssrProject": {
-          "title": "Salesforce to Next.js Migration:",
-          "text": "We worked on the migration from Salesforce to Next.js using TypeScript, Zod, Sass, and tRPC. We established the initial foundations, including all basics and full observability with Grafana Faro, traces, and error logs, creating base dashboards. Subsequently, we created the first headless page for the 'My Orders' section, which was a complete success, featuring robust error control, full visibility, and excellent compatibility with other headless pages, authentication, common components, styles, etc."
+          "title": "Ecommerce on Salesforce Commerce Cloud:",
+          "text": "Checkout, product detail and listing pages, search, analytics with Google Analytics 4, SEO and performance across the 5 online stores."
         }
       }
     },
     "cloudappi": {
       "name": "CloudAPPI",
-      "role": "Front-end Software Engineer",
+      "role": "Frontend Developer",
       "logoAlt": "CloudAPPI logo",
       "pageTitle": "Cloudappi Adventures 🌩️",
       "intro": "At Cloudappi, I became a tech specialist, creating web apps with VUE 3, Angular, and .NET Core. We were all about that SCRUM life, and I got to use powerful tools like GitLab, Redmine, Odoo, and Jira. Whether it was a big project or a small one, I was there, adding value with Bootstrap, Buefy, and Bulma, and of course, making sure everything was tip-top with e2e and unit tests.",
@@ -54,7 +86,7 @@
     },
     "star": {
       "name": "Star",
-      "role": "Front-end Software Engineer",
+      "role": "Junior Developer",
       "logoAlt": "Star logo",
       "pageTitle": "My Experience at STAR Group 🌟",
       "intro": "Joining STAR Group, my first job at a major company, allowed me to demonstrate my Vue 2 and .NET Core skills. We were a SCRUM-loving bunch, and I had the opportunity to work with GitLab and Jira. Whether it was a mammoth project or a mini-app, I provided creative solutions with Bootstrap, Buefy, and Bulma. And you bet I made sure everything was A-OK with e2e and unit tests.",
@@ -88,7 +120,7 @@
     },
     "pantallazo": {
       "name": "Pantallazo Azul",
-      "role": "Front-end Software Engineer",
+      "role": "IT Technician and Web Developer",
       "logoAlt": "Pantallazo Azul logo",
       "pageTitle": "My Time at Pantallazo Azul 🖥️",
       "intro": "My first job in tech was at Pantallazo Azul, and did I learn a lot! I was responsible for building PCs, whether it was a budget rig or a high-performance machine. Not just that, I was also advising customers on tech components. Got a tech problem? I was your fixer, troubleshooting issues. But wait, there's more! I also participated in PHP app development, set up security cameras, and even crafted websites in WordPress.",
@@ -116,10 +148,11 @@
   "views": {
     "home": {
       "homeDescription": {
-        "subtitle": "Senior Front-end Software Engineer",
+        "subtitle": "Staff Frontend Engineer",
         "greeting": "Hi! I'm",
         "givenName": "Andrés Felipe",
-        "familyName": "Hernández Galindo"
+        "familyName": "Hernández Galindo",
+        "summary": "I lead frontend at Iskaypet (Kiwoko, Tiendanimal and Animalis) and its Frontend Guild. I work with React, Next.js, TypeScript and Vue on high-traffic ecommerce: headless architecture, design systems, observability and AI-assisted development."
       },
       "homeWorkExperience": {
         "title": "Where I've worked",
@@ -176,8 +209,8 @@
         }
       },
       "seo": {
-        "title": "Andrés Felipe Hernández - Senior Front End Developer",
-        "description": "Senior front end developer with over {years} years of experience at Iskaypet, CloudAPPI, STAR and Pantallazo Azul. Based in Málaga, Spain."
+        "title": "Andrés Felipe Hernández - Staff Frontend Engineer in Málaga",
+        "description": "Staff Frontend Engineer and frontend lead at Iskaypet. {years}+ years with React, Next.js, TypeScript and Vue: headless, design systems and AI. Málaga, Spain."
       },
       "facts": {
         "label": "In numbers",
@@ -189,6 +222,13 @@
     },
     "work": {
       "back": "Back"
+    },
+    "cv": {
+      "seo": {
+        "title": "Résumé of Andrés Hernández - Staff Frontend Engineer",
+        "description": "Résumé of Andrés Felipe Hernández Galindo: experience at Iskaypet, CloudAppi and STAR AG, core skills, education and languages. Also available as a PDF."
+      },
+      "breadcrumb": "Résumé"
     }
   },
   "common": {
@@ -203,7 +243,7 @@
       "contact": "Contact"
     },
     "images": {
-      "dataBodyImage": "Andrés Hernández Front-end Software Engineer",
+      "dataBodyImage": "Andrés Hernández, Staff Frontend Engineer",
       "character": "3D illustration of Andrés smiling, in a black jacket"
     },
     "seo": {
@@ -235,6 +275,7 @@
       "thanks": "Thanks for stopping by."
     },
     "downloadCv": "Download CV (PDF)",
-    "newTab": "(opens in a new tab)"
+    "newTab": "(opens in a new tab)",
+    "viewCv": "View résumé"
   }
 }

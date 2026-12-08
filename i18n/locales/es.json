@@ -2,33 +2,65 @@
   "works": {
     "iskaypet": {
       "name": "Grupo IskayPet",
-      "role": "Programador Front-end Senior",
+      "role": "Staff Frontend Engineer y Líder de Frontend",
       "logoAlt": "Iskaypet logo",
       "pageTitle": "En Iskaypet 🐾",
-      "intro": "Me sumergí de lleno en el mundo del ecommerce, trabajando en las webs de Tiendanimal y Kiwoko, que están montadas en Salesforce. Pero seguimos avanzando. Estamos en plena misión de migrar toda la arquitectura a Headless con Next.js, y como referente de Next.js en el equipo, me encargo de investigar, estandarizar y crear los proyectos base para esta gran aventura.",
-      "projectsHeading": "Proyectos destacados:",
+      "intro": "Entré en 2021 como desarrollador frontend en el ecommerce del grupo: Kiwoko, Tiendanimal y Animalis, 5 tiendas online en España, Portugal y Francia sobre Salesforce Commerce Cloud. Desde entonces he pasado por producto, plataforma y arquitectura, y hoy, como Staff Frontend Engineer, lidero el frontend y su Frontend Guild. Me gusta documentar lo que decido y prefiero los estándares que una herramienta puede verificar a las normas que solo se leen.",
+      "projectsHeading": "En qué he trabajado:",
       "seo": {
-        "title": "Experiencia en Grupo IskayPet - Andrés Hernández",
-        "description": "Conoce mi trabajo y proyectos en Iskaypet como programador front end. Desarrollo y mantenimiento de aplicaciones web y más."
+        "title": "Staff Frontend Engineer en Iskaypet - Andrés Hernández",
+        "description": "Mi trabajo en Iskaypet desde 2021: liderazgo de frontend, estándares y ADR, headless con React y Next.js, design systems, observabilidad e IA."
       },
       "highlights": {
+        "leadership": {
+          "title": "Liderazgo de frontend y Frontend Guild:",
+          "text": "Traslado al equipo la estrategia y las decisiones de la compañía, defino los estándares y acompaño el crecimiento técnico de los desarrolladores."
+        },
+        "standards": {
+          "title": "Estándares y ADR de compañía:",
+          "text": "Autor o coautor de 5 Architecture Decision Records (ADR): versionado semántico, estructura de los frontends Next.js, observabilidad, estándar de documentación y compatibilidad entre web y app nativa. También del estándar de testing y cobertura para React y de los requisitos del design system."
+        },
+        "ai": {
+          "title": "Desarrollo asistido por IA:",
+          "text": "Coautor del framework interno de desarrollo con agentes (spec-driven development, orquestación de agentes y revisión de código automática contra los ADR), creador de las reglas y skills de IA de cada repositorio y diseñador de la base de conocimiento técnico de la compañía, validada automáticamente en CI."
+        },
+        "headless": {
+          "title": "Arquitectura headless con React y Next.js:",
+          "text": "Lideré la consolidación del headless sobre Salesforce Commerce Cloud y creé los templates base de los nuevos proyectos. Construí de principio a fin la primera aplicación headless en producción, el área de pedidos del cliente, con Next.js, TypeScript, tRPC, Zod y Zustand, incluidos autenticación, internacionalización, Docker y Helm. Su base es hoy el template del frontend headless principal."
+        },
+        "observability": {
+          "title": "Observabilidad:",
+          "text": "Instrumenté los frontends con OpenTelemetry, Grafana Faro (Real User Monitoring) y logging estructurado, y definí el estándar de observabilidad de la compañía (métricas, logs, trazas y criterios de alerta), aprobado tras su revisión con el equipo de SRE."
+        },
+        "designSystem": {
+          "title": "Design systems:",
+          "text": "Creé el design system y la librería de componentes con Vue 3, Storybook y SASS, con design tokens generados desde Figma. Años después fundé la librería de componentes React y TypeScript del frontend headless, con tokens por marca."
+        },
+        "customers": {
+          "title": "Unificación de clientes:",
+          "text": "Diseñé e implementé el frontend de la unificación de clientes del grupo: login, registro guiado y área de cliente para particulares y profesionales, preparado para un despliegue progresivo con feature flags en las 5 tiendas."
+        },
+        "retailMedia": {
+          "title": "Retail Media:",
+          "text": "Inicié la plataforma, creé su servicio de publicidad en el ecommerce y lideré su despliegue en 3 marcas: una nueva línea de ingresos para el grupo."
+        },
+        "backoffice": {
+          "title": "Backoffice interno:",
+          "text": "Hecho con React, Next.js, tRPC, TypeScript y Zod (feature flags, contenidos, publicidad y herramientas de operación), con autenticación corporativa en Azure Active Directory. Tras un test de intrusión, audité y corregí la seguridad de sus endpoints."
+        },
+        "platform": {
+          "title": "CI/CD y calidad:",
+          "text": "Unifiqué el sistema de build, migré a pnpm, automaticé la publicación de versiones en GitLab CI/CD e integré ESLint, Prettier y pruebas automatizadas."
+        },
         "ecommerce": {
-          "title": "Ecommerce Tiendanimal y Kiwoko:",
-          "text": "Trabajo diariamente con Salesforce, Jquery, JavaScript y Sass. ¡Un cóctel tecnológico!"
-        },
-        "componentLibrary": {
-          "title": "Librería de componentes para el Design System de Tiendanimal:",
-          "text": "Este lo he creado desde cero, usando React, Rollup y Sass. También he metido lint, jest, stylelint y Vitest para que todo quede perfecto."
-        },
-        "ssrProject": {
-          "title": "Migración de Salesforce a Next.js:",
-          "text": "Trabajamos en el cambio de Salesforce a Next.js con TypeScript, Zod, Sass y tRPC. Para esto se crearon las primeras bases, con todo lo básico y toda la observabilidad con Grafana Faro, trazas y logs de errores, creando dashboards base. Tras esto creamos la primera página headless para la sección de 'Mis Pedidos', resultando en un éxito, con un buen control de errores, visibilidad completa y excelente compatibilidad con el resto de páginas en headless, autenticación, componentes comunes, estilos, etc."
+          "title": "Ecommerce en Salesforce Commerce Cloud:",
+          "text": "Checkout, ficha y listado de producto, buscador, analítica con Google Analytics 4, SEO y rendimiento en las 5 tiendas online."
         }
       }
     },
     "cloudappi": {
       "name": "CloudAPPI",
-      "role": "Programador Front-end",
+      "role": "Frontend Developer",
       "logoAlt": "CloudAPPI logo",
       "pageTitle": "Aventuras en Cloudappi 🌩️",
       "intro": "En Cloudappi, me convertí en un experto tecnológico, creando aplicaciones web con VUE 3, Angular y .NET Core. Vivíamos el método SCRUM a tope y trabajé con herramientas potentes como GitLab, Redmine, Odoo y Jira. Ya fuera un proyecto grande o pequeño, ahí estaba yo, aportando valor con Bootstrap, Buefy y Bulma, y claro, asegurándome de que todo estuviera en su punto con pruebas e2e y unitarias.",
@@ -54,7 +86,7 @@
     },
     "star": {
       "name": "Star",
-      "role": "Programador Front-end",
+      "role": "Junior Developer",
       "logoAlt": "Star logo",
       "pageTitle": "Mi Experiencia en STAR Group 🌟",
       "intro": "Al unirme a STAR Group, mi primer trabajo en una empresa importante, pude demostrar mis habilidades en Vue 2 y .NET Core. Éramos un grupo amante del SCRUM, y tuve la oportunidad de trabajar con GitLab y Jira. Ya fuera un proyecto gigante o una mini-aplicación, yo aportaba soluciones creativas con Bootstrap, Buefy y Bulma. Y puedes apostar que me aseguré de que todo estuviera perfecto con pruebas e2e y unitarias.",
@@ -88,7 +120,7 @@
     },
     "pantallazo": {
       "name": "Pantallazo Azul",
-      "role": "Programador Front-end",
+      "role": "IT Technician y Desarrollador Web",
       "logoAlt": "Pantallazo Azul logo",
       "pageTitle": "Mi Etapa en Pantallazo Azul 🖥️",
       "intro": "Mi primer trabajo en tecnología fue en Pantallazo Azul, ¡y vaya si aprendí de todo! Era el responsable de montar PCs, ya fuera un equipo básico o una máquina de alto rendimiento. Pero eso no es todo, también asesoraba sobre componentes tecnológicos a los clientes. ¿Tenías un problema técnico? Yo era tu solucionador. Pero espera, ¡hay más! También participé en el desarrollo de aplicaciones en PHP, instalé cámaras de seguridad y hasta diseñé sitios web en WordPress.",
@@ -116,10 +148,11 @@
   "views": {
     "home": {
       "homeDescription": {
-        "subtitle": "Programador Front-end Senior",
+        "subtitle": "Staff Frontend Engineer",
         "greeting": "¡Hola! Soy",
         "givenName": "Andrés Felipe",
-        "familyName": "Hernández Galindo"
+        "familyName": "Hernández Galindo",
+        "summary": "Lidero el frontend de Iskaypet (Kiwoko, Tiendanimal y Animalis) y su Frontend Guild. Trabajo con React, Next.js, TypeScript y Vue en ecommerce de alto tráfico: arquitectura headless, design systems, observabilidad y desarrollo asistido por IA."
       },
       "homeWorkExperience": {
         "title": "Dónde he trabajado",
@@ -176,8 +209,8 @@
         }
       },
       "seo": {
-        "title": "Andrés Felipe Hernández - Programador Front End Senior",
-        "description": "Programador front end senior con más de {years} años de experiencia en Iskaypet, CloudAPPI, STAR y Pantallazo Azul. Basado en Málaga, España."
+        "title": "Andrés Felipe Hernández - Staff Frontend Engineer en Málaga",
+        "description": "Staff Frontend Engineer y líder frontend en Iskaypet. Más de {years} años con React, Next.js, TypeScript y Vue: headless, design systems e IA. Málaga, España."
       },
       "facts": {
         "label": "En cifras",
@@ -189,6 +222,13 @@
     },
     "work": {
       "back": "Volver"
+    },
+    "cv": {
+      "seo": {
+        "title": "Currículum de Andrés Hernández - Staff Frontend Engineer",
+        "description": "Currículum de Andrés Felipe Hernández Galindo: experiencia en Iskaypet, CloudAppi y STAR AG, competencias, formación e idiomas. Disponible también en PDF."
+      },
+      "breadcrumb": "Currículum"
     }
   },
   "common": {
@@ -203,7 +243,7 @@
       "contact": "Contacto"
     },
     "images": {
-      "dataBodyImage": "Andrés Hernández Programador Front-end",
+      "dataBodyImage": "Andrés Hernández, Staff Frontend Engineer",
       "character": "Ilustración 3D de Andrés sonriendo, con chaqueta negra"
     },
     "seo": {
@@ -235,6 +275,7 @@
       "thanks": "Gracias por pasarte por aquí."
     },
     "downloadCv": "Descargar CV (PDF)",
-    "newTab": "(se abre en una pestaña nueva)"
+    "newTab": "(se abre en una pestaña nueva)",
+    "viewCv": "Ver currículum"
   }
 }

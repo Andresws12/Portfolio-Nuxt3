@@ -1,6 +1,6 @@
 import type { WorkData } from '../../shared/types/work'
 
-/** Technologies follow the catalog order (vue, angular, net, react, jquery, typescript, php).
+/** Technologies follow the catalog order (vue, angular, net, react, nextjs, jquery, typescript, php).
  * Adding a job: one entry here plus a `works.<id>` block in each locale. */
 export const works: WorkData[] = [
   {
@@ -9,8 +9,20 @@ export const works: WorkData[] = [
     logo: { src: '/img/iskaypet.webp', width: 250, height: 58 },
     start: '2021-11-01',
     end: null,
-    technologies: ['vue', 'react', 'jquery', 'typescript'],
-    highlights: ['ecommerce', 'componentLibrary', 'ssrProject'],
+    technologies: ['vue', 'react', 'nextjs', 'jquery', 'typescript'],
+    highlights: [
+      'leadership',
+      'standards',
+      'ai',
+      'headless',
+      'observability',
+      'designSystem',
+      'customers',
+      'retailMedia',
+      'backoffice',
+      'platform',
+      'ecommerce',
+    ],
   },
   {
     id: 'cloudappi',

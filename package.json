@@ -26,7 +26,8 @@
     "perf:budget": "node tools/perf-budget.mjs",
     "shots": "node tools/screenshots.mjs",
     "contrast": "node tools/contrast-probe.mjs",
-    "serve:dist": "node tools/serve-dist.mjs"
+    "serve:dist": "node tools/serve-dist.mjs",
+    "cv": "node tools/build-cv.mjs"
   },
   "dependencies": {
     "@nuxt/image": "2.2.1",

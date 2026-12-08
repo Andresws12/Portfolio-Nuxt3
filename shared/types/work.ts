@@ -1,4 +1,5 @@
-export type TechId = 'vue' | 'angular' | 'net' | 'react' | 'jquery' | 'typescript' | 'php'
+export type TechId =
+  'vue' | 'angular' | 'net' | 'react' | 'nextjs' | 'jquery' | 'typescript' | 'php'
 
 export interface Technology {
   id: TechId

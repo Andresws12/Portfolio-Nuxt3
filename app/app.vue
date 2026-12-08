@@ -11,6 +11,21 @@ const THEME_COLORS = [
   { name: 'theme-color', content: '#1b2236', media: '(prefers-color-scheme: dark)' },
 ]
 
+// Beyond the technology catalog: what the CV (`cv/`) lists as core skills.
+const OTHER_SKILLS = [
+  'Nuxt',
+  'JavaScript',
+  'Headless architecture',
+  'Design systems',
+  'Storybook',
+  'Observability',
+  'OpenTelemetry',
+  'CI/CD',
+  'AI-assisted development',
+  'Salesforce Commerce Cloud',
+  'Technical leadership',
+]
+
 const i18nHead = useLocaleHead()
 const siteUrl = useSiteConfig().url
 
@@ -46,7 +61,7 @@ useSchemaOrg([
     image: '/img/andres-front-programador.webp',
     jobTitle: () => i18n.t('views.home.homeDescription.subtitle'),
     worksFor: { '@type': 'Organization', name: () => i18n.t('works.iskaypet.name') },
-    knowsAbout: [...Object.values(technologies).map((tech) => tech.name), 'Next.js', 'Nuxt'],
+    knowsAbout: [...Object.values(technologies).map((tech) => tech.name), ...OTHER_SKILLS],
     knowsLanguage: ['es', 'en'],
     address: { '@type': 'PostalAddress', addressLocality: 'Málaga', addressCountry: 'ES' },
     sameAs: ['https://github.com/Andresws12', 'https://www.linkedin.com/in/andreshernandez1995/'],

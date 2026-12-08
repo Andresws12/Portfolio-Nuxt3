@@ -6,3 +6,4 @@ cache/*
 /screenshots
 /design
 /.claude/settings.local.json
+/cv
