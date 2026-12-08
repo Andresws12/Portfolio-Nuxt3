@@ -177,7 +177,7 @@
       },
       "seo": {
         "title": "Andrés Felipe Hernández - Programador Front End Senior",
-        "description": "Programador front end senior con más de 6 años de experiencia en Iskaypet, CloudAPPI, STAR y Pantallazo Azul. Basado en Málaga, España."
+        "description": "Programador front end senior con más de {years} años de experiencia en Iskaypet, CloudAPPI, STAR y Pantallazo Azul. Basado en Málaga, España."
       },
       "facts": {
         "label": "En cifras",
@@ -193,18 +193,13 @@
   },
   "common": {
     "skips": {
-      "skipToMainContent": "Ir al contenido",
-      "skipToPersonalData": "Ir a mi información personal",
-      "skipToLinkedin": "Ir a mi perfil de Linkedin",
-      "skipToGithub": "Ir a mi perfil de Github",
-      "skipToGmail": "Ir a mi Gmail"
+      "skipToMainContent": "Ir al contenido"
     },
     "ariaLabel": {
       "ariaLabelLinkedin": "Perfil de Linkedin",
       "ariaLabelGithub": "Perfil de Github",
-      "ariaLabelGmail": "Mi Correo Electrónico",
+      "ariaLabelGmail": "Enviarme un correo (abre tu aplicación de correo)",
       "technologies": "Tecnologías",
-      "skipLinks": "Saltos de página",
       "contact": "Contacto"
     },
     "images": {
@@ -212,7 +207,8 @@
       "character": "Ilustración 3D de Andrés sonriendo, con chaqueta negra"
     },
     "seo": {
-      "author": "Andrés Felipe Hernández Galindo"
+      "author": "Andrés Felipe Hernández Galindo",
+      "imageAlt": "Andrés Felipe Hernández Galindo, Front-end Developer: retrato y dirección del sitio"
     },
     "error": {
       "notFoundTitle": "Página no encontrada",
@@ -238,6 +234,7 @@
     "footer": {
       "thanks": "Gracias por pasarte por aquí."
     },
-    "downloadCv": "Descargar CV (PDF)"
+    "downloadCv": "Descargar CV (PDF)",
+    "newTab": "(se abre en una pestaña nueva)"
   }
 }

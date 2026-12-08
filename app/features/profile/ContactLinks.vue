@@ -5,21 +5,20 @@ const links = [
   {
     id: 'gitHub',
     href: 'https://github.com/Andresws12',
-    rel: 'me noopener',
+    external: true,
     icon: '/img/github.svg',
     label: 'common.ariaLabel.ariaLabelGithub',
   },
   {
     id: 'linkedIn',
     href: 'https://www.linkedin.com/in/andreshernandez1995/',
-    rel: 'me noopener',
+    external: true,
     icon: '/img/linkedin.svg',
     label: 'common.ariaLabel.ariaLabelLinkedin',
   },
   {
     id: 'gmail',
     href: 'mailto:andreshernandez12.1995@gmail.com',
-    rel: 'noopener',
     icon: '/img/gmail.svg',
     label: 'common.ariaLabel.ariaLabelGmail',
   },
@@ -32,14 +31,14 @@ const links = [
       <a
         :id="link.id"
         class="contact-links__link"
-        target="_blank"
-        :rel="link.rel"
         :href="link.href"
+        :target="link.external ? '_blank' : undefined"
+        :rel="link.external ? 'me noopener' : undefined"
       >
         <img
           class="contact-links__icon"
           :src="link.icon"
-          :alt="$t(link.label)"
+          :alt="link.external ? `${$t(link.label)} ${$t('common.newTab')}` : $t(link.label)"
           width="24"
           height="24"
         />

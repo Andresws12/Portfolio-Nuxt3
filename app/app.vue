@@ -5,12 +5,21 @@ import familjenFont from '@/assets/fonts/FamiljenGrotesk.woff2?url'
 
 const i18n = useI18n()
 
+// Browser chrome in the page background of the system theme (--color-bg of the light and dark themes).
+const THEME_COLORS = [
+  { name: 'theme-color', content: '#ebf1f4', media: '(prefers-color-scheme: light)' },
+  { name: 'theme-color', content: '#1b2236', media: '(prefers-color-scheme: dark)' },
+]
+
 const i18nHead = useLocaleHead()
 const siteUrl = useSiteConfig().url
 
 useHead(() => ({
   htmlAttrs: { lang: i18nHead.value.htmlAttrs?.lang || 'es' },
   link: [
+    { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+    { rel: 'icon', href: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+    { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     // On the client the import is an absolute URL: without the same path as the server, the link is added
     // twice and each font is downloaded twice.
     ...[bricolageFont, familjenFont].map((href) => ({
@@ -22,9 +31,12 @@ useHead(() => ({
     })),
     ...(i18nHead.value.link || []).map((link) => ({ ...link, href: withTrailingSlash(link.href) })),
   ],
-  meta: (i18nHead.value.meta || []).map((meta) =>
-    meta.property === 'og:url' ? { ...meta, content: withTrailingSlash(meta.content) } : meta,
-  ),
+  meta: [
+    ...THEME_COLORS,
+    ...(i18nHead.value.meta || []).map((meta) =>
+      meta.property === 'og:url' ? { ...meta, content: withTrailingSlash(meta.content) } : meta,
+    ),
+  ],
 }))
 
 useSchemaOrg([
@@ -34,7 +46,9 @@ useSchemaOrg([
     image: '/img/andres-front-programador.webp',
     jobTitle: () => i18n.t('views.home.homeDescription.subtitle'),
     worksFor: { '@type': 'Organization', name: () => i18n.t('works.iskaypet.name') },
-    knowsAbout: Object.values(technologies).map((tech) => tech.name),
+    knowsAbout: [...Object.values(technologies).map((tech) => tech.name), 'Next.js', 'Nuxt'],
+    knowsLanguage: ['es', 'en'],
+    address: { '@type': 'PostalAddress', addressLocality: 'Málaga', addressCountry: 'ES' },
     sameAs: ['https://github.com/Andresws12', 'https://www.linkedin.com/in/andreshernandez1995/'],
   }),
 ])

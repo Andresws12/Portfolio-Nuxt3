@@ -3,7 +3,7 @@ import type { MaybeRefOrGetter } from 'vue'
 interface PageSeo {
   title: MaybeRefOrGetter<string | undefined>
   description: MaybeRefOrGetter<string | undefined>
-  /** Path of an image under `public/`; defaults to the site card. */
+  /** Path of a 1200×630 image under `public/`; defaults to the site card. */
   image?: string
   type?: 'website' | 'profile' | 'article'
 }
@@ -16,6 +16,8 @@ export function usePageSeo({
   type = 'website',
 }: PageSeo) {
   const imageUrl = new URL(image, useSiteConfig().url).href
+  const { t } = useI18n()
+  const imageAlt = () => t('common.seo.imageAlt')
 
   useSeoMeta({
     title,
@@ -24,9 +26,13 @@ export function usePageSeo({
     ogDescription: description,
     ogType: type,
     ogImage: imageUrl,
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: imageAlt,
     twitterCard: 'summary_large_image',
     twitterTitle: title,
     twitterDescription: description,
     twitterImage: imageUrl,
+    twitterImageAlt: imageAlt,
   })
 }

@@ -25,7 +25,7 @@ defineProps<{
       <p class="is-muted">{{ description }}</p>
       <a class="stretch" target="_blank" rel="noopener noreferrer" :href="link">
         {{ $t('views.home.homeTestProjects.callToActionButton') }}
-        <span class="visually-hidden">{{ title }}</span>
+        <span class="visually-hidden">{{ title }} {{ $t('common.newTab') }}</span>
       </a>
     </div>
   </li>

@@ -177,7 +177,7 @@
       },
       "seo": {
         "title": "Andrés Felipe Hernández - Senior Front End Developer",
-        "description": "Senior front end developer with over 6 years of experience at Iskaypet, CloudAPPI, STAR and Pantallazo Azul. Based in Málaga, Spain."
+        "description": "Senior front end developer with over {years} years of experience at Iskaypet, CloudAPPI, STAR and Pantallazo Azul. Based in Málaga, Spain."
       },
       "facts": {
         "label": "In numbers",
@@ -193,18 +193,13 @@
   },
   "common": {
     "skips": {
-      "skipToMainContent": "Go to content",
-      "skipToPersonalData": "Go to my personal data",
-      "skipToLinkedin": "Go to my Linkedin profile",
-      "skipToGithub": "Go to my Github profile",
-      "skipToGmail": "Go to my gmail"
+      "skipToMainContent": "Go to content"
     },
     "ariaLabel": {
       "ariaLabelLinkedin": "Linkedin Profile",
       "ariaLabelGithub": "Github Profile",
-      "ariaLabelGmail": "My Email",
+      "ariaLabelGmail": "Email me (opens your mail app)",
       "technologies": "Technologies",
-      "skipLinks": "Page skip links",
       "contact": "Contact"
     },
     "images": {
@@ -212,7 +207,8 @@
       "character": "3D illustration of Andrés smiling, in a black jacket"
     },
     "seo": {
-      "author": "Andrés Felipe Hernández Galindo"
+      "author": "Andrés Felipe Hernández Galindo",
+      "imageAlt": "Andrés Felipe Hernández Galindo, Front-end Developer: portrait and site address"
     },
     "error": {
       "notFoundTitle": "Page not found",
@@ -238,6 +234,7 @@
     "footer": {
       "thanks": "Thanks for stopping by."
     },
-    "downloadCv": "Download CV (PDF)"
+    "downloadCv": "Download CV (PDF)",
+    "newTab": "(opens in a new tab)"
   }
 }

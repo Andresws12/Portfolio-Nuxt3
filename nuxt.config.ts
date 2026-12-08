@@ -51,6 +51,8 @@ export default defineNuxtConfig({
         'cross-origin-opener-policy': 'same-origin',
       },
     },
+    // Messages are fetched from a path that carries their hash.
+    '/_i18n/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/img/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
     '/_ipx/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
   },
@@ -71,6 +73,8 @@ export default defineNuxtConfig({
     autoI18n: true,
     trailingSlash: true,
   },
+  // Icons and logos are not worth an image entry; every URL carries the build date.
+  sitemap: { discoverImages: false, autoLastmod: true },
   // WebSite is declared once, on the home page; every page declares its own WebPage.
   schemaOrg: { defaults: false },
   runtimeConfig: {

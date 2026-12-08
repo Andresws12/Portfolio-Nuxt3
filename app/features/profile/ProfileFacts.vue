@@ -4,10 +4,7 @@ import { technologies } from '~/data/technologies'
 import { works } from '~/data/works'
 
 const { locale } = useI18n()
-const { buildDate } = useRuntimeConfig().public
-
-const firstDay = works.map((work) => work.start).sort()[0]!
-const years = splitMonths(monthsBetween(firstDay, buildDate)).years
+const { firstDay, years } = useExperience()
 const since = computed(() =>
   new Intl.DateTimeFormat(locale.value, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
     new Date(firstDay),

@@ -14,10 +14,18 @@
     animation-delay: calc(var(--i, 0) * var(--motion-stagger));
   }
 
-  // Tiles below the fold appear as they scroll into view.
+  // Tiles below the fold settle as they scroll into view. No fade: content must never be invisible
+  // while it is still exposed to assistive technology.
+  @keyframes settle {
+    from {
+      translate: 0 var(--rise-sm);
+      scale: 0.96;
+    }
+  }
+
   @supports (animation-timeline: view()) {
     .reveal {
-      animation: rise linear both;
+      animation: settle linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }

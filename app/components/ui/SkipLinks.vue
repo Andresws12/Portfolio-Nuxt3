@@ -1,19 +1,5 @@
-<script lang="ts" setup>
-const route = useRoute()
-const getRouteBaseName = useRouteBaseName()
-const isHome = computed(() => getRouteBaseName(route) === 'index')
-</script>
-
 <template>
-  <nav class="skip-links" :aria-label="$t('common.ariaLabel.skipLinks')">
-    <a href="#main" class="skip-link">{{ $t('common.skips.skipToMainContent') }}</a>
-    <template v-if="isHome">
-      <a href="#linkedIn" class="skip-link">{{ $t('common.skips.skipToLinkedin') }}</a>
-      <a href="#gitHub" class="skip-link">{{ $t('common.skips.skipToGithub') }}</a>
-      <a href="#gmail" class="skip-link">{{ $t('common.skips.skipToGmail') }}</a>
-      <a href="#personal-data" class="skip-link">{{ $t('common.skips.skipToPersonalData') }}</a>
-    </template>
-  </nav>
+  <a href="#main" class="skip-link">{{ $t('common.skips.skipToMainContent') }}</a>
 </template>
 
 <style lang="scss" scoped>
