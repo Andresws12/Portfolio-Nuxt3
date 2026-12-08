@@ -11,3 +11,14 @@ minimumReleaseAgeExclude:
   - '@typescript-eslint/types@8.75.0'
   - '@typescript-eslint/typescript-estree@8.75.0'
   - '@typescript-eslint/visitor-keys@8.75.0'
+
+# Build-time dependencies of Nuxt/Nitro with published advisories (`pnpm audit --prod`):
+# pinned to the patched release of the same major until Nuxt updates its tree. Remove when the audit is clean without them.
+overrides:
+  'tar@<8.0.2': ^8.0.2
+  'picomatch@<2.3.2': ^2.3.2
+  'picomatch@>=4.0.0 <4.0.4': ^4.0.4
+  'defu@<=6.1.4': ^6.1.5
+  'js-yaml@>=4.0.0 <4.3.2': ^4.3.2
+  'browserslist@<=4.28.6': ^4.28.7
+  'source-map-js@>=1.0.0 <1.2.2': ^1.2.2
