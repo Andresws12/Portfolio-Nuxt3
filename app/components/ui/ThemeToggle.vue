@@ -44,11 +44,11 @@ const icons = {
   line-height: 0;
 
   &__icon-moon {
-    filter: var(--secondary-filter-color);
+    filter: var(--filter-moon);
   }
 
   &__icon-multicolor {
-    filter: var(--main-filter-color-dark);
+    filter: var(--filter-multicolor);
   }
 }
 </style>

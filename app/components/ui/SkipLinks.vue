@@ -23,10 +23,10 @@ const isHome = computed(() => getRouteBaseName(route) === 'index')
   top: 8px;
   z-index: 10000;
   padding: 8px 16px;
-  border-radius: 5px;
-  background: var(--main-color-background);
-  color: var(--dark-color);
-  outline: 3px solid var(--main-color);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: 3px solid var(--color-focus);
 
   &:focus {
     left: 8px;

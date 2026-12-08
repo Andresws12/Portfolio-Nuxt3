@@ -2,10 +2,10 @@
 // html, body or global html tags
 // stylelint-disable-next-line
 .app-container {
-  background: var(--main-color-background);
-  color: var(--dark-color);
-  font-family: var(--main-font), var(--main-font-default);
-  font-size: 1.15rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main), var(--font-fallback);
+  font-size: var(--font-size-base);
 }
 // stylelint-disable-next-line
 body {

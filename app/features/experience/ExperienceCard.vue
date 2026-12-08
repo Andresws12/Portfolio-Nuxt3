@@ -80,7 +80,7 @@ defineProps<{
   }
 
   &__button-container {
-    font-size: 0.8333rem;
+    font-size: var(--font-size-button);
     line-height: normal;
     position: absolute;
     right: 0;

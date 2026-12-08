@@ -1,24 +1,24 @@
 .button {
   cursor: pointer;
   padding: 7px 14px;
-  border-radius: 16px;
-  background-color: var(--main-color-dark);
-  color: var(--light-color);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
   border: none;
-  transition: all 0.3s ease 0s;
+  transition: all var(--motion-base) var(--ease-standard);
   text-decoration: none;
 
   &:hover {
-    box-shadow: rgb(0 0 0 / 24%) 0 3px 8px;
+    box-shadow: var(--shadow-sm);
   }
 
   &.is-secondary {
-    background-color: var(--secondary-color);
-    color: var(--on-secondary-color);
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
 
     &:hover {
-      background-color: var(--main-color-medium-light);
-      color: var(--on-secondary-hover-color);
+      background-color: var(--color-secondary-hover);
+      color: var(--color-on-secondary-hover);
     }
   }
 

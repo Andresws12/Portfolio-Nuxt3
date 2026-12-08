@@ -61,22 +61,22 @@ defineProps<{
   &__personal-data {
     padding: 25px;
     width: -webkit-fill-available;
-    border-radius: 25px;
+    border-radius: var(--radius-lg);
     position: relative;
     z-index: 1;
   }
 
   &__business-name {
-    font-size: 1.5rem;
+    font-size: var(--font-size-lg);
   }
 
   &__business-role {
-    font-size: 1.25rem;
+    font-size: var(--font-size-md);
     font-weight: bold;
   }
 
   &__business-period {
-    font-size: 1rem;
+    font-size: var(--font-size-sm);
   }
 }
 </style>

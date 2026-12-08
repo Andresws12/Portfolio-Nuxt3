@@ -1,0 +1,79 @@
+/* Design tokens: the only place with literal colors, sizes, radii, shadows and durations. */
+:root {
+  /* Color (light theme) */
+  --color-bg: #ebf1f4;
+  --color-text: #313131;
+  --color-surface: #fff;
+  --color-accent: #1a1a66;
+  --color-on-accent: #fff;
+  --color-secondary: #884dff;
+  --color-on-secondary: #fff;
+  --color-secondary-hover: #3655b3;
+  --color-on-secondary-hover: #fff;
+  --color-badge: #884dff52;
+  --color-focus: #3655b3;
+  --color-gradient-1: #3655b3;
+  --color-gradient-2: #884dff;
+  --color-gradient-3: #36b3b3;
+
+  /* Icon tints for SVGs used as images */
+  --filter-moon: invert(30%) sepia(31%) saturate(3274%) hue-rotate(237deg) brightness(117%)
+    contrast(111%);
+  --filter-multicolor: invert(5%) sepia(82%) saturate(6715%) hue-rotate(247deg) brightness(90%)
+    contrast(93%);
+
+  /* Type */
+  --font-main: 'Yantramanav';
+  --font-fallback: helvetica, arial, verdana, tahoma, sans-serif;
+  --font-size-base: 1.15rem;
+  --font-size-title: 2rem;
+  --font-size-subtitle: 1.75rem;
+  --font-size-lg: 1.5rem;
+  --font-size-md: 1.25rem;
+  --font-size-sm: 1rem;
+  --font-size-xs: 0.85rem;
+  --font-size-button: 0.8333rem;
+
+  /* Shape and depth */
+  --radius-sm: 5px;
+  --radius-md: 16px;
+  --radius-lg: 25px;
+  --shadow-sm: rgb(0 0 0 / 24%) 0 3px 8px;
+  --shadow-md: rgb(0 0 0 / 9%) 0 3px 12px;
+  --shadow-lg: rgb(0 0 0 / 16%) 0 10px 36px 0, rgb(0 0 0 / 6%) 0 0 0 1px;
+
+  /* Motion */
+  --motion-base: 0.3s;
+  --motion-slow: 0.6s;
+  --motion-loop: 3s;
+  --ease-standard: ease;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-float: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+  --color-bg: #252e42;
+  --color-text: #e4e4e4;
+  --color-surface: #303c52;
+  --color-accent: #36b3b3;
+  --color-on-accent: #313131;
+  --color-secondary: #a366ff;
+  --color-on-secondary: #1a1a1a;
+  --color-focus: #1a1a66;
+  --color-gradient-1: #1a1a66;
+  --color-gradient-2: #a366ff;
+  --color-gradient-3: #1a8c8c;
+}
+
+.multicolor {
+  --color-bg: #a366ff;
+  --color-text: #e4e4e4;
+  --color-surface: #3655b352;
+  --color-accent: #4d4dff;
+  --color-secondary: #662db3;
+  --color-focus: #884dff;
+  --color-gradient-1: #884dff;
+  --color-gradient-2: #662db3;
+  --color-gradient-3: #1a8c8c;
+}

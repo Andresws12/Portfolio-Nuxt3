@@ -56,7 +56,7 @@ export default defineNuxtConfig({
     { path: '~/components', pathPrefix: false },
     { path: '~/features', pathPrefix: false },
   ],
-  css: ['assets/styles/main.scss'],
+  css: ['assets/styles/tokens.css', 'assets/styles/main.scss'],
   site: {
     url: 'https://andres-hernandez.com/',
     name: 'Andrés Felipe Hernández Galindo',

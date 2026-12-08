@@ -59,9 +59,7 @@
   &__image {
     z-index: 2;
     border-radius: 50%;
-    box-shadow:
-      rgb(0 0 0 / 16%) 0 10px 36px 0,
-      rgb(0 0 0 / 6%) 0 0 0 1px;
+    box-shadow: var(--shadow-lg);
   }
 }
 </style>

@@ -1,7 +1,5 @@
-@use './variables/custom-variables.scss' as *;
-
 @font-face {
-  font-family: $main-font;
+  font-family: Yantramanav;
   src: url('assets/fonts/Yantramanav.woff2') format('woff2');
   font-display: swap;
 }

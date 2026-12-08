@@ -102,7 +102,7 @@ $animation-offset-third-y: 5vh;
   transform: translate(0, 0);
 
   &.animate {
-    animation: float var(--duration) cubic-bezier(0.4, 0, 0.2, 1) var(--delay) infinite;
+    animation: float var(--duration) var(--ease-float) var(--delay) infinite;
   }
 
   .tech-icon {
