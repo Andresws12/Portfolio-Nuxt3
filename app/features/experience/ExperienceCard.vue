@@ -44,22 +44,17 @@ defineProps<{
 </template>
 
 <style lang="scss" scoped>
-@use '@/assets/styles/mixins/all' as mixins;
-
 .experience-card {
   display: flex;
   flex-direction: column;
-  margin: 10px;
-  width: 300px;
+  box-sizing: border-box;
+  inline-size: var(--card-width);
+  max-inline-size: 100%;
   position: relative;
-
-  @include mixins.mobile {
-    width: 100%;
-  }
 
   &__image-container {
     height: 180px;
-    padding: 15px;
+    padding: var(--space-4);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -76,7 +71,7 @@ defineProps<{
 
   &__text-container,
   &__button-container {
-    padding: 0 15px 15px;
+    padding: 0 var(--space-4) var(--space-4);
   }
 
   &__button-container {
@@ -88,7 +83,7 @@ defineProps<{
   }
 
   &__technologies-container {
-    padding-left: 15px;
+    padding-left: var(--space-4);
   }
 
   &__image-label {

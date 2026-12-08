@@ -34,7 +34,7 @@ defineProps<{
 
 .project-card {
   padding: 0;
-  margin: 10px;
+  margin: var(--space-2);
   width: 550px;
   display: flex;
 
@@ -57,7 +57,7 @@ defineProps<{
   }
 
   &__content {
-    padding: 25px;
+    padding: var(--space-5);
   }
 }
 </style>

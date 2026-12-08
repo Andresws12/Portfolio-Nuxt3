@@ -24,7 +24,7 @@ useSeoMeta({ robots: 'noindex' })
 
 <style lang="scss" scoped>
 .error-page {
-  padding: 100px 25px 55px;
+  padding: var(--space-8) var(--space-5) var(--space-7);
   text-align: center;
 }
 </style>

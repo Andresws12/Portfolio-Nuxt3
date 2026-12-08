@@ -22,7 +22,7 @@ defineProps<{ technologies: Technology[] }>()
 .tech-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;

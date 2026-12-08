@@ -94,8 +94,15 @@ const cvDownload = computed(() => {
 
 <style lang="scss" scoped>
 .contact-buttons {
-  &__icon {
-    margin-right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--target-size);
+    min-block-size: var(--target-size);
   }
 }
 </style>

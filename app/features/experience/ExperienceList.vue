@@ -27,13 +27,14 @@ const { works } = useWorks()
 <style lang="scss" scoped>
 .experience-list {
   &__title {
-    margin: 25px;
+    margin: var(--space-5);
   }
 
   &__cards {
     flex-wrap: wrap;
     display: flex;
-    gap: 20px;
+    gap: var(--space-4);
+    padding: var(--space-2);
   }
 }
 </style>

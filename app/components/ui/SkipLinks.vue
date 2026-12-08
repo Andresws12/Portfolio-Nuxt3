@@ -22,7 +22,7 @@ const isHome = computed(() => getRouteBaseName(route) === 'index')
   left: -9999px;
   top: 8px;
   z-index: 10000;
-  padding: 8px 16px;
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
   background: var(--color-bg);
   color: var(--color-text);

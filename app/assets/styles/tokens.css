@@ -34,6 +34,21 @@
   --font-size-xs: 0.85rem;
   --font-size-button: 0.8333rem;
 
+  /* Space (4px base) and layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 56px;
+  --space-8: 96px;
+  --page-gutter: 16px;
+  --target-size: 44px;
+  --border-width: 2px;
+  --focus-width: 3px;
+  --card-width: 332px;
+
   /* Shape and depth */
   --radius-sm: 5px;
   --radius-md: 16px;
@@ -50,6 +65,18 @@
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-float: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (width >= 769px) {
+  :root {
+    --page-gutter: 56px;
+  }
+}
+
+@media (width >= 1046px) {
+  :root {
+    --page-gutter: 150px;
+  }
 }
 
 .dark {

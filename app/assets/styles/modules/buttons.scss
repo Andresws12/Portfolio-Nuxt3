@@ -1,6 +1,6 @@
 .button {
   cursor: pointer;
-  padding: 7px 14px;
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
   background-color: var(--color-accent);
   color: var(--color-on-accent);
@@ -27,6 +27,6 @@
 
   &.is-extended {
     width: 100%;
-    padding: 10px 14px;
+    padding: var(--space-2) var(--space-4);
   }
 }

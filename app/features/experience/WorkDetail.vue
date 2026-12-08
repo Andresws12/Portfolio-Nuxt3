@@ -36,18 +36,14 @@ defineProps<{
 
 .work-detail {
   display: flex;
-  padding: 100px 150px 55px;
-
-  @include mixins.tablet {
-    padding: 100px 25px 55px;
-  }
+  padding: var(--space-8) var(--page-gutter) var(--space-7);
 
   @include mixins.mobile {
     flex-direction: column;
   }
 
   &__business-data {
-    padding: 25px;
+    padding: var(--space-5);
     backdrop-filter: blur(5px);
     z-index: 1;
 
@@ -59,7 +55,7 @@ defineProps<{
   }
 
   &__personal-data {
-    padding: 25px;
+    padding: var(--space-5);
     flex: 1;
     border-radius: var(--radius-lg);
     position: relative;

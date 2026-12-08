@@ -103,13 +103,13 @@ const testProjects = computed(() => [
 <style lang="scss" scoped>
 .project-list {
   &__title {
-    margin: 25px;
+    margin: var(--space-5);
   }
 
   &__container-cards {
     flex-wrap: wrap;
     display: flex;
-    gap: 20px;
+    gap: var(--space-4);
   }
 }
 </style>

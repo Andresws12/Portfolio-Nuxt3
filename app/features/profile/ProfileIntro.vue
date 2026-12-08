@@ -39,19 +39,20 @@
 // Styles
 .home-description {
   display: flex;
-  max-width: max-content;
+  max-width: min(max-content, 100%);
   align-items: center;
+  overflow-wrap: anywhere;
 
   @include mixins.mobile {
     flex-direction: column;
   }
 
   &__data {
-    padding: 0 35px;
+    padding: 0 var(--space-6);
     align-self: start;
 
     @include mixins.mobile {
-      margin-top: 15px;
+      margin-top: var(--space-4);
       padding: 0;
     }
   }

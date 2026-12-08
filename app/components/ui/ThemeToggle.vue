@@ -37,6 +37,11 @@ const icons = {
   top: 20px;
   right: 80px;
   z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--target-size);
+  min-block-size: var(--target-size);
   padding: 0;
   border: 0;
   background: none;

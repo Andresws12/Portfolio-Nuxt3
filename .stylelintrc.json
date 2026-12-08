@@ -4,6 +4,53 @@
     "scss/at-rule-no-unknown": true,
     "no-empty-source": null,
     "selector-class-pattern": null,
-    "keyframes-name-pattern": null
-  }
+    "keyframes-name-pattern": null,
+    "scale-unlimited/declaration-strict-value": [
+      [
+        "/color$/",
+        "fill",
+        "stroke",
+        "font-size",
+        "border-radius",
+        "box-shadow",
+        "transition-duration",
+        "animation-duration",
+        "margin",
+        "padding",
+        "gap",
+        "/^(margin|padding)-/",
+        "/-gap$/"
+      ],
+      {
+        "ignoreValues": [
+          "/^var\\(/",
+          "/^calc\\(/",
+          "/^min\\(/",
+          "/^max\\(/",
+          "/^clamp\\(/",
+          "0",
+          "auto",
+          "none",
+          "inherit",
+          "initial",
+          "currentColor",
+          "transparent",
+          "/em$/",
+          "50%",
+          "100%"
+        ],
+        "ignoreFunctions": false,
+        "message": "Use a design token (var(--\u2026)) instead of \"${value}\" in ${property}"
+      }
+    ]
+  },
+  "plugins": ["stylelint-declaration-strict-value"],
+  "overrides": [
+    {
+      "files": ["**/tokens.css"],
+      "rules": {
+        "scale-unlimited/declaration-strict-value": null
+      }
+    }
+  ]
 }
