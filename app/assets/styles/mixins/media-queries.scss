@@ -1,17 +1,13 @@
-@mixin mobile() {
-  @media only screen and (width <= 768px) {
+// Mobile first: base styles are for small screens; `desktop` adds the wide layout.
+@mixin desktop() {
+  @media (width >= 769px) {
     @content;
   }
 }
 
+// Decorative fixed art that shrinks below the large breakpoint.
 @mixin tablet() {
-  @media only screen and (width <= 1045px) {
-    @content;
-  }
-}
-
-@mixin desktop-large() {
-  @media only screen and (width >= 1440px) {
+  @media (width <= 1045px) {
     @content;
   }
 }

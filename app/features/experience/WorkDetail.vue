@@ -36,21 +36,23 @@ defineProps<{
 
 .work-detail {
   display: flex;
+  flex-direction: column;
   padding: var(--space-8) var(--page-gutter) var(--space-7);
 
-  @include mixins.mobile {
-    flex-direction: column;
+  @include mixins.desktop {
+    flex-direction: row;
   }
 
   &__business-data {
     padding: var(--space-5);
     backdrop-filter: blur(5px);
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
-    @include mixins.mobile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    @include mixins.desktop {
+      display: block;
     }
   }
 

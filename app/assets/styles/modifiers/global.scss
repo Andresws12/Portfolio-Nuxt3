@@ -53,3 +53,10 @@ body,
     transform: none;
   }
 }
+
+.is-motion-paused,
+.is-motion-paused *,
+.is-motion-paused *::before,
+.is-motion-paused *::after {
+  animation-play-state: paused !important;
+}

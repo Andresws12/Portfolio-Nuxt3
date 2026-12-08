@@ -40,20 +40,21 @@
 .home-description {
   display: flex;
   max-width: min(max-content, 100%);
+  flex-direction: column;
   align-items: center;
   overflow-wrap: anywhere;
 
-  @include mixins.mobile {
-    flex-direction: column;
+  @include mixins.desktop {
+    flex-direction: row;
   }
 
   &__data {
-    padding: 0 var(--space-6);
+    margin-top: var(--space-4);
     align-self: start;
 
-    @include mixins.mobile {
-      margin-top: var(--space-4);
-      padding: 0;
+    @include mixins.desktop {
+      margin-top: 0;
+      padding: 0 var(--space-6);
     }
   }
 

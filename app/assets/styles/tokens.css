@@ -15,19 +15,14 @@
   --color-gradient-1: #3655b3;
   --color-gradient-2: #884dff;
   --color-gradient-3: #36b3b3;
-
-  /* Icon tints for SVGs used as images */
-  --filter-moon: invert(30%) sepia(31%) saturate(3274%) hue-rotate(237deg) brightness(117%)
-    contrast(111%);
-  --filter-multicolor: invert(5%) sepia(82%) saturate(6715%) hue-rotate(247deg) brightness(90%)
-    contrast(93%);
+  --color-icon: #1c274c;
 
   /* Type */
   --font-main: 'Yantramanav';
   --font-fallback: helvetica, arial, verdana, tahoma, sans-serif;
   --font-size-base: 1.15rem;
-  --font-size-title: 2rem;
-  --font-size-subtitle: 1.75rem;
+  --font-size-title: clamp(1.75rem, 1.4rem + 1.5vw, 2rem);
+  --font-size-subtitle: clamp(1.5rem, 1.2rem + 1.2vw, 1.75rem);
   --font-size-lg: 1.5rem;
   --font-size-md: 1.25rem;
   --font-size-sm: 1rem;
@@ -85,6 +80,7 @@
   --color-surface: #303c52;
   --color-accent: #36b3b3;
   --color-on-accent: #313131;
+  --color-icon: #2fbf85;
   --color-secondary: #a366ff;
   --color-on-secondary: #1a1a1a;
   --color-focus: #4dffff;
@@ -95,6 +91,7 @@
 
 .multicolor {
   --color-bg: #7b24ff;
+  --color-icon: #fff;
   --color-text: #e4e4e4;
   --color-surface: #3655b352;
   --color-accent: #4d4dff;

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 const { theme } = useTheme()
+const { paused } = useMotion()
 const isMounted = ref(false)
 
 onMounted(() => {
@@ -8,11 +9,15 @@ onMounted(() => {
 </script>
 
 <template>
-  <div :class="isMounted ? theme : 'dark'" class="app-container site">
+  <div
+    :class="[isMounted ? theme : 'dark', { 'is-motion-paused': paused }]"
+    class="app-container site"
+  >
     <SkipLinks />
     <header>
       <LanguageSwitch />
       <ThemeToggle />
+      <MotionToggle />
     </header>
     <main id="main" tabindex="-1">
       <slot />

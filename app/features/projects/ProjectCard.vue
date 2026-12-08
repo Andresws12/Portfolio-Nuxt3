@@ -37,11 +37,14 @@ defineProps<{
   margin: var(--space-2);
   width: 550px;
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 
-  @include mixins.mobile {
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  @include mixins.desktop {
+    flex-direction: row;
+    justify-content: normal;
+    align-items: normal;
   }
 
   &__image {

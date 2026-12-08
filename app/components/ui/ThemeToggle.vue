@@ -4,9 +4,9 @@ import { Theme } from '@/models/Theme'
 const { theme, toggleTheme } = useTheme()
 
 const icons = {
-  [Theme.Light]: { src: '/img/sun.svg', class: 'theme-toggle__icon-sun' },
-  [Theme.Dark]: { src: '/img/moon.svg', class: 'theme-toggle__icon-moon' },
-  [Theme.Multicolor]: { src: '/img/multicolor.svg', class: 'theme-toggle__icon-multicolor' },
+  [Theme.Light]: '/img/sun.svg',
+  [Theme.Dark]: '/img/moon.svg',
+  [Theme.Multicolor]: '/img/multicolor.svg',
 }
 </script>
 
@@ -18,14 +18,11 @@ const icons = {
     @click="toggleTheme"
   >
     <transition name="fade" mode="out-in">
-      <img
+      <span
         :key="theme"
-        :src="icons[theme].src"
-        :class="icons[theme].class"
-        alt=""
-        height="25"
-        width="25"
-        decoding="async"
+        class="theme-toggle__icon"
+        :style="{ '--icon': `url(${icons[theme]})` }"
+        aria-hidden="true"
       />
     </transition>
   </button>
@@ -48,12 +45,12 @@ const icons = {
   cursor: pointer;
   line-height: 0;
 
-  &__icon-moon {
-    filter: var(--filter-moon);
-  }
-
-  &__icon-multicolor {
-    filter: var(--filter-multicolor);
+  &__icon {
+    display: block;
+    inline-size: 25px;
+    block-size: 25px;
+    background-color: var(--color-icon);
+    mask: var(--icon) center / contain no-repeat;
   }
 }
 </style>
