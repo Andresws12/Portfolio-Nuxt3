@@ -19,17 +19,24 @@ export default defineNuxtConfig({
     compressPublicAssets: true,
     prerender: {
       crawlLinks: true,
-      // `/es-ES/...` duplicates `/...`; kept until the 301 redirects of step 5.
-      routes: [
-        '/',
-        '/en-US',
-        '/robots.txt',
-        '/sitemap_index.xml',
-        ...works.map((work) => `/es-ES/works/${work.slug}`),
-      ],
+      routes: ['/', '/en', '/robots.txt', '/sitemap_index.xml'],
+      // Former URLs are served as redirects by Cloudflare Pages (`_redirects`), not as pages.
+      ignore: ['/es-ES', '/en-US', ...works.map(({ slug }) => `/works/${slug}-view`)],
     },
   },
   routeRules: {
+    // Permanent redirects from the former URLs (`/es-ES`, `/en-US`, `-view` slugs) to the current ones.
+    '/es-ES': { redirect: { to: '/', statusCode: 301 } },
+    '/es-ES/**': { redirect: { to: '/:splat', statusCode: 301 } },
+    '/en-US': { redirect: { to: '/en/', statusCode: 301 } },
+    '/en-US/**': { redirect: { to: '/en/:splat', statusCode: 301 } },
+    ...Object.fromEntries(
+      works.flatMap(({ slug }) => [
+        [`/works/${slug}-view`, { redirect: { to: `/works/${slug}/`, statusCode: 301 } }],
+        [`/es-ES/works/${slug}-view`, { redirect: { to: `/works/${slug}/`, statusCode: 301 } }],
+        [`/en-US/works/${slug}-view`, { redirect: { to: `/en/works/${slug}/`, statusCode: 301 } }],
+      ]),
+    ),
     // Image files have no content hash in their name: 30 days instead of immutable.
     '/img/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
     '/_ipx/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
@@ -66,28 +73,12 @@ export default defineNuxtConfig({
   },
   i18n: {
     baseUrl: 'https://andres-hernandez.com',
-    defaultLocale: 'es-ES',
-    strategy: 'prefix_and_default',
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_redirected',
-      redirectOn: 'root',
-    },
+    defaultLocale: 'es',
+    strategy: 'prefix_except_default',
+    detectBrowserLanguage: false,
     locales: [
-      {
-        code: 'en-US',
-        iso: 'en-US',
-        language: 'en-US',
-        name: 'English',
-        file: 'en-US.json',
-      },
-      {
-        code: 'es-ES',
-        iso: 'es-ES',
-        language: 'es-ES',
-        name: 'Español',
-        file: 'es-ES.json',
-      },
+      { code: 'es', language: 'es-ES', name: 'Español', file: 'es.json' },
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
     ],
     langDir: 'locales/',
   },

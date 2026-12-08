@@ -21,7 +21,7 @@ generated: { by: claude-code/fable-5.2, at: 2026-12-08T10:40:00Z }
 | 2 | Plataforma y cadena de calidad | hecho con salvedades (2026-12-08, sin commit): faltan el hook de formato, Pinia y TS 7 |
 | 3 | Limpieza | hecho (2026-12-08), sin commit |
 | 4 | Estructura, contenido y semántica | hecho con salvedades (2026-12-08, sin push): sin pie de página, A13 y foco tras navegar |
-| 5 | Internacionalización real | pendiente |
+| 5 | Internacionalización real | hecho (2026-12-08, sin push): falta validar las redirecciones en producción |
 | 6 | SEO | pendiente |
 | 7 | Tokens, estilos y accesibilidad visual | pendiente |
 | 8 | Rendimiento y caché | pendiente |

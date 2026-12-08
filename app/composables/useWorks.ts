@@ -25,8 +25,7 @@ export function useWorks() {
       return {
         id: work.id,
         slug: work.slug,
-        // Pages serves every route with a trailing slash; linking to it avoids a 308 redirect.
-        path: `${localePath(`/works/${work.slug}`)}/`,
+        path: withTrailingSlash(localePath(`/works/${work.slug}`)),
         logo: work.logo,
         logoAlt: t(`${text}.logoAlt`),
         name: t(`${text}.name`),

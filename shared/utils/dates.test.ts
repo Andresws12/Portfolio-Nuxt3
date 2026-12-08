@@ -26,10 +26,10 @@ describe('splitMonths', () => {
 
 describe('formatMonthYear', () => {
   it('formats in the requested locale and capitalises', () => {
-    expect(formatMonthYear('2021-11-01', 'en-US')).toBe('Nov 2021')
-    expect(formatMonthYear('2021-11-01', 'es-ES')).toMatch(/^Nov/)
+    expect(formatMonthYear('2021-11-01', 'en')).toBe('Nov 2021')
+    expect(formatMonthYear('2021-11-01', 'es')).toMatch(/^Nov/)
   })
   it('does not shift to the previous month in negative offsets', () => {
-    expect(formatMonthYear('2021-03-01', 'en-US')).toBe('Mar 2021')
+    expect(formatMonthYear('2021-03-01', 'en')).toBe('Mar 2021')
   })
 })

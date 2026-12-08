@@ -5,7 +5,7 @@ import type { WorkData } from '../../shared/types/work'
 export const works: WorkData[] = [
   {
     id: 'iskaypet',
-    slug: 'iskaypet-view',
+    slug: 'iskaypet',
     logo: { src: '/img/iskaypet.webp', width: 250, height: 58 },
     start: '2021-11-01',
     end: null,
@@ -14,7 +14,7 @@ export const works: WorkData[] = [
   },
   {
     id: 'cloudappi',
-    slug: 'cloudappi-view',
+    slug: 'cloudappi',
     logo: { src: '/img/cloudappi.webp', width: 250, height: 177 },
     start: '2021-03-01',
     end: '2021-11-01',
@@ -23,7 +23,7 @@ export const works: WorkData[] = [
   },
   {
     id: 'star',
-    slug: 'star-view',
+    slug: 'star',
     logo: { src: '/img/star.webp', width: 250, height: 129 },
     start: '2019-02-01',
     end: '2021-02-01',
@@ -32,7 +32,7 @@ export const works: WorkData[] = [
   },
   {
     id: 'pantallazo',
-    slug: 'pantallazo-view',
+    slug: 'pantallazo',
     logo: { src: '/img/pantallazo.webp', width: 250, height: 96 },
     start: '2018-08-01',
     end: '2019-02-01',

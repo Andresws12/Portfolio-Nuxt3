@@ -1,23 +1,19 @@
 <script setup lang="ts">
 const { locale } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
-const targetLocale = computed(() => (locale.value === 'es-ES' ? 'en-US' : 'es-ES'))
-
-async function handleLanguageSwitch() {
-  const path = switchLocalePath(targetLocale.value)
-  await navigateTo(path)
-  window.location.reload()
-}
+const targetLocale = computed(() => (locale.value === 'es' ? 'en' : 'es'))
 </script>
 
 <template>
   <NuxtLink
-    :to="switchLocalePath(targetLocale)"
+    :to="withTrailingSlash(switchLocalePath(targetLocale))"
+    :lang="targetLocale"
+    :hreflang="targetLocale"
     class="button button-translations"
     data-cy="button-translation"
-    @click.prevent="handleLanguageSwitch"
   >
-    <span>{{ locale.slice(0, 2) }}</span>
+    <span>{{ targetLocale }}</span>
+    <span class="visually-hidden"> {{ $t(`common.languages.${targetLocale}`) }}</span>
   </NuxtLink>
 </template>
 
@@ -28,9 +24,5 @@ async function handleLanguageSwitch() {
   right: 20px;
   z-index: 20;
   text-transform: uppercase;
-
-  &__locale {
-    margin-left: 8px;
-  }
 }
 </style>

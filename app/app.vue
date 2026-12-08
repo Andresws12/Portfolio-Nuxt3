@@ -5,18 +5,8 @@ const i18n = useI18n()
 
 const i18nHead = useLocaleHead()
 
-// Cloudflare Pages serves every page as /path/ (308 from /path), so canonical URLs carry the slash.
-const withTrailingSlash = (url?: string) => {
-  if (!url) return url
-  const parsed = new URL(url)
-  if (!parsed.pathname.endsWith('/')) parsed.pathname += '/'
-  return parsed.toString()
-}
-
-useHead({
-  htmlAttrs: {
-    lang: i18nHead.value.htmlAttrs!.lang || 'es',
-  },
+useHead(() => ({
+  htmlAttrs: { lang: i18nHead.value.htmlAttrs?.lang || 'es' },
   link: [
     {
       rel: 'preload',
@@ -30,13 +20,13 @@ useHead({
   meta: (i18nHead.value.meta || []).map((meta) =>
     meta.property === 'og:url' ? { ...meta, content: withTrailingSlash(meta.content) } : meta,
   ),
-})
+}))
 
 useSchemaOrg([
   definePerson({
     email: 'andreshernandez12.1995@gmail.com',
-    jobTitle: i18n.t('views.home.homeDescription.subtitle'),
-    worksFor: i18n.t('works.iskaypet.name'),
+    jobTitle: () => i18n.t('views.home.homeDescription.subtitle'),
+    worksFor: () => i18n.t('works.iskaypet.name'),
     image: '/img/andres-front-programador.webp',
     sameAs: ['https://github.com/Andresws12'],
   }),
@@ -44,8 +34,8 @@ useSchemaOrg([
 ])
 
 useSeoMeta({
-  author: i18n.t('common.seo.author'),
-  publisher: i18n.t('common.seo.author'),
+  author: () => i18n.t('common.seo.author'),
+  publisher: () => i18n.t('common.seo.author'),
   robots: 'index, follow',
   googleSiteVerification: 'wd0T2xFbSwhH9Pv08VAGT59eyVVSXjlkEL1_sckqUBY',
   ogImage: '/img/andres-front-programador.webp',

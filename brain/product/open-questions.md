@@ -16,7 +16,7 @@ Formato fijo (`- Q<n>. texto`): lo leen el validador y `brain-status`. Al resolv
 
 # Bloquean pasos concretos
 
-- Q3. Resuelta. Respuesta del usuario (2026-12-08): idioma bajo path; español principal por el SEO en España. Se aplica la recomendación: español solo en `/`, inglés en `/en/`, 301 desde `/es-ES` y desde las URL antiguas. Falta solo el nombre de las URL de trabajo (se decide en el paso 4).
+- Q3. Resuelta. Respuesta del usuario (2026-12-08): idioma bajo path; español principal por el SEO en España. Se aplica la recomendación: español solo en `/`, inglés en `/en/`, 301 desde `/es-ES` y desde las URL antiguas. Nombre de las URL de trabajo decidido en el paso 5: `/works/<id>/` (sin `-view`), con 301 desde las antiguas.
 - Q8. Resuelta. Respuesta del usuario (2026-12-08): Cloudflare Pages, build system v3, Node por defecto del proyecto (22.23.4) y `PNPM_VERSION` en el panel. Ver [Cloudflare Pages v3](/research/cloudflare-pages-build-v3.md). Falta confirmar el preset de Nitro en Pages.
 - Q7. Alcance visual: ¿se mantiene el diseño actual pasándolo a tokens (recomendado para este plan) o se rediseña? ¿Se mantiene la fuente Yantramanav? ¿Hace falta un conmutador manual de tema o basta la preferencia del sistema (recomendado)? Bloquea el paso 7.
 

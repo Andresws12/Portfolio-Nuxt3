@@ -7,7 +7,7 @@ const { theme: currentTheme } = useTheme()
 <template>
   <NuxtImg
     src="/img/andres-personaje.webp"
-    alt="Andres Hernandez"
+    alt=""
     class="character__me"
     sizes="100px lg:367px"
     loading="lazy"
@@ -18,7 +18,7 @@ const { theme: currentTheme } = useTheme()
     <img
       v-if="currentTheme === Theme.Light"
       src="/img/sunglases.webp"
-      alt="Andres Hernandez"
+      alt=""
       class="character__sunglasses"
       loading="lazy"
       decoding="async"
@@ -29,7 +29,7 @@ const { theme: currentTheme } = useTheme()
     <img
       v-if="currentTheme === Theme.Multicolor"
       src="/img/helmet.webp"
-      alt="ChatGPT"
+      alt=""
       class="character__helmet"
       loading="lazy"
       decoding="async"

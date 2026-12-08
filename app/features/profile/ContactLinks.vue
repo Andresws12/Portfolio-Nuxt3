@@ -2,7 +2,7 @@
 const { locale } = useI18n()
 
 const cvDownload = computed(() => {
-  return locale.value === 'es-ES'
+  return locale.value === 'es'
     ? '/AndresHernandezCurriculum.pdf'
     : '/AndresHernandezCurriculumENG.pdf'
 })
@@ -71,19 +71,17 @@ const cvDownload = computed(() => {
       />
     </a>
     <a
-      id="gmail"
+      id="curriculum"
       target="_blank"
-      rel="noopener noreferrer nofollow"
+      rel="noopener noreferrer"
       :href="cvDownload"
       download
-      alt="Curriculum"
-      title="Curriculum"
-      data-cy="button-contact-gmail"
+      data-cy="button-contact-cv"
     >
       <NuxtImg
         class="contact-buttons__icon"
         src="/img/cv.svg"
-        :alt="$t('common.images.dataGmailImage')"
+        :alt="$t('common.images.dataCurriculumImage')"
         quality="100"
         height="25"
         width="33"

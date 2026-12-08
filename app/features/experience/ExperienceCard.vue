@@ -37,7 +37,7 @@ defineProps<{
     <div class="experience-card__button-container">
       <NuxtLink :to="to" class="button">
         {{ $t('views.home.homeWorkExperience.callToActionButton') }}
-        <span class="experience-card__hidden-name">{{ name }}</span>
+        <span class="visually-hidden">{{ name }}</span>
       </NuxtLink>
     </div>
   </article>
@@ -95,15 +95,6 @@ defineProps<{
     position: absolute;
     left: 15px;
     top: 15px;
-  }
-
-  &__hidden-name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 }
 </style>

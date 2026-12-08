@@ -212,7 +212,8 @@
       "dataAnimalsImage": "Animals in low poly",
       "dataGithubImage": "Github logo",
       "dataLinkedinImage": "Linkedin logo",
-      "dataGmailImage": "Gmail logo"
+      "dataGmailImage": "Gmail logo",
+      "dataCurriculumImage": "Curriculum"
     },
     "seo": {
       "author": "Andrés Felipe Hernández Galindo"
@@ -223,6 +224,10 @@
       "genericTitle": "Something went wrong",
       "genericText": "An unexpected error occurred. Please try again later.",
       "backHome": "Back to home"
+    },
+    "languages": {
+      "es": "Español",
+      "en": "English"
     }
   }
 }
