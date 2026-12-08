@@ -23,9 +23,11 @@ generated: { by: claude-code/sonnet-5.5, at: 2026-12-08T14:29:45Z }
 # Siguiente
 
 - Paso 8: rendimiento y caché.
-- Cierre del paso 7 (tras aceptar el usuario): iconos del conmutador con máscara CSS y `--color-icon` (5,7:1 mínimo en los tres temas); botón de pausa de animaciones decorativas (WCAG 2.2.2, `aria-pressed`, sin almacenamiento); mixins móvil primero (`desktop` ≥769 px); tipografía fluida con `clamp()` en título y subtítulo.
+- Cierre del paso 7 (tras aceptar el usuario): iconos del conmutador con máscara CSS y `--color-icon` (5,7:1 mínimo en los tres temas); mixins móvil primero (`desktop` ≥769 px); tipografía fluida con `clamp()` en título y subtítulo.
 - Decisión: `sass` se mantiene, porque el anidamiento nativo de CSS no admite `&__elemento` (BEM) y el cambio obligaría a reescribir todos los componentes. El arte fijo del personaje conserva un `max-width` por ser decorativo.
 
 # Bloqueos y preguntas
 
 - Sin verificar: lector de pantalla y contraste de elementos con degradado/`backdrop-filter` (axe los marca incompletos en multicolor).
+
+- Retirado a petición del usuario el botón de pausa de animaciones (no se entendía en pantalla). Desviación aceptada de la ADR 0006 punto 9: el movimiento decorativo solo se detiene con `prefers-reduced-motion` del sistema.
