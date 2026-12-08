@@ -14,10 +14,11 @@
 
   &.is-secondary {
     background-color: var(--secondary-color);
-    color: var(--light-color);
+    color: var(--on-secondary-color);
 
     &:hover {
       background-color: var(--main-color-medium-light);
+      color: var(--on-secondary-hover-color);
     }
   }
 

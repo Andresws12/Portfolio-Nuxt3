@@ -5,4 +5,5 @@
 * [Línea base medida](baseline.md) - Medidas del punto de partida a 2026-12-08 (instalación, build, pesos y HTML servido), qué hallazgos confirma o desmiente y qué falta medir (Lighthouse, axe).
 * [Preguntas abiertas](open-questions.md) - Decisiones del usuario o pendientes de prueba, con recomendación y paso que bloquean
 * [Auditoría — SEO, accesibilidad y rendimiento](audit-seo-a11y.md) - Hallazgos S, A y R del código a 2026-12-08
+* [Rendimiento en producción (2026-12-08)](audit-performance-prod.md) - HAR y Lighthouse sobre producción: CLS, imágenes, caché, bundle y contraste, con arreglos
 * [Auditoría — código, estructura, herramientas y CI](audit-code.md) - Hallazgos G, C, E, H y P del código a 2026-12-08

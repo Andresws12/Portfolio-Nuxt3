@@ -13,30 +13,30 @@ const currentTheme = computed(() => mainStore.theme)
     src="/img/andres-personaje.webp"
     alt="Andres Hernandez"
     class="character__me"
-    sizes="100vw xs:25vw sm:50vw md:400px"
+    sizes="100px lg:367px"
     loading="lazy"
     width="367"
     height="550"
   />
   <Transition name="equipment" appear>
-    <NuxtImg
+    <img
       v-if="currentTheme === Theme.Light"
       src="/img/sunglases.webp"
       alt="Andres Hernandez"
       class="character__sunglasses"
-      sizes="100vw xs:25vw sm:50vw md:400px"
       loading="lazy"
+      decoding="async"
       width="100"
     />
   </Transition>
   <Transition name="equipment" appear>
-    <NuxtImg
+    <img
       v-if="currentTheme === Theme.Multicolor"
       src="/img/helmet.webp"
       alt="ChatGPT"
       class="character__helmet"
-      sizes="100vw xs:25vw sm:50vw md:400px"
       loading="lazy"
+      decoding="async"
       width="225"
     />
   </Transition>

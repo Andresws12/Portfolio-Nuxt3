@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { NuxtImg } from '#components'
-
 interface TechStack {
   hasVue?: boolean
   hasAngular?: boolean
@@ -39,8 +37,8 @@ const getTechImagePath = (techName: string): string => `/img/tech/${techName}.sv
 </script>
 
 <template>
-  <div class="common-tech-stack" data-cy="common-tech-stack" role="img">
-    <NuxtImg
+  <div class="common-tech-stack" data-cy="common-tech-stack">
+    <img
       v-for="tech in AVAILABLE_TECHNOLOGIES"
       v-show="tech.enabled"
       :key="tech.name"
@@ -50,7 +48,7 @@ const getTechImagePath = (techName: string): string => `/img/tech/${techName}.sv
       :width="width"
       :height="height"
       loading="lazy"
-      provider="cloudflare"
+      decoding="async"
       :data-cy="`common-tech-stack-${tech.name}`"
       class="common-tech-stack__image"
     />

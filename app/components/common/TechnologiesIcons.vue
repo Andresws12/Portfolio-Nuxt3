@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { ref, onMounted } from 'vue'
-import { NuxtImg } from '#components'
 
 interface Technology {
   name: string
@@ -34,22 +33,17 @@ const technologies = ref<Technology[]>([
 ])
 
 const animationActive = ref(false)
-const isClient = ref(false)
 
-for (const tech of technologies.value) {
-  tech.xPos = `${POSITION_MARGIN + technologies.value.indexOf(tech) * 10}%`
-  tech.yPos = `${POSITION_MARGIN + technologies.value.indexOf(tech) * 8}%`
+// Deterministic positions: identical on server and client, so nothing moves after hydration.
+const positionAt = (index: number, step: number, offset: number) =>
+  `${POSITION_MARGIN + ((index * step + offset) % POSITION_RANGE)}%`
+
+for (const [index, tech] of technologies.value.entries()) {
+  tech.xPos = positionAt(index, 47, 0)
+  tech.yPos = positionAt(index, 29, 13)
 }
 
-const getRandomPosition = () => `${POSITION_MARGIN + Math.random() * POSITION_RANGE}%`
-
 onMounted(() => {
-  isClient.value = true
-  for (const tech of technologies.value) {
-    tech.xPos = getRandomPosition()
-    tech.yPos = getRandomPosition()
-  }
-
   setTimeout(() => {
     animationActive.value = true
   }, ANIMATION_START_DELAY)
@@ -70,13 +64,14 @@ onMounted(() => {
         '--y-pos': tech.yPos,
       }"
     >
-      <NuxtImg
+      <img
         class="tech-icon"
         :src="tech.icon"
-        :alt="tech.name"
-        width="75px"
-        height="75px"
-        densities="x1 x2"
+        alt=""
+        aria-hidden="true"
+        width="75"
+        height="75"
+        decoding="async"
       />
     </div>
   </div>

@@ -32,6 +32,7 @@ const { title, description, link, imageSource, imageData } = toRefs(props.args)
       :alt="imageData"
       :title="imageData"
       loading="lazy"
+      width="250"
       class="layout-test-projects__image"
       data-cy="layout-work-business-image"
     />

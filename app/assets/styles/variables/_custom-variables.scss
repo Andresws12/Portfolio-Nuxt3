@@ -20,6 +20,9 @@ $main-color-background-dark: #252e42;
 
 // Basic Colors
 $dark-color: #313131;
+$on-secondary-color-light-theme: #fff;
+$on-secondary-color-dark-theme: #1a1a1a;
+$on-secondary-hover-color: #fff;
 $dark-color-medium-light: #616161;
 $dark-color-light: #919191;
 $dark-color-lighter: #c2c2c2;
@@ -60,6 +63,8 @@ $themes: (
     main-color-medium-light: $main-color-medium-light,
     main-color-dark: $main-color-dark,
     secondary-color: $secondary-color,
+    on-secondary-color: $on-secondary-color-light-theme,
+    on-secondary-hover-color: $on-secondary-hover-color,
     secondary-color-transparent: $secondary-color-transparent,
     secondary-color-light: $secondary-color-light,
     secondary-color-dark: $secondary-color-dark,
@@ -95,6 +100,8 @@ $themes: (
     main-color-medium-light: $main-color-medium-light,
     main-color-dark: $extra-color,
     secondary-color: $secondary-color-light,
+    on-secondary-color: $on-secondary-color-dark-theme,
+    on-secondary-hover-color: $on-secondary-hover-color,
     secondary-color-transparent: $secondary-color-transparent,
     secondary-color-light: $secondary-color-light,
     secondary-color-dark: $secondary-color-dark,
@@ -133,6 +140,8 @@ $themes: (
     main-color-medium-light: $main-color-medium-light,
     main-color-dark: $main-color-light,
     secondary-color: $secondary-color-dark,
+    on-secondary-color: $on-secondary-color-light-theme,
+    on-secondary-hover-color: $on-secondary-hover-color,
     secondary-color-transparent: $secondary-color-transparent,
     secondary-color-light: $secondary-color-light,
     secondary-color-dark: $secondary-color-dark,

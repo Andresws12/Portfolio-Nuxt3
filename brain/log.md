@@ -1,6 +1,7 @@
 # Log
 
 ## 2026-12-08
+- Análisis de rendimiento en producción (HAR y Lighthouse): `/product/audit-performance-prod.md`.
 - Paso 2 hecho con salvedades; avisos de Q3 y Q8 limpiados.
 - Q3 y Q8 resueltas; añadido [Cloudflare Pages v3](/research/cloudflare-pages-build-v3.md); Node 22.23.4 instalado con nvm.
 - Respuestas del usuario: Cloudflare (Q8), idioma bajo path con español principal (Q3) y TypeScript 7 deseado (Q10); las tres siguen abiertas en lo que falta.
