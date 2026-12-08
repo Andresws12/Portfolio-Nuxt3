@@ -6,15 +6,18 @@ import familjenFont from '@/assets/fonts/FamiljenGrotesk.woff2?url'
 const i18n = useI18n()
 
 const i18nHead = useLocaleHead()
+const siteUrl = useSiteConfig().url
 
 useHead(() => ({
   htmlAttrs: { lang: i18nHead.value.htmlAttrs?.lang || 'es' },
   link: [
+    // On the client the import is an absolute URL: without the same path as the server, the link is added
+    // twice and each font is downloaded twice.
     ...[bricolageFont, familjenFont].map((href) => ({
       rel: 'preload' as const,
       as: 'font' as const,
       type: 'font/woff2',
-      href,
+      href: new URL(href, siteUrl).pathname,
       crossorigin: 'anonymous' as const,
     })),
     ...(i18nHead.value.link || []).map((link) => ({ ...link, href: withTrailingSlash(link.href) })),
@@ -23,8 +26,6 @@ useHead(() => ({
     meta.property === 'og:url' ? { ...meta, content: withTrailingSlash(meta.content) } : meta,
   ),
 }))
-
-const siteUrl = useSiteConfig().url
 
 useSchemaOrg([
   definePerson({
