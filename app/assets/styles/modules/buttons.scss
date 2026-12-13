@@ -19,6 +19,11 @@
   backdrop-filter: blur(var(--blur-chip));
   transition: translate var(--motion-base) var(--ease-bounce);
 
+  // No blur on touch screens, as on tiles (see tiles.scss).
+  @media (hover: none) {
+    backdrop-filter: none;
+  }
+
   &:hover {
     translate: 0 var(--lift-sm);
   }

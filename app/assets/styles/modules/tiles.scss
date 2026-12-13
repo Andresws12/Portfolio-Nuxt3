@@ -9,6 +9,12 @@
   backdrop-filter: blur(var(--blur-tile));
   overflow: clip;
 
+  // Touch screens drop the blur: over the soft aurora it barely shows, and redrawing it on every
+  // frame of a scroll or a theme change is what makes phones stutter.
+  @media (hover: none) {
+    backdrop-filter: none;
+  }
+
   // Pointer spotlight: --mx / --my are set by useSpotlight on fine pointers.
   &::before {
     content: '';

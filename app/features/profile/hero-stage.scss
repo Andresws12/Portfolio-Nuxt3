@@ -61,6 +61,11 @@
     translate: calc(var(--px, 0) * var(--depth) * 1px) calc(var(--py, 0) * var(--depth) * 1px);
     transition: translate var(--motion-parallax) var(--ease-out);
 
+    // No blur on touch screens, as on tiles (see tiles.scss).
+    @media (hover: none) {
+      backdrop-filter: none;
+    }
+
     &--top-start {
       inset: 6% auto auto 0;
     }

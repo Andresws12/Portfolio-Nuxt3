@@ -16,10 +16,10 @@
 
   // Tiles below the fold settle as they scroll into view. No fade: content must never be invisible
   // while it is still exposed to assistive technology.
+  // Translate only: scaling a glass tile would redraw its blur on every frame of the scroll.
   @keyframes settle {
     from {
       translate: 0 var(--rise-sm);
-      scale: 0.96;
     }
   }
 
