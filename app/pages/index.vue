@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 const { t } = useI18n()
 const identityId = new URL('/#identity', useSiteConfig().url).href
-const { buildDate } = useRuntimeConfig().public
+const { buildTime } = useRuntimeConfig().public
 const { years } = useExperience()
 
 usePageSeo({
@@ -15,7 +15,7 @@ useSchemaOrg([
   defineWebPage({
     '@type': 'ProfilePage',
     mainEntity: { '@id': identityId },
-    dateModified: buildDate,
+    dateModified: buildTime,
   }),
 ])
 </script>

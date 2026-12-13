@@ -1,5 +1,7 @@
 import { works } from './app/data/works'
 
+const builtAt = new Date().toISOString()
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
@@ -80,7 +82,9 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       // Fixed at build time so server and client agree on «today» (the site is static).
-      buildDate: new Date().toISOString().slice(0, 10),
+      buildDate: builtAt.slice(0, 10),
+      // Full date-time with time zone: Google rejects a bare date in `dateModified`.
+      buildTime: builtAt,
     },
   },
   compatibilityDate: '2025-07-15',
