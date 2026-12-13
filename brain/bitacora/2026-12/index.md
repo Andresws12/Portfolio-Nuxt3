@@ -1,5 +1,6 @@
 # Bitácora 2026-12
 
+* [Fluidez del cambio de tema en móvil y dateModified](2026-12-13-theme-mobile-datemodified.md) - Sin desenfoque en pantallas táctiles, revelado sin escala y dateModified con hora y zona
 * [CV nuevo y textos de Staff Frontend Engineer](2026-12-08-cv-y-textos-staff.md) - Los PDF del CV se generan desde HTML y el portfolio refleja el rol y el trabajo actuales en Iskaypet
 * [Despliegue del rediseño y auditoría de producción](2026-12-08-despliegue-y-auditoria.md) - Rediseño subido a main y desplegado; auditoría de SEO, accesibilidad, CSS y rendimiento sobre producción con lotes de trabajo.
 * [Rediseño: fase C (componentes y páginas)](2026-12-08-rediseno-fase-c.md) - Tema inicial por preferencia del sistema, cabecera, pie, hero con escenario, tiles de experiencia y proyectos, detalle y movimiento; verificación completa en verde.
