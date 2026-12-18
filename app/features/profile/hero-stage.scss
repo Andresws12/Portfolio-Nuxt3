@@ -93,8 +93,17 @@
     animation: step-in var(--motion-enter) var(--ease-bounce) backwards;
   }
 
+  // Small decorative chips, never the largest paint: they may fade in.
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--rise-sm);
+      scale: 0.96;
+    }
+  }
+
   .hero-stage__orbit {
-    animation: rise var(--motion-slow) var(--ease-bounce) backwards;
+    animation: pop-in var(--motion-slow) var(--ease-bounce) backwards;
     animation-delay: calc(var(--motion-slow) + var(--i, 0) * var(--motion-stagger));
   }
 }

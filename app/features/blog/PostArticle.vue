@@ -21,7 +21,7 @@ const PostBody = () => h('div', { class: 'post__body', innerHTML: props.html })
       <span aria-hidden="true">←</span>
       {{ $t('views.blog.back') }}
     </NuxtLink>
-    <article class="post__article tile">
+    <article class="post__article tile enter">
       <header class="post__header">
         <h1 class="post__title">{{ title }}</h1>
         <p class="is-muted">

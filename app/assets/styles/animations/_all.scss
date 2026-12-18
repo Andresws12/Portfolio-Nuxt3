@@ -1,8 +1,9 @@
 // Content is visible by default; movement only when allowed and supported. Nothing loops.
 @media (prefers-reduced-motion: no-preference) {
+  // No fade: text that starts invisible is not painted in the first frame, and the largest paint (LCP)
+  // then waits for a later one, which a throttled phone measures seconds after.
   @keyframes rise {
     from {
-      opacity: 0;
       translate: 0 var(--rise-sm);
       scale: 0.96;
     }
