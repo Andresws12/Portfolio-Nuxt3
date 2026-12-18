@@ -1,12 +1,12 @@
 <script setup lang="ts">
 const { locale } = useI18n()
-const switchLocalePath = useSwitchLocalePath()
+const alternatePath = useAlternatePath()
 const targetLocale = computed(() => (locale.value === 'es' ? 'en' : 'es'))
 </script>
 
 <template>
   <NuxtLink
-    :to="withTrailingSlash(switchLocalePath(targetLocale))"
+    :to="alternatePath(targetLocale)"
     :lang="targetLocale"
     :hreflang="targetLocale"
     class="button language-switch"

@@ -10,6 +10,7 @@
 * [0006 Accesibilidad](0006-accessibility.md) - draft - WCAG 2.2 AA, layout con skip link, lint de plantillas, axe en CI y prueba manual
 * [0007 Tokens, tema y movimiento](0007-design-tokens-and-motion.md) - draft - Custom properties en dos capas, tema por preferencias del sistema, escala de movimiento
 * [0008 Pruebas, CI, dependencias y seguridad](0008-testing-and-ci.md) - draft - Pruebas del HTML generado, e2e con axe, presupuesto de rendimiento, pnpm endurecido
+* [0009 Blog](0009-blog.md) - draft - Posts en Markdown convertidos en el build, SEO de artículo, bilingües y guía de voz propia
 
 # Pendientes
 

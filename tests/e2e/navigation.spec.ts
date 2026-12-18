@@ -71,7 +71,9 @@ test.describe('navigation', () => {
           const style = getComputedStyle(candidate)
           return style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2
         })
-        return { name: element.getAttribute('href') ?? element.textContent!.trim(), ringed }
+        // Two links may share a destination (the blog, from the header and from its section).
+        const name = `${element.getAttribute('href') ?? ''} ${element.textContent!.trim()}`
+        return { name, ringed }
       })
       if (!focused || seen.has(focused.name)) break
       seen.add(focused.name)

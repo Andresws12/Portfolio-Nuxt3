@@ -28,6 +28,9 @@ const OTHER_SKILLS = [
 
 const i18nHead = useLocaleHead()
 const siteUrl = useSiteConfig().url
+const alternatePath = useAlternatePath()
+// `x-default` is the Spanish page; the other alternates name their language (`en`, `en-US`).
+const localeOf = (hreflang: string) => (hreflang.startsWith('en') ? 'en' : 'es')
 
 useHead(() => ({
   htmlAttrs: { lang: i18nHead.value.htmlAttrs?.lang || 'es' },
@@ -44,7 +47,13 @@ useHead(() => ({
       href: new URL(href, siteUrl).pathname,
       crossorigin: 'anonymous' as const,
     })),
-    ...(i18nHead.value.link || []).map((link) => ({ ...link, href: withTrailingSlash(link.href) })),
+    ...(i18nHead.value.link || []).map((link) => ({
+      ...link,
+      href:
+        'hreflang' in link
+          ? new URL(alternatePath(localeOf(link.hreflang)), siteUrl).href
+          : withTrailingSlash(link.href),
+    })),
   ],
   meta: [
     ...THEME_COLORS,

@@ -35,7 +35,7 @@ Ante un conflicto gana lo que está más arriba:
 
 # Fuera de alcance por ahora
 
-Rediseño visual, blog, sección de proyectos, formulario de contacto, analítica. Ver «Después» en el [plan](/product/roadmap.md).
+Rediseño visual, sección de proyectos, formulario de contacto, analítica. Ver «Después» en el [plan](/product/roadmap.md).
 
 # Hipótesis sin validar
 

@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-18
+- Nueva ADR en borrador `/decisions/0009-blog.md`: posts en Markdown convertidos en el build, SEO de artículo, bilingües y voz propia.
+- Nueva guía de voz del blog (`/process/blog-voice.md`), que registra las correcciones del usuario.
+- Nuevo flujo y lista de un post del blog (`/process/blog-post-checklist.md`).
+- `vision.md`: el blog sale de «Fuera de alcance».
+- Q13 añadida a preguntas abiertas: imágenes en posts, imagen Open Graph por post, resaltado de código y páginas por etiqueta.
+
 ## 2026-12-08
 - Cierre de sesión: lotes 1 y 3 de la auditoría tras el rediseño registrados; plan del rediseño y `AGENTS.md` con el estado «en producción».
 - Rediseño en producción (`main` en 922a22f). Nueva `/product/audit-post-redesign.md`: hallazgos de SEO, accesibilidad, CSS y rendimiento sobre producción y lotes de trabajo.

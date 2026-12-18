@@ -229,6 +229,21 @@
         "description": "Résumé of Andrés Felipe Hernández Galindo: experience at Iskaypet, CloudAppi and STAR AG, core skills, education and languages. Also available as a PDF."
       },
       "breadcrumb": "Résumé"
+    },
+    "blog": {
+      "title": "Blog",
+      "intro": "This is where I write about what I learn day to day: frontend, architecture, teams and how I work with AI.",
+      "latest": "Latest posts",
+      "allPosts": "See all posts",
+      "back": "Back to the blog",
+      "readingTime": "{count} min read",
+      "updated": "Updated on",
+      "tags": "Topics",
+      "feed": "Andrés Hernández's blog (RSS)",
+      "seo": {
+        "title": "Andrés Hernández's blog - frontend, architecture and AI",
+        "description": "Posts by Andrés Felipe Hernández on frontend, web architecture, technical leadership and building with AI, told from day-to-day work."
+      }
     }
   },
   "common": {
@@ -263,7 +278,8 @@
     },
     "breadcrumb": {
       "home": "Home",
-      "experience": "Experience"
+      "experience": "Experience",
+      "blog": "Blog"
     },
     "theme": {
       "label": "Theme:",
@@ -276,6 +292,11 @@
     },
     "downloadCv": "Download CV (PDF)",
     "newTab": "(opens in a new tab)",
-    "viewCv": "View résumé"
+    "viewCv": "View résumé",
+    "nav": {
+      "label": "Main",
+      "home": "Home",
+      "blog": "Blog"
+    }
   }
 }

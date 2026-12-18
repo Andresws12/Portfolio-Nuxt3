@@ -2,7 +2,7 @@
 
 Portfolio personal de un desarrollador frontend: Nuxt, sitio casi estático, bilingüe es/en. Prioridades, en este orden: **SEO, accesibilidad (WCAG 2.2 AA), código limpio y escalable, rendimiento**.
 
-**Fase actual: rediseño visual en la rama `redesign`.** La modernización (10 pasos de `brain/product/roadmap.md`) está hecha; el rediseño está en producción (fases A a C; queda la D: cierre) y el trabajo abierto está en `brain/product/audit-post-redesign.md`. Para retomar el rediseño empieza por `brain/product/redesign-plan.md` (sección «Cómo retomar»); la dirección aprobada está en `brain/product/visual-direction.md` y el prototipo en `design/prototype/`.
+**Fase actual: rediseño visual; se trabaja y se despliega desde `main` (la rama `redesign` se borró el 2026-12-18).** La modernización (10 pasos de `brain/product/roadmap.md`) está hecha; el rediseño está en producción (fases A a C; queda la D: cierre) y el trabajo abierto está en `brain/product/audit-post-redesign.md`. Para retomar el rediseño empieza por `brain/product/redesign-plan.md` (sección «Cómo retomar»); la dirección aprobada está en `brain/product/visual-direction.md` y el prototipo en `design/prototype/`.
 
 ## Mapa
 - `brain/` — cerebro digital (bundle OKF v0.2): auditoría, plan, decisiones (ADR) e investigación. Única fuente de verdad del porqué.
@@ -10,6 +10,7 @@ Portfolio personal de un desarrollador frontend: Nuxt, sitio casi estático, bil
 - `design/` — `prototype/` (HTML y CSS estáticos del rediseño, no se publica ni pasa por las herramientas) y `reference/` (capturas del sitio anterior y de la propuesta).
 - `tools/` — `okf-lint.mjs` (validador), `brain-status.mjs`, `bitacora-new.mjs`, `serve-dist.mjs`, `write-csp.mjs`, `perf-budget.mjs`, `screenshots.mjs`, `contrast-probe.mjs`, `build-cv.mjs`.
 - `cv/` — fuente del currículum (`es.html`, `en.html`), la escribe el usuario y no se modifica; de ella salen la página `/cv/` y los PDF de `public/` (`pnpm cv`, necesita Chrome; los PDF se commitean).
+- `content/blog/<id>/{es,en}.md` — posts del blog (ADR 0009); los convierte `modules/blog/` en el build.
 - `tests/` — `html/` (Vitest sobre el HTML generado) y `e2e/` (Playwright).
 - Código de la app: hoy en la raíz (`pages/`, `components/`, `stores/`…); estructura objetivo en ADR 0004.
 
@@ -35,10 +36,15 @@ Reglas completas en `brain/process/conventions.md` (léelo antes de tu primera e
 ## Reglas de código
 - Las reglas de tokens e i18n rigen desde el paso del plan que los introduce (7 y 5).
 - Cada cambio de interfaz cumple `brain/process/definition-of-done.md` (SEO, accesibilidad, i18n, rendimiento).
-- Ningún texto visible fuera de `locales/`; ningún color, espacio o duración fuera de los tokens.
+- Ningún texto visible fuera de `locales/` (salvo `cv/` y los posts de `content/blog/`); ningún color, espacio o duración fuera de los tokens.
 - Navegación siempre con enlaces reales (`<NuxtLink>`), nunca `<button>` + `router.push`.
 - Ficheros de ≤150 líneas (salvo generados). Sin código muerto ni comentado.
 - Cambios acotados al paso del plan en curso; no refactorices lo que el paso no pide.
+
+## Blog
+- Un post nuevo o un cambio en uno existente sigue `brain/process/blog-post-checklist.md`; antes de escribir se lee entera `brain/process/blog-voice.md`.
+- Toda corrección de estilo del usuario sobre un post se anota en la guía de voz en la misma sesión.
+- No se inventan opiniones, anécdotas ni cifras del usuario: lo que falte se le pregunta.
 
 ## Privacidad
 - Repo público: sin secretos, sin datos personales de terceros, sin nada de otros proyectos privados.

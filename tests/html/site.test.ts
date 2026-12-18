@@ -37,7 +37,7 @@ const jsonLdTypes = (html: string) =>
 // Needs `pnpm generate` first; `pnpm test:html` does both.
 describe.runIf(existsSync(join(DIST, 'index.html')))('generated HTML', () => {
   it('lists every page in the sitemap, without duplicates', () => {
-    expect(sitemapUrls).toHaveLength(12)
+    expect(sitemapUrls).toHaveLength(16)
     expect(new Set(sitemapUrls).size).toBe(sitemapUrls.length)
   })
 
@@ -111,7 +111,9 @@ describe.runIf(existsSync(join(DIST, 'index.html')))('generated HTML', () => {
       expect(
         anchors.filter(
           (tag) =>
-            /href="https:\/\/(github\.com|www\.linkedin\.com)/.test(tag) && !/rel="me /.test(tag),
+            /href="https:\/\/(github\.com\/Andresws12|www\.linkedin\.com\/in\/andreshernandez1995)\/?"/.test(
+              tag,
+            ) && !/rel="me /.test(tag),
         ),
       ).toEqual([])
     })

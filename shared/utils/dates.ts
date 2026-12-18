@@ -20,3 +20,10 @@ export function formatMonthYear(date: string, locale: string): string {
   }).format(new Date(date))
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
+
+/** «18 de diciembre de 2026» / «December 18, 2026» in the given locale, independent of the machine's time zone. */
+export function formatDay(date: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
+    new Date(date),
+  )
+}

@@ -24,6 +24,7 @@ useSchemaOrg([
   <div class="home">
     <ProfileIntro />
     <ExperienceList />
+    <BlogTeaser />
     <ProjectList />
   </div>
 </template>

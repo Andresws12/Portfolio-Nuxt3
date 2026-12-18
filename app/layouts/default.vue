@@ -8,6 +8,7 @@ useSpotlight()
   <div :class="theme" class="app-container site">
     <SkipLinks />
     <header class="site__header wrap">
+      <SiteNav />
       <LanguageSwitch />
       <ThemeToggle />
     </header>
@@ -22,6 +23,7 @@ useSpotlight()
 .site {
   &__header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--space-3);
     padding-block: var(--space-4);

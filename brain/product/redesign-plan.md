@@ -18,7 +18,7 @@ Punto de entrada del rediseño. Dirección aprobada y capturas: [dirección visu
 
 # Cómo retomar (sesión nueva)
 
-1. Rama `redesign`, subida y llevada a `main` por avance rápido el 2026-12-08: el rediseño está en producción. Se sigue trabajando en `redesign` y se sube con `git push origin redesign:main redesign` cuando el usuario lo pide. Ejecuta `node tools/brain-status.mjs`.
+1. Rama `redesign`, subida y llevada a `main` por avance rápido el 2026-12-08: el rediseño está en producción. Desde el 2026-12-18 la rama `redesign` no existe: se trabaja en `main` y se sube con `git push origin main` cuando el usuario lo pide. Ejecuta `node tools/brain-status.mjs`.
 2. Lee, en este orden: este concepto, [dirección visual](/product/visual-direction.md) (mira las capturas de `design/reference/`) y la última entrada de la bitácora. Abre el prototipo: `xdg-open design/prototype/index.html` (`?theme=light|dark|multicolor`).
 3. Qué ya está en la app: todo lo de las fases B y C (tokens en `tokens.css` y `themes.scss`, tema por sistema, cabecera, pie, hero con escenario, tiles, detalle y movimiento).
 4. Trabajo abierto tras el despliegue: [auditoría tras el rediseño](/product/audit-post-redesign.md) (lote 2 pendiente del usuario). Además falta: la fase D (ADR de cierre, comparación con la línea base, capturas de referencia nuevas) y la revisión visual del detalle de trabajo y de la página de error, que no tenían prototipo.

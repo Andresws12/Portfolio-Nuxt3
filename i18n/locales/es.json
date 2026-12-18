@@ -229,6 +229,21 @@
         "description": "Currículum de Andrés Felipe Hernández Galindo: experiencia en Iskaypet, CloudAppi y STAR AG, competencias, formación e idiomas. Disponible también en PDF."
       },
       "breadcrumb": "Currículum"
+    },
+    "blog": {
+      "title": "Blog",
+      "intro": "Aquí escribo sobre lo que voy aprendiendo en el día a día: frontend, arquitectura, equipos y cómo trabajo con IA.",
+      "latest": "Últimos posts",
+      "allPosts": "Ver todos los posts",
+      "back": "Volver al blog",
+      "readingTime": "{count} min de lectura",
+      "updated": "Actualizado el",
+      "tags": "Temas",
+      "feed": "Blog de Andrés Hernández (RSS)",
+      "seo": {
+        "title": "Blog de Andrés Hernández - frontend, arquitectura e IA",
+        "description": "Posts de Andrés Felipe Hernández sobre frontend, arquitectura web, liderazgo técnico y desarrollo con IA, contados desde el trabajo del día a día."
+      }
     }
   },
   "common": {
@@ -263,7 +278,8 @@
     },
     "breadcrumb": {
       "home": "Inicio",
-      "experience": "Experiencia"
+      "experience": "Experiencia",
+      "blog": "Blog"
     },
     "theme": {
       "label": "Tema:",
@@ -276,6 +292,11 @@
     },
     "downloadCv": "Descargar CV (PDF)",
     "newTab": "(se abre en una pestaña nueva)",
-    "viewCv": "Ver currículum"
+    "viewCv": "Ver currículum",
+    "nav": {
+      "label": "Principal",
+      "home": "Inicio",
+      "blog": "Blog"
+    }
   }
 }
