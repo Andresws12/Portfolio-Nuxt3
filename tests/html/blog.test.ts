@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest'
 
 const DIST = join(process.cwd(), 'dist')
 const ORIGIN = 'https://andres-hernandez.com'
-const BLOGS = ['/blog/', '/en/blog/']
+// Empty without a build: `describe.each` runs its body even when the suite is skipped.
+const BLOGS = existsSync(join(DIST, 'blog/index.html')) ? ['/blog/', '/en/blog/'] : []
 const read = (path: string) => readFileSync(join(DIST, path), 'utf8')
 const postPaths = (blog: string) =>
   readdirSync(join(DIST, blog), { withFileTypes: true })
@@ -18,7 +19,7 @@ const typed = (html: string, type: string) =>
   graph(html).find((node) => [node['@type']].flat().includes(type))
 
 // Needs `pnpm generate` first; `pnpm test:html` does both.
-describe.runIf(existsSync(join(DIST, 'blog/index.html')))('generated blog', () => {
+describe.runIf(BLOGS.length)('generated blog', () => {
   describe.each(BLOGS)('%s', (blog) => {
     const index = read(`${blog}index.html`)
     const posts = postPaths(blog)
