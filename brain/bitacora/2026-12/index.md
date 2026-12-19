@@ -1,5 +1,6 @@
 # Bitácora 2026-12
 
+* [Dependencias al día y PR de Dependabot cerradas](2026-12-19-dependencias.md) - Catorce subidas menores y de parche, pnpm 12.30.1, y prueba fallida de Sass 2 y TypeScript 7
 * [Blog: posts en Markdown, SEO de artículo y guía de voz](2026-12-18-blog.md) - Sección de blog bilingüe con módulo propio de Markdown, primer post en borrador, ADR 0009 y guía de voz
 * [Fluidez del cambio de tema en móvil y dateModified](2026-12-13-theme-mobile-datemodified.md) - Sin desenfoque en pantallas táctiles, revelado sin escala y dateModified con hora y zona
 * [CV nuevo y textos de Staff Frontend Engineer](2026-12-08-cv-y-textos-staff.md) - Los PDF del CV se generan desde HTML y el portfolio refleja el rol y el trabajo actuales en Iskaypet

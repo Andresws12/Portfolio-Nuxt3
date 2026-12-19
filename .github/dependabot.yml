@@ -10,6 +10,13 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # Majors the toolchain cannot take yet (tried on 2026-12-19): vue-tsc, Volar and typescript-eslint
+    # need TypeScript below 7, and Vite 8 needs Sass 1. Remove each entry when its tools allow the major.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: sass
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
